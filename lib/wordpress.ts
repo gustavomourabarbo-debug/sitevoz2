@@ -543,7 +543,79 @@ const manualDaily2911 = [
     "image_credit": "Arte editorial · TV Voz de Brasília"
   }
 ];
-function allManual(){return[...manualDaily2911,...manualDaily2811,...manualDaily2311,...manualDaily0410,...manualMorning1509,...manualDaily1509,...manualPolitica1409Noite,...manualPolitica1409,...manualDaily1409,...manualDaily1309,...manualDaily1209,...manualPolitica1109];}
+const manualNoite2911 = [
+  {
+    "id": 2911010,
+    "slug": "santa-luzia-saneamento-2911",
+    "categorySlug": "distrito-federal",
+    "category": "Distrito Federal",
+    "title": "Santa Luzia recebe mais de R$ 100 milhões em infraestrutura",
+    "excerpt": "Obras de água, esgoto e iluminação alcançam comunidade de cerca de 20 mil moradores da Estrutural.",
+    "content": "<p>A comunidade de Santa Luzia, na Estrutural, vive uma etapa de expansão de serviços urbanos essenciais.</p><p>Segundo o GDF, o conjunto de intervenções soma mais de R$ 100 milhões e atende uma área onde vivem aproximadamente 20 mil pessoas.</p><p>A Caesb coordena ações de saneamento que incluem redes de abastecimento e coleta de esgoto.</p><p>Cerca de 700 famílias já contam com ligação de água, segundo o balanço divulgado neste domingo.</p><p>A rede implantada soma 12 quilômetros de tubulações de água e dez de esgoto.</p><p>A iluminação pública também avança: 620 dos 771 pontos de LED previstos já estão em funcionamento.</p><p>O projeto prevê ainda intervenções de drenagem, pavimentação e acessibilidade.</p><h2>Análise autoral da redação</h2><p>A transformação não deve ser avaliada apenas pelo valor investido, mas pela regularidade dos serviços oferecidos às famílias.</p><p>A integração das obras pode reduzir retrabalho e tornar mais eficiente o uso dos recursos públicos.</p><p>A prioridade agora é acompanhar a conclusão das etapas, a qualidade do atendimento e a inclusão das famílias de baixa renda nas tarifas sociais.</p><p><small>Fonte da apuração: Agência Brasília, 29/11/2026, 11h56. Imagem: arte editorial, não fotografia documental.</small></p>",
+    "date": "2026-11-29T19:56:00-03:00",
+    "published_at": "2026-11-29T19:56:00-03:00",
+    "author": "Redação TV Voz de Brasília",
+    "featured_image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22506%22%20viewBox%3D%220%200%20900%20506%22%3E%3Crect%20width%3D%22900%22%20height%3D%22506%22%20fill%3D%22%23183955%22%2F%3E%3Cpath%20d%3D%22M0%20420L900%20200V506H0Z%22%20fill%3D%22%23254d68%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2255%22%20width%3D%2270%22%20height%3D%225%22%20fill%3D%22%23f4bd4d%22%2F%3E%3Ctext%20x%3D%2245%22%20y%3D%22100%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%20fill%3D%22white%22%3EDISTRITO%20FEDERAL%20%C2%B7%2029%20NOV%202026%3C%2Ftext%3E%3Ctext%20x%3D%2245%22%20y%3D%22165%22%20font-family%3D%22Arial%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%20fill%3D%22white%22%3ESanta%20Luzia%20recebe%20mais%20de%20R%24%3C%2Ftext%3E%3Ctext%20x%3D%2245%22%20y%3D%22217%22%20font-family%3D%22Arial%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%20fill%3D%22white%22%3E100%20milh%C3%B5es%20em%20infraestrutura%3C%2Ftext%3E%3Ctext%20x%3D%2245%22%20y%3D%22465%22%20font-family%3D%22Arial%22%20font-size%3D%2220%22%20fill%3D%22white%22%3ETV%20VOZ%20DE%20BRAS%C3%8DLIA%20%C2%B7%20ARTE%20EDITORIAL%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "image_credit": "Arte editorial · TV Voz de Brasília"
+  },
+  {
+    "id": 2911009,
+    "slug": "ecograna-reciclagem-pix-2911",
+    "categorySlug": "economia",
+    "category": "Economia",
+    "title": "Reciclagem que paga: projeto do DF transforma resíduos em dinheiro via Pix",
+    "excerpt": "Iniciativa apoiada pela FAPDF registrou mais de 31 toneladas de recicláveis encaminhadas para reaproveitamento.",
+    "content": "<p>Uma iniciativa de economia circular no Distrito Federal remunera quem entrega materiais recicláveis.</p><p>O Ecograna utiliza pesagem e classificação dos resíduos para calcular o pagamento ao participante.</p><p>O valor é transferido por Pix, de acordo com a tabela aplicável ao material entregue.</p><p>O negócio foi selecionado para a etapa de aceleração do programa Start BSB da FAPDF.</p><p>Entre janeiro de 2025 e abril de 2026, o projeto registrou 31.221 quilos de material desviado do aterro.</p><p>O balanço inclui 429 usuários e 1.365 operações, com pagamentos superiores a R$ 9 mil.</p><p>O ponto piloto funciona na Horta Comunitária do Guará, e a operação agrega resíduos antes de encaminhá-los à cadeia de reciclagem.</p><h2>Análise autoral da redação</h2><p>O incentivo financeiro pode aproximar a educação ambiental da realidade econômica das famílias.</p><p>Para expandir o modelo, será importante garantir transparência na pesagem e facilidade de acesso aos locais de coleta.</p><p>A parceria com cooperativas e a sustentabilidade financeira do negócio merecem acompanhamento à medida que a iniciativa cresce.</p><p><small>Fonte da apuração: Agência Brasília, 29/11/2026, 14h29. Imagem: arte editorial, não fotografia documental.</small></p>",
+    "date": "2026-11-29T19:56:00-03:00",
+    "published_at": "2026-11-29T19:56:00-03:00",
+    "author": "Redação TV Voz de Brasília",
+    "featured_image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22506%22%20viewBox%3D%220%200%20900%20506%22%3E%3Crect%20width%3D%22900%22%20height%3D%22506%22%20fill%3D%22%23183955%22%2F%3E%3Cpath%20d%3D%22M0%20420L900%20200V506H0Z%22%20fill%3D%22%23254d68%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2255%22%20width%3D%2270%22%20height%3D%225%22%20fill%3D%22%23f4bd4d%22%2F%3E%3Ctext%20x%3D%2245%22%20y%3D%22100%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%20fill%3D%22white%22%3EECONOMIA%20%C2%B7%2029%20NOV%202026%3C%2Ftext%3E%3Ctext%20x%3D%2245%22%20y%3D%22165%22%20font-family%3D%22Arial%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%20fill%3D%22white%22%3EReciclagem%20que%20paga%3A%20projeto%20do%3C%2Ftext%3E%3Ctext%20x%3D%2245%22%20y%3D%22217%22%20font-family%3D%22Arial%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%20fill%3D%22white%22%3EDF%20transforma%20res%C3%ADduos%20em%3C%2Ftext%3E%3Ctext%20x%3D%2245%22%20y%3D%22269%22%20font-family%3D%22Arial%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%20fill%3D%22white%22%3Edinheiro%20via%20Pix%3C%2Ftext%3E%3Ctext%20x%3D%2245%22%20y%3D%22465%22%20font-family%3D%22Arial%22%20font-size%3D%2220%22%20fill%3D%22white%22%3ETV%20VOZ%20DE%20BRAS%C3%8DLIA%20%C2%B7%20ARTE%20EDITORIAL%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "image_credit": "Arte editorial · TV Voz de Brasília"
+  },
+  {
+    "id": 2911008,
+    "slug": "energia-terminal-norte-2911",
+    "categorySlug": "distrito-federal",
+    "category": "Distrito Federal",
+    "title": "Atenção, Plano Piloto: manutenção elétrica nesta segunda-feira",
+    "excerpt": "Interrupção programada no Setor Terminal Norte está prevista das 9h às 10h30 de 30 de novembro.",
+    "content": "<p>A Neoenergia programou uma intervenção na rede de distribuição do Plano Piloto para segunda-feira, 30 de novembro.</p><p>O trabalho exige a suspensão temporária do fornecimento de eletricidade no local afetado.</p><p>O endereço informado é Setor Terminal Norte, quadra 716, conjunto C, Edifício ICI.</p><p>A interrupção está prevista entre 9h e 10h30.</p><p>Se o serviço for concluído antes, o fornecimento poderá ser restabelecido antecipadamente.</p><p>A operação foi anunciada como parte da modernização da infraestrutura elétrica.</p><p>A distribuidora recebe comunicações de falta de energia pelo telefone 116.</p><h2>Análise autoral da redação</h2><p>A divulgação antecipada é essencial para que empresas e usuários organizem suas atividades.</p><p>Estabelecimentos que dependem de computadores e equipamentos elétricos devem planejar a interrupção e proteger seus dados.</p><p>O acompanhamento da qualidade da rede após a manutenção é tão importante quanto a execução da obra.</p><p><small>Fonte da apuração: Agência Brasília, 29/11/2026, 16h45. Imagem: arte editorial, não fotografia documental.</small></p>",
+    "date": "2026-11-29T19:56:00-03:00",
+    "published_at": "2026-11-29T19:56:00-03:00",
+    "author": "Redação TV Voz de Brasília",
+    "featured_image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22506%22%20viewBox%3D%220%200%20900%20506%22%3E%3Crect%20width%3D%22900%22%20height%3D%22506%22%20fill%3D%22%23183955%22%2F%3E%3Cpath%20d%3D%22M0%20420L900%20200V506H0Z%22%20fill%3D%22%23254d68%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2255%22%20width%3D%2270%22%20height%3D%225%22%20fill%3D%22%23f4bd4d%22%2F%3E%3Ctext%20x%3D%2245%22%20y%3D%22100%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%20fill%3D%22white%22%3EDISTRITO%20FEDERAL%20%C2%B7%2029%20NOV%202026%3C%2Ftext%3E%3Ctext%20x%3D%2245%22%20y%3D%22165%22%20font-family%3D%22Arial%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%20fill%3D%22white%22%3EAten%C3%A7%C3%A3o%2C%20Plano%20Piloto%3A%3C%2Ftext%3E%3Ctext%20x%3D%2245%22%20y%3D%22217%22%20font-family%3D%22Arial%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%20fill%3D%22white%22%3Emanuten%C3%A7%C3%A3o%20el%C3%A9trica%20nesta%3C%2Ftext%3E%3Ctext%20x%3D%2245%22%20y%3D%22269%22%20font-family%3D%22Arial%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%20fill%3D%22white%22%3Esegunda-feira%3C%2Ftext%3E%3Ctext%20x%3D%2245%22%20y%3D%22465%22%20font-family%3D%22Arial%22%20font-size%3D%2220%22%20fill%3D%22white%22%3ETV%20VOZ%20DE%20BRAS%C3%8DLIA%20%C2%B7%20ARTE%20EDITORIAL%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "image_credit": "Arte editorial · TV Voz de Brasília"
+  },
+  {
+    "id": 2911011,
+    "slug": "alcantara-lancamento-comercial-2911",
+    "categorySlug": "tecnologia",
+    "category": "Tecnologia",
+    "title": "Alcântara avança no mercado espacial com lançamento comercial bem-sucedido",
+    "excerpt": "FAB confirmou conclusão do voo suborbital de veículo da empresa sul-coreana Innospace neste domingo.",
+    "content": "<p>O Centro de Lançamento de Alcântara, no Maranhão, sediou neste domingo uma nova operação espacial comercial.</p><p>A Força Aérea Brasileira informou que o voo experimental do foguete SEBIT#2, da Innospace, cumpriu os objetivos planejados.</p><p>O lançamento fez parte de uma missão voltada a validar alterações tecnológicas no veículo.</p><p>A operação foi coordenada pela FAB, com participação da Agência Espacial Brasileira na autorização.</p><p>O contrato comercial foi intermediado pela estatal Alada.</p><p>A empresa estrangeira ficou responsável pelo desenvolvimento do veículo, enquanto a estrutura brasileira prestou serviços de apoio operacional.</p><p>Segundo a FAB, o centro ainda dispõe de uma janela de lançamentos até 11 de dezembro.</p><h2>Análise autoral da redação</h2><p>A exploração comercial da infraestrutura espacial pode ampliar as oportunidades de negócios tecnológicos no país.</p><p>O desempenho operacional precisa vir acompanhado de investimento em formação profissional e pesquisa brasileira.</p><p>A continuidade dos projetos deve observar segurança, transparência contratual e diálogo com as comunidades locais.</p><p><small>Fonte da apuração: Agência Brasil, 29/11/2026, 19h07. Imagem: Força Aérea Brasileira / Divulgação via Agência Brasil.</small></p>",
+    "date": "2026-11-29T19:56:00-03:00",
+    "published_at": "2026-11-29T19:56:00-03:00",
+    "author": "Redação TV Voz de Brasília",
+    "featured_image": "https://imagens.ebc.com.br/i6T3j3xXCS0h1OqZyVRODjl0tos=/1170x700/smart/https%3A//agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/11/29/fab_conclui_lancamento_comercial_em_alcantara.jpg?itok=Z_bHeTpe",
+    "image_credit": "Força Aérea Brasileira / Divulgação via Agência Brasil"
+  },
+  {
+    "id": 2911012,
+    "slug": "alerta-chuvas-inmet-2911",
+    "categorySlug": "meio-ambiente",
+    "category": "Meio Ambiente",
+    "title": "Alerta de temporais em 11 estados exige atenção redobrada",
+    "excerpt": "Inmet informa possibilidade de chuvas intensas, alagamentos e deslizamentos em áreas sob aviso.",
+    "content": "<p>O Instituto Nacional de Meteorologia divulgou neste domingo avisos de chuvas fortes em áreas de 11 estados.</p><p>As regiões abrangidas incluem partes do Sudeste, Centro-Oeste e Norte do país.</p><p>Os avisos apresentam diferentes graus de risco conforme a localização.</p><p>Em algumas áreas, a precipitação acumulada pode alcançar 100 milímetros em 24 horas.</p><p>O alerta mais severo inclui municípios de Minas Gerais e do Rio de Janeiro e se estende até a manhã de segunda-feira.</p><p>A orientação oficial é não atravessar trechos alagados e evitar abrigo sob árvores durante temporais.</p><p>Em emergências, a Defesa Civil atende pelo 199 e os bombeiros pelo 193.</p><h2>Análise autoral da redação</h2><p>A prevenção depende de informação acessível, monitoramento contínuo e atuação coordenada das autoridades locais.</p><p>O planejamento urbano e a manutenção da drenagem são fundamentais para reduzir os impactos das chuvas.</p><p>A população deve acompanhar os avisos oficiais atualizados, pois as condições podem mudar rapidamente.</p><p><small>Fonte da apuração: Agência Brasil, 29/11/2026, 12h07. Imagem: Paulo Pinto / Agência Brasil — foto de arquivo.</small></p>",
+    "date": "2026-11-29T19:56:00-03:00",
+    "published_at": "2026-11-29T19:56:00-03:00",
+    "author": "Redação TV Voz de Brasília",
+    "featured_image": "https://imagens.ebc.com.br/d-vioXb9JB6f8p_9iVrIEAoMmIA=/1170x700/smart/https%3A//agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/09/10/_int8913.jpg?itok=30wP3jjU",
+    "image_credit": "Paulo Pinto / Agência Brasil — foto de arquivo"
+  }
+];
+function allManual(){return[...manualNoite2911,...manualDaily2911,...manualDaily2811,...manualDaily2311,...manualDaily0410,...manualMorning1509,...manualDaily1509,...manualPolitica1409Noite,...manualPolitica1409,...manualDaily1409,...manualDaily1309,...manualDaily1209,...manualPolitica1109];}
 function mergeManual(items:any[]){const manual=allManual().map(normalizeLovablePost);const slugs=new Set(manual.map((p:any)=>p.slug));return byDateDesc([...manual,...items.filter((p:any)=>!slugs.has(p.slug))]);}
 export async function getPosts(limit=12){const live=await fetchLiveNews(Math.max(limit,150));const source=live&&live.length>0?live:loadStaticNews();return enrichPostsWithImages(mergeManual(source).slice(0,limit));}
 export async function getInterviewPosts(limit=5){const all=await getPosts(150);return all.filter((news:any)=>news.categorySlug==='entrevista'||news.categorySlug==='entrevistas'||news.category==='Agenda Voz').slice(0,limit);}
