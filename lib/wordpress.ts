@@ -443,7 +443,107 @@ const manualDaily2811 = [
     "image_credit": "Arte editorial · TV Voz de Brasília"
   }
 ];
-function allManual(){return[...manualDaily2811,...manualDaily2311,...manualDaily0410,...manualMorning1509,...manualDaily1509,...manualPolitica1409Noite,...manualPolitica1409,...manualDaily1409,...manualDaily1309,...manualDaily1209,...manualPolitica1109];}
+const manualDaily2911 = [
+  {
+    "id": 2911001,
+    "slug": "turismo-civico-brasilia-2911",
+    "categorySlug": "turismo",
+    "category": "Turismo",
+    "title": "Brasília ganha destaque em série sobre turismo cívico",
+    "excerpt": "A série Meu Pedaço do Brasil dedica uma edição ao turismo cívico na capital federal.",
+    "content": "<p>A série Meu Pedaço do Brasil dedica uma edição ao turismo cívico na capital federal.</p><h2>Comentário autoral da redação</h2><p>A iniciativa abre espaço para conhecer Brasília além dos monumentos. A valorização dos roteiros históricos pode movimentar guias, hospedagem e gastronomia, desde que a visitação seja acessível e bem sinalizada.</p><p><small>Apuração: Agência Brasil, 29/11, 09h52. Edição de 29/11/2026. Imagem: arte editorial, não fotografia documental.</small></p>",
+    "date": "2026-11-29T10:30:00-03:00",
+    "published_at": "2026-11-29T10:30:00-03:00",
+    "author": "Redação TV Voz de Brasília",
+    "featured_image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22506%22%20viewBox%3D%220%200%20900%20506%22%3E%3Crect%20width%3D%22900%22%20height%3D%22506%22%20fill%3D%22%2312624c%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%2230%22%20r%3D%22250%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Crect%20x%3D%2248%22%20y%3D%2248%22%20width%3D%2276%22%20height%3D%225%22%20fill%3D%22%23f4bd4d%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2290%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2223%22%20font-weight%3D%22bold%22%3ETURISMO%20%C2%B7%2029%20NOV%202026%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22165%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%3EBras%C3%ADlia%20ganha%20destaque%20em%20s%C3%A9rie%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22218%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%3Esobre%20turismo%20c%C3%ADvico%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22463%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2219%22%3ETV%20VOZ%20DE%20BRAS%C3%8DLIA%20%C2%B7%20ARTE%20EDITORIAL%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "image_credit": "Arte editorial · TV Voz de Brasília"
+  },
+  {
+    "id": 2911002,
+    "slug": "credito-rotativo-2911",
+    "categorySlug": "economia",
+    "category": "Economia",
+    "title": "Cartão de crédito: entenda o impacto das mudanças no rotativo",
+    "excerpt": "A Agência Brasil publicou neste domingo uma explicação sobre mudanças no crédito rotativo.",
+    "content": "<p>A Agência Brasil publicou neste domingo uma explicação sobre mudanças no crédito rotativo.</p><h2>Comentário autoral da redação</h2><p>O custo do crédito precisa ser apresentado de forma transparente. Antes de financiar a fatura, o consumidor deve comparar o custo efetivo total das alternativas e considerar seu orçamento.</p><p><small>Apuração: Agência Brasil, 29/11, 09h26. Edição de 29/11/2026. Imagem: arte editorial, não fotografia documental.</small></p>",
+    "date": "2026-11-29T10:30:00-03:00",
+    "published_at": "2026-11-29T10:30:00-03:00",
+    "author": "Redação TV Voz de Brasília",
+    "featured_image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22506%22%20viewBox%3D%220%200%20900%20506%22%3E%3Crect%20width%3D%22900%22%20height%3D%22506%22%20fill%3D%22%23153d68%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%2230%22%20r%3D%22250%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Crect%20x%3D%2248%22%20y%3D%2248%22%20width%3D%2276%22%20height%3D%225%22%20fill%3D%22%23f4bd4d%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2290%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2223%22%20font-weight%3D%22bold%22%3EECONOMIA%20%C2%B7%2029%20NOV%202026%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22165%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%3ECart%C3%A3o%20de%20cr%C3%A9dito%3A%20entenda%20o%20impacto%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22218%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%3Edas%20mudan%C3%A7as%20no%20rotativo%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22463%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2219%22%3ETV%20VOZ%20DE%20BRAS%C3%8DLIA%20%C2%B7%20ARTE%20EDITORIAL%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "image_credit": "Arte editorial · TV Voz de Brasília"
+  },
+  {
+    "id": 2911003,
+    "slug": "festival-radio-nacional-2911",
+    "categorySlug": "cultura",
+    "category": "Cultura",
+    "title": "Último dia para votar no Festival de Música da Rádio Nacional",
+    "excerpt": "A votação do festival chega ao fim neste domingo, 29 de novembro.",
+    "content": "<p>A votação do festival chega ao fim neste domingo, 29 de novembro.</p><h2>Comentário autoral da redação</h2><p>Iniciativas de divulgação de música brasileira ajudam a ampliar a diversidade da programação e a dar visibilidade a artistas independentes. O público tem papel importante nessa circulação cultural.</p><p><small>Apuração: Agência Brasil, 29/11, 08h56. Edição de 29/11/2026. Imagem: arte editorial, não fotografia documental.</small></p>",
+    "date": "2026-11-29T10:30:00-03:00",
+    "published_at": "2026-11-29T10:30:00-03:00",
+    "author": "Redação TV Voz de Brasília",
+    "featured_image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22506%22%20viewBox%3D%220%200%20900%20506%22%3E%3Crect%20width%3D%22900%22%20height%3D%22506%22%20fill%3D%22%23684778%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%2230%22%20r%3D%22250%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Crect%20x%3D%2248%22%20y%3D%2248%22%20width%3D%2276%22%20height%3D%225%22%20fill%3D%22%23f4bd4d%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2290%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2223%22%20font-weight%3D%22bold%22%3ECULTURA%20%C2%B7%2029%20NOV%202026%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22165%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%3E%C3%9Altimo%20dia%20para%20votar%20no%20Festival%20de%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22218%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%3EM%C3%BAsica%20da%20R%C3%A1dio%20Nacional%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22463%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2219%22%3ETV%20VOZ%20DE%20BRAS%C3%8DLIA%20%C2%B7%20ARTE%20EDITORIAL%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "image_credit": "Arte editorial · TV Voz de Brasília"
+  },
+  {
+    "id": 2911004,
+    "slug": "futebol-botao-2911",
+    "categorySlug": "cultura",
+    "category": "Cultura",
+    "title": "Futebol de botão resiste à era das telas",
+    "excerpt": "Reportagem deste domingo destaca a permanência do futebol de botão em tempos de jogos digitais.",
+    "content": "<p>Reportagem deste domingo destaca a permanência do futebol de botão em tempos de jogos digitais.</p><h2>Comentário autoral da redação</h2><p>A convivência entre gerações é um valor do esporte de mesa. Clubes e escolas podem transformar essa tradição em oportunidade de socialização e atividades culturais.</p><p><small>Apuração: Agência Brasil, 29/11, 07h12. Edição de 29/11/2026. Imagem: arte editorial, não fotografia documental.</small></p>",
+    "date": "2026-11-29T10:30:00-03:00",
+    "published_at": "2026-11-29T10:30:00-03:00",
+    "author": "Redação TV Voz de Brasília",
+    "featured_image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22506%22%20viewBox%3D%220%200%20900%20506%22%3E%3Crect%20width%3D%22900%22%20height%3D%22506%22%20fill%3D%22%2327665b%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%2230%22%20r%3D%22250%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Crect%20x%3D%2248%22%20y%3D%2248%22%20width%3D%2276%22%20height%3D%225%22%20fill%3D%22%23f4bd4d%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2290%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2223%22%20font-weight%3D%22bold%22%3ECULTURA%20%C2%B7%2029%20NOV%202026%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22165%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%3EFutebol%20de%20bot%C3%A3o%20resiste%20%C3%A0%20era%20das%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22218%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%3Etelas%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22463%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2219%22%3ETV%20VOZ%20DE%20BRAS%C3%8DLIA%20%C2%B7%20ARTE%20EDITORIAL%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "image_credit": "Arte editorial · TV Voz de Brasília"
+  },
+  {
+    "id": 2911005,
+    "slug": "agenda-economia-semana-2911",
+    "categorySlug": "economia",
+    "category": "Economia",
+    "title": "Semana de dezembro começa com atenção ao PIB e ao emprego",
+    "excerpt": "Dados do terceiro trimestre do PIB brasileiro e indicadores de trabalho no Brasil e nos EUA estão no radar dos mercados.",
+    "content": "<p>Dados do terceiro trimestre do PIB brasileiro e indicadores de trabalho no Brasil e nos EUA estão no radar dos mercados.</p><h2>Comentário autoral da redação</h2><p>Os indicadores devem ser avaliados em conjunto, pois crescimento econômico não significa necessariamente aumento uniforme da renda. Para empresas, a agenda reforça a importância de planejamento e controle de caixa.</p><p><small>Apuração: UOL Economia, 29/11, 05h30. Edição de 29/11/2026. Imagem: arte editorial, não fotografia documental.</small></p>",
+    "date": "2026-11-29T10:30:00-03:00",
+    "published_at": "2026-11-29T10:30:00-03:00",
+    "author": "Redação TV Voz de Brasília",
+    "featured_image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22506%22%20viewBox%3D%220%200%20900%20506%22%3E%3Crect%20width%3D%22900%22%20height%3D%22506%22%20fill%3D%22%23365b82%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%2230%22%20r%3D%22250%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Crect%20x%3D%2248%22%20y%3D%2248%22%20width%3D%2276%22%20height%3D%225%22%20fill%3D%22%23f4bd4d%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2290%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2223%22%20font-weight%3D%22bold%22%3EECONOMIA%20%C2%B7%2029%20NOV%202026%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22165%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%3ESemana%20de%20dezembro%20come%C3%A7a%20com%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22218%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%3Eaten%C3%A7%C3%A3o%20ao%20PIB%20e%20ao%20emprego%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22463%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2219%22%3ETV%20VOZ%20DE%20BRAS%C3%8DLIA%20%C2%B7%20ARTE%20EDITORIAL%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "image_credit": "Arte editorial · TV Voz de Brasília"
+  },
+  {
+    "id": 2911006,
+    "slug": "palmeiras-tetra-2911",
+    "categorySlug": "esportes",
+    "category": "Esportes",
+    "title": "Palmeiras conquista o quarto título da Libertadores",
+    "excerpt": "A conquista continental foi confirmada na noite de sábado, 28 de novembro.",
+    "content": "<p>A conquista continental foi confirmada na noite de sábado, 28 de novembro.</p><h2>Comentário autoral da redação</h2><p>A vitória reforça o protagonismo recente dos clubes brasileiros na competição continental. O desafio é transformar o sucesso esportivo em projetos duradouros de formação e gestão.</p><p><small>Apuração: Agência Brasil, 28/11, 20h09. Edição de 29/11/2026. Imagem: arte editorial, não fotografia documental.</small></p>",
+    "date": "2026-11-29T10:30:00-03:00",
+    "published_at": "2026-11-29T10:30:00-03:00",
+    "author": "Redação TV Voz de Brasília",
+    "featured_image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22506%22%20viewBox%3D%220%200%20900%20506%22%3E%3Crect%20width%3D%22900%22%20height%3D%22506%22%20fill%3D%22%23176b42%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%2230%22%20r%3D%22250%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Crect%20x%3D%2248%22%20y%3D%2248%22%20width%3D%2276%22%20height%3D%225%22%20fill%3D%22%23f4bd4d%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2290%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2223%22%20font-weight%3D%22bold%22%3EESPORTES%20%C2%B7%2029%20NOV%202026%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22165%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%3EPalmeiras%20conquista%20o%20quarto%20t%C3%ADtulo%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22218%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%3Eda%20Libertadores%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22463%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2219%22%3ETV%20VOZ%20DE%20BRAS%C3%8DLIA%20%C2%B7%20ARTE%20EDITORIAL%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "image_credit": "Arte editorial · TV Voz de Brasília"
+  },
+  {
+    "id": 2911007,
+    "slug": "acolhimento-plano-piloto-2911",
+    "categorySlug": "distrito-federal",
+    "category": "Distrito Federal",
+    "title": "Plano Piloto tem ação de acolhimento prevista para este domingo",
+    "excerpt": "A programação divulgada pelo GDF prevê abordagem a pessoas em situação de rua em quatro pontos da Asa Sul neste domingo.",
+    "content": "<p>A programação divulgada pelo GDF prevê abordagem a pessoas em situação de rua em quatro pontos da Asa Sul neste domingo.</p><h2>Comentário autoral da redação</h2><p>Ações integradas precisam combinar acolhimento voluntário, assistência social e acesso a serviços permanentes. A avaliação dos resultados deve considerar a continuidade do atendimento.</p><p><small>Apuração: Agência Brasília, 27/11, programação para 29/11. Edição de 29/11/2026. Imagem: arte editorial, não fotografia documental.</small></p>",
+    "date": "2026-11-29T10:30:00-03:00",
+    "published_at": "2026-11-29T10:30:00-03:00",
+    "author": "Redação TV Voz de Brasília",
+    "featured_image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22506%22%20viewBox%3D%220%200%20900%20506%22%3E%3Crect%20width%3D%22900%22%20height%3D%22506%22%20fill%3D%22%23355f70%22%2F%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%2230%22%20r%3D%22250%22%20fill%3D%22%23fff%22%20opacity%3D%22.07%22%2F%3E%3Crect%20x%3D%2248%22%20y%3D%2248%22%20width%3D%2276%22%20height%3D%225%22%20fill%3D%22%23f4bd4d%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2290%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2223%22%20font-weight%3D%22bold%22%3EDISTRITO%20FEDERAL%20%C2%B7%2029%20NOV%202026%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22165%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%3EPlano%20Piloto%20tem%20a%C3%A7%C3%A3o%20de%20acolhimento%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22218%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2239%22%20font-weight%3D%22bold%22%3Eprevista%20para%20este%20domingo%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22463%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2219%22%3ETV%20VOZ%20DE%20BRAS%C3%8DLIA%20%C2%B7%20ARTE%20EDITORIAL%3C%2Ftext%3E%3C%2Fsvg%3E",
+    "image_credit": "Arte editorial · TV Voz de Brasília"
+  }
+];
+function allManual(){return[...manualDaily2911,...manualDaily2811,...manualDaily2311,...manualDaily0410,...manualMorning1509,...manualDaily1509,...manualPolitica1409Noite,...manualPolitica1409,...manualDaily1409,...manualDaily1309,...manualDaily1209,...manualPolitica1109];}
 function mergeManual(items:any[]){const manual=allManual().map(normalizeLovablePost);const slugs=new Set(manual.map((p:any)=>p.slug));return byDateDesc([...manual,...items.filter((p:any)=>!slugs.has(p.slug))]);}
 export async function getPosts(limit=12){const live=await fetchLiveNews(Math.max(limit,150));const source=live&&live.length>0?live:loadStaticNews();return enrichPostsWithImages(mergeManual(source).slice(0,limit));}
 export async function getInterviewPosts(limit=5){const all=await getPosts(150);return all.filter((news:any)=>news.categorySlug==='entrevista'||news.categorySlug==='entrevistas'||news.category==='Agenda Voz').slice(0,limit);}
