@@ -5,6 +5,19 @@ import { Clock, Facebook, Twitter, Mail } from 'lucide-react';
 import { getPostBySlug, getPosts } from '@/lib/wordpress';
 import AdComponent from '@/components/common/AdComponent';
 
+function textField(value: unknown): string {
+  if (typeof value === 'string') return value;
+  if (value && typeof value === 'object' && 'rendered' in value) {
+    const rendered = (value as { rendered?: unknown }).rendered;
+    if (typeof rendered === 'string') return rendered;
+    if (rendered && typeof rendered === 'object' && 'rendered' in rendered) {
+      const nested = (rendered as { rendered?: unknown }).rendered;
+      return typeof nested === 'string' ? nested : '';
+    }
+  }
+  return '';
+}
+
 export const dynamicParams = true;
 export const revalidate = 60;
 
@@ -22,8 +35,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const post = await getPostBySlug(params.slug);
   if (!post) return { title: 'Notícia não encontrada — TV Voz de Brasília' };
-  const titulo = String(post.title?.rendered || post.title || '').replace(/<[^>]+>/g, '');
-  const bruto = String(post.excerpt?.rendered || post.excerpt || post.content?.rendered || post.content || '').replace(/<[^>]+>/g, '').trim();
+  const titulo = textField(post.title).replace(/<[^>]+>/g, '');
+  const bruto = (textField(post.excerpt) || textField(post.content)).replace(/<[^>]+>/g, '').trim();
   const descricao = bruto.slice(0, 155);
   const imagem = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || '/og-image.jpg';
   const url = `https://www.vozdebrasilia.com.br/noticia/${params.slug}`;
@@ -73,8 +86,8 @@ export default async function NoticiaPage({
     );
   }
 
-const titulo = String(post.title?.rendered || post.title || '').replace(/<[^>]+>/g, '');
-  const conteudo = post.content?.rendered || '';
+const titulo = textField(post.title).replace(/<[^>]+>/g, '');
+  const conteudo = textField(post.content);
   const imagem =
     post._embedded?.['wp:featuredmedia']?.[0]?.source_url || '';
   const autor =
@@ -246,7 +259,7 @@ const titulo = String(post.title?.rendered || post.title || '').replace(/<[^>]+>
                       .slice(0, 5)
                       .map((r: any) => {
                         const rTitulo =
-                          r.title?.rendered?.replace(/<[^>]+>/g, '') || '';
+                          textField(r.title).replace(/<[^>]+>/g, '');
                         const rImagem =
                           r._embedded?.['wp:featuredmedia']?.[0]
                             ?.source_url || '';
