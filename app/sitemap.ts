@@ -53,5 +53,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
   const especiais: MetadataRoute.Sitemap = ["funai-balanco-cnpi-30-novembro-2026","funai-reservas-noroeste-brasilia-30-novembro-2026","vladimir-lima-habitacao-30-novembro-2026","wellington-dias-seguranca-alimentar-30-novembro-2026","direitos-humanos-protecao-liderancas-30-novembro-2026"].map(slug=>({url:BASE+'/noticia/'+slug,lastModified:new Date('2026-11-30'),changeFrequency:'weekly' as const,priority:0.9}));
- return [...estaticas, ...categorias, ...noticias, ...especiais];
+ const boletim3011: MetadataRoute.Sitemap = ["df-feriado-servicos-3011","df-mulher-cursos-3011","df-adasa-chuvas-3011","df-santa-luzia-infraestrutura-3011","df-planaltina-esporte-3011","df-viva-flor-protecao-3011","df-mobilizacao-mulheres-3011","br-igualdade-racial-planalto-3011","br-caged-outubro-3011","br-decimo-terceiro-3011","br-alcantara-tecnologia-3011","br-lula-educacao-3011"].map(slug=>({url:BASE+'/noticia/'+slug,lastModified:new Date('2026-11-30'),changeFrequency:'weekly' as const,priority:0.9}));
+ return [...estaticas, ...categorias, ...noticias, ...especiais, ...boletim3011];
 }
