@@ -78,8 +78,8 @@ export default async function Home() {
         <GdfCampaignBanner placement="sitewide" />
         <a href="/noticia/velorio-eunicio-oliveira-congresso" className="mx-auto mt-3 block w-[calc(100%-2rem)] max-w-[1368px] rounded-xl bg-slate-900 px-5 py-4 text-white">
           <span className="block text-xs font-semibold uppercase tracking-wide">Direto do Congresso</span>
-          <strong className="block text-lg">Congresso Nacional recebe velório de Eunício Oliveira nesta terça-feira</strong>
-          <span className="block text-sm">Paulo Fayad acompanha a despedida no Salão Negro.</span>
+          <strong className="block text-lg">Familiares e autoridades prestam homenagem a Eunício Oliveira no Congresso</strong>
+          <span className="block text-sm">Hugo Motta esteve no Salão Negro. Veja as fotos da cobertura de Paulo Fayad.</span>
         </a>
 <a href="/noticia/natal-palacio-da-alvorada" className="mx-auto mt-3 block w-[calc(100%-2rem)] max-w-[1368px] rounded-xl bg-emerald-950 px-5 py-4 text-white">
           <span className="block text-xs font-semibold uppercase tracking-wide">Cultura · Brasília</span>
