@@ -29,6 +29,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   const estaticas: MetadataRoute.Sitemap = [
+    { url: BASE + '/noticia/natal-palacio-da-alvorada', lastModified: new Date('2026-12-01') },
+    { url: BASE + '/noticia/velorio-eunicio-oliveira-congresso', lastModified: new Date('2026-12-01') },
     { url: `${BASE}/`, lastModified: now, changeFrequency: 'hourly', priority: 1 },
     { url: `${BASE}/xelvya`, lastModified: new Date('2026-11-20'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/videos`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
