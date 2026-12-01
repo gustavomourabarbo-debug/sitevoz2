@@ -38,6 +38,12 @@ export default function Page() {
             <img src="/velorio-eunicio/6528.jpg" alt="Chico Vigilante no velório de Eunício Oliveira" className="max-h-[620px] w-full object-contain" loading="lazy" />
             <figcaption className="text-sm text-slate-600">Chico Vigilante no Salão Negro. Foto de Paulo Fayad/TV Voz de Brasília.</figcaption>
           </figure>
+          <section id="chegada-de-lula" className="space-y-3" aria-labelledby="lula-video-title">
+            <h2 id="lula-video-title" className="text-2xl font-bold">Lula chega ao Salão Negro para homenagear Eunício Oliveira</h2>
+            <p>O presidente Luiz Inácio Lula da Silva chegou ao Congresso Nacional para prestar homenagem ao ex-presidente do Senado.</p>
+            <video src="https://static.metricool.com/planner/202612/6885599-file-17070685483592526359.mp4" controls playsInline preload="metadata" className="mx-auto w-full max-w-sm rounded-lg bg-slate-950" aria-label="Vídeo da chegada de Lula ao Salão Negro" />
+            <p className="text-sm text-slate-600">Imagens de Paulo Fayad/TV Voz de Brasília.</p>
+          </section>
           <h2 id="homenagens-da-sociedade" className="text-2xl font-bold">Dezenas de homenagens da sociedade</h2>
           <p>Dezenas de coroas de flores acompanharam a despedida de Eunício Oliveira no Congresso. As faixas traziam mensagens de pesar e solidariedade assinadas por amigos, famílias e entidades, entre elas o MDB Nacional.</p>
           <div className="grid gap-4 sm:grid-cols-3">
