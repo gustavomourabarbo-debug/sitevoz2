@@ -38,6 +38,16 @@ export default function Page() {
             <img src="/velorio-eunicio/6528.jpg" alt="Chico Vigilante no velório de Eunício Oliveira" className="max-h-[620px] w-full object-contain" loading="lazy" />
             <figcaption className="text-sm text-slate-600">Chico Vigilante no Salão Negro. Foto de Paulo Fayad/TV Voz de Brasília.</figcaption>
           </figure>
+          <h2 id="homenagens-da-sociedade" className="text-2xl font-bold">Dezenas de homenagens da sociedade</h2>
+          <p>Dezenas de coroas de flores acompanharam a despedida de Eunício Oliveira no Congresso. As faixas traziam mensagens de pesar e solidariedade assinadas por amigos, famílias e entidades, entre elas o MDB Nacional.</p>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {[1, 2, 3].map((photo) => (
+              <figure key={photo}>
+                <img src={`/velorio-eunicio/homenagens-${photo}.jpg`} alt="Coroas de flores com mensagens em homenagem a Eunício Oliveira" className="h-auto w-full" loading="lazy" />
+                <figcaption className="text-sm text-slate-600">Paulo Fayad/TV Voz de Brasília</figcaption>
+              </figure>
+            ))}
+          </div>
           <h2 className="text-2xl font-bold">Fotos da despedida no Congresso</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {photos.map((photo) => (
