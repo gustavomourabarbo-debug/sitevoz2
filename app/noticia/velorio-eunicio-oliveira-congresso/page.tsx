@@ -33,6 +33,11 @@ export default function Page() {
           <p>Eunício morreu no domingo (29), em Brasília, aos 74 anos. Ele representou o Ceará na Câmara dos Deputados e presidiu o Senado e o Congresso Nacional de 2017 a 2019. Também foi ministro das Comunicações de 2004 a 2005.</p>
           <p>O presidente da Câmara, Hugo Motta, decretou luto oficial de três dias e destacou a capacidade de diálogo do parlamentar.</p>
           <p className="text-sm text-slate-600">Cobertura no local: Paulo Fayad, TV Voz de Brasília. Informações de serviço: Senado Federal.</p>
+          <p>O deputado distrital Chico Vigilante também esteve no Salão Negro e prestou homenagem a Eunício Oliveira.</p>
+          <figure>
+            <img src="/velorio-eunicio/6528.jpg" alt="Chico Vigilante no velório de Eunício Oliveira" className="max-h-[620px] w-full object-contain" loading="lazy" />
+            <figcaption className="text-sm text-slate-600">Chico Vigilante no Salão Negro. Foto de Paulo Fayad/TV Voz de Brasília.</figcaption>
+          </figure>
           <h2 className="text-2xl font-bold">Fotos da despedida no Congresso</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {photos.map((photo) => (
