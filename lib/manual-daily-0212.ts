@@ -1,5 +1,53 @@
 const edition = [
   {
+    slug: 'jornada-mulher-trabalhadora-matriculas-df-0212',
+    category: 'Trabalho e renda',
+    categorySlug: 'distrito-federal',
+    title: 'Jornada da Mulher Trabalhadora abre prazo de matrícula no DF',
+    time: '07:55',
+    featured_image: '/images/editorial/jornada-mulher-0212.jpg',
+    image_credit: 'Divulgação/Sedet-DF',
+    source: 'Edital Sedet-DF nº 36/2026 e Agência Brasília',
+    paragraphs: [
+      'As mulheres convocadas pela Jornada da Mulher Trabalhadora podem confirmar a matrícula nesta quarta-feira (2). O prazo vai até 7 de dezembro para as turmas gratuitas do Itapoã e de Sobradinho II.',
+      'A Secretaria de Desenvolvimento Econômico, Trabalho e Renda do Distrito Federal abriu 165 vagas nesta edição. São 79 no Itapoã e 86 em Sobradinho II.',
+      'A confirmação deve ser feita das 9h às 12h ou das 14h às 17h, nos locais indicados no edital. A relação de convocadas tem divulgação prevista a partir de 1º de dezembro.',
+      'As convocadas precisam apresentar documento de identidade com foto e CPF. Também é solicitado comprovante de residência no DF ou declaração de próprio punho.',
+      'A programação inclui cursos de alongamento de unhas, extensão de cílios e formação de trancistas. Há turmas de manhã e à tarde.',
+      'Os documentos podem ser entregues nas agências do trabalhador ou nas unidades que receberão as aulas, conforme o edital. O início das atividades está previsto para 8 de dezembro.',
+      'Quem se inscreveu deve conferir a convocação da Sedet para verificar a turma, o endereço e os documentos antes de sair de casa.',
+    ],
+    analysis: [
+      'A confirmação presencial concentra em poucos dias a passagem da inscrição para a vaga efetiva. Divulgar com clareza os endereços reduz o risco de deslocamentos desnecessários.',
+      'Oferecer manhã e tarde ajuda quem precisa conciliar estudo e trabalho. A facilidade de transporte até a unidade também pesa na permanência das alunas.',
+      'A conclusão dos cursos e o ingresso das alunas no mercado ajudam a avaliar o impacto dessa formação sobre a renda.',
+    ],
+  },
+  {
+    slug: 'ana-amelia-cidada-honoraria-brasilia-0212',
+    category: 'Política',
+    categorySlug: 'politica',
+    title: 'Câmara do DF homenageia Ana Amélia Lemos nesta quarta-feira',
+    time: '07:50',
+    featured_image: '/images/editorial/ana-amelia-0212.jpg',
+    image_credit: 'Agência Senado — arquivo',
+    source: 'Agenda oficial da Câmara Legislativa do Distrito Federal',
+    paragraphs: [
+      'A Câmara Legislativa do Distrito Federal marcou para as 19h desta quarta-feira (2) a sessão solene de entrega do título de Cidadã Honorária de Brasília à jornalista e ex-senadora Ana Amélia Lemos.',
+      'A solenidade está prevista no plenário da Câmara Legislativa. A deputada distrital Paula Belmonte consta como autora na agenda oficial.',
+      'A programação indica transmissão pela TV Câmara Distrital e pelo canal da Casa no YouTube.',
+      'Ana Amélia representou o Rio Grande do Sul no Senado Federal. Seu retrato oficial no acervo da Agência Senado é de 2011.',
+      'A entrega da homenagem fecha uma agenda que inclui reunião da Comissão de Assuntos Sociais às 10h, na Sala de Comissão Itamar Pinheiro Lima.',
+      'Às 15h, a Câmara prevê sessão ordinária no plenário, também com transmissão indicada pelos canais institucionais.',
+      'Quem pretende acompanhar a cerimônia pode consultar a agenda da Casa para verificar eventuais mudanças de horário e informações de acesso.',
+    ],
+    analysis: [
+      'A homenagem traz ao plenário uma trajetória que passou pelo jornalismo e pela representação parlamentar.',
+      'A transmissão torna a sessão acessível a quem acompanha a programação legislativa fora do plenário.',
+      'A consulta à agenda permite acompanhar, no mesmo dia, atividades de comissão, plenário e solenidade, cada uma com finalidade própria.',
+    ],
+  },
+  {
     slug: 'df-consulta-transporte-mobilidade-0212',
     category: 'Distrito Federal',
     categorySlug: 'distrito-federal',
@@ -47,7 +95,7 @@ const edition = [
   },
 ];
 
-export const manualDaily0212 = edition.map(({ time, paragraphs, analysis, ...story }) => ({
+export const manualDaily0212 = edition.map(({ time, paragraphs, analysis, source = 'Agência Brasília, 01/12/2026', ...story }) => ({
   ...story,
   id: story.slug,
   date: `2026-12-02T${time}:00-03:00`,
@@ -57,6 +105,6 @@ export const manualDaily0212 = edition.map(({ time, paragraphs, analysis, ...sto
     ...paragraphs.map(paragraph => `<p>${paragraph}</p>`),
     '<h2>Análise da redação</h2>',
     ...analysis.map(paragraph => `<p>${paragraph}</p>`),
-    `<p><small>Apuração: Agência Brasília, 01/12/2026. Foto: ${story.image_credit}.</small></p>`,
+    `<p><small>Apuração: ${source}. Foto: ${story.image_credit}.</small></p>`,
   ].join(''),
 }));
