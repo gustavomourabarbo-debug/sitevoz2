@@ -97,8 +97,9 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
   const categoriaSlug =
     post._embedded?.['wp:term']?.[0]?.[0]?.slug || '';
   const data = new Date(post.date).toLocaleDateString('pt-BR', {
-    day: 'numeric',
-    month: 'long',
+    timeZone: 'America/Sao_Paulo',
+    day: '2-digit',
+    month: '2-digit',
     year: 'numeric',
   });
 
@@ -264,7 +265,8 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
                           r._embedded?.['wp:featuredmedia']?.[0]
                             ?.source_url || '';
                         const rData = new Date(r.date).toLocaleDateString(
-                          'pt-BR'
+                          'pt-BR',
+                          { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric' }
                         );
 
                         return (

@@ -1,3 +1,4 @@
+import { manualDaily0212 } from './manual-daily-0212';
 import { manualDaily0112 } from './manual-daily-0112';
 import { manualDaily2311 } from './manual-daily-2311';
 import { manualDaily0410 } from './manual-daily-0410';
@@ -616,7 +617,7 @@ const manualNoite2911 = [
     "image_credit": "Paulo Pinto / Agência Brasil — foto de arquivo"
   }
 ];
-function allManual(){return[...manualDaily0112,...manualNoite2911,...manualDaily2911,...manualDaily2811,...manualDaily2311,...manualDaily0410,...manualMorning1509,...manualDaily1509,...manualPolitica1409Noite,...manualPolitica1409,...manualDaily1409,...manualDaily1309,...manualDaily1209,...manualPolitica1109];}
+function allManual(){return[...manualDaily0212,...manualDaily0112,...manualNoite2911,...manualDaily2911,...manualDaily2811,...manualDaily2311,...manualDaily0410,...manualMorning1509,...manualDaily1509,...manualPolitica1409Noite,...manualPolitica1409,...manualDaily1409,...manualDaily1309,...manualDaily1209,...manualPolitica1109];}
 function mergeManual(items:any[]){const manual=allManual().map(normalizeLovablePost);const slugs=new Set(manual.map((p:any)=>p.slug));return byDateDesc([...manual,...items.filter((p:any)=>!slugs.has(p.slug))]);}
 export async function getPosts(limit=12){const live=await fetchLiveNews(Math.max(limit,150));const source=live&&live.length>0?live:loadStaticNews();return enrichPostsWithImages(mergeManual(source).slice(0,limit));}
 export async function getInterviewPosts(limit=5){const all=await getPosts(150);return all.filter((news:any)=>news.categorySlug==='entrevista'||news.categorySlug==='entrevistas'||news.category==='Agenda Voz').slice(0,limit);}

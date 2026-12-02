@@ -1,3 +1,4 @@
+import { manualDaily0112 } from '@/lib/manual-daily-0112';
 import { boletim2711 } from '@/lib/boletim-2711';
 import DetranCampaignBanner from '@/components/common/DetranCampaignBanner';
 import Header from '@/components/layout/Header';
@@ -55,14 +56,24 @@ export default async function Home() {
     });
 
   const agora = Date.now();
-  const diaBrasilia = (d: Date) => new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
-  const hoje = diaBrasilia(new Date(agora));
-  const atuais = recentes.filter((p:any)=>{const raw=p?.published_at || p?.date || p?.created_at; if(!raw || !p.slug) return false; const data=new Date(raw); return Number.isFinite(data.getTime()) && data.getTime()<=agora && diaBrasilia(data)===hoje;});
-  const anteriores = recentes.filter((p:any)=>{const raw=p?.published_at || p?.date || p?.created_at; const ts=new Date(raw || 0).getTime(); return p.slug && Number.isFinite(ts) && ts<=agora && !atuais.includes(p);});
-  const noticias2911 = anteriores.filter((post: any) =>
-    diaBrasilia(new Date(post.published_at || post.date || post.created_at)) === '2026-11-29'
-  );
-  const capaAtual = atuais.length ? atuais : anteriores.slice(0, 12);
+  const formatoData = new Intl.DateTimeFormat('pt-BR', {
+    timeZone: 'America/Sao_Paulo',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  });
+  const dataPost = (post: any) => new Date(post.published_at || post.date || post.created_at);
+  const publicados = recentes.filter((post: any) => post.slug && dataPost(post).getTime() <= agora);
+  const hoje = formatoData.format(agora);
+  const atuais = publicados.filter((post: any) => formatoData.format(dataPost(post)) === hoje);
+  const anteriores = publicados.filter((post: any) => formatoData.format(dataPost(post)) !== hoje);
+  const noticias2911 = anteriores.filter((post: any) => formatoData.format(dataPost(post)) === '29/11/2026');
+
+  const slugsDestaques = new Set(manualDaily0112.map(post => post.slug));
+  const destaques = publicados.filter((post: any) => slugsDestaques.has(post.slug));
+  const demais = (atuais.length ? atuais : anteriores)
+    .filter((post: any) => !slugsDestaques.has(post.slug));
+  const capaAtual = [...destaques, ...demais.slice(0, 30 - destaques.length)];
   const categories: { title: string; category: string }[] = [
     { title: 'Política', category: 'politica' }, { title: 'Distrito Federal', category: 'distrito-federal' },
     { title: 'Economia', category: 'economia' }, { title: 'Turismo', category: 'turismo' },
@@ -87,7 +98,7 @@ export default async function Home() {
           <span className="block text-sm">Confira a programação da edição de 2026.</span>
         </a>
         <a href="https://www.voznewsbrasil.com.br/gastronomia/#entre-lagos" className="mx-auto mt-3 block w-[calc(100%-2rem)] max-w-[1368px] rounded-xl bg-emerald-900 px-5 py-4 text-white shadow-sm"><span className="block text-xs font-bold uppercase tracking-widest text-amber-200">Turismo e lazer · Brasília</span><strong className="mt-1 block text-xl font-black">Pesque-pague Entre Lagos: um domingo em família</strong><span className="mt-1 block text-sm">Conheça o destaque especial e a vitrine de hotéis rurais e urbanos →</span></a>
-<section className="mx-auto grid max-w-[1400px] items-start gap-5 px-4 py-5 lg:grid-cols-[minmax(0,1fr)_220px]" aria-label="Notícias de hoje e charges"><div className="min-w-0"><h1 className="mb-4 border-b-2 border-amber-500 pb-3 text-3xl font-black text-slate-950">{atuais.length ? "NOTÍCIAS DE HOJE" : "ÚLTIMAS NOTÍCIAS"}</h1><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{capaAtual.slice(0,30).map((p:any)=><a key={p.slug || p.id} href={'/noticia/'+encodeURIComponent(p.slug)} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-lg"><figure className="relative bg-slate-100"><img src={p.featured_image} alt={String(p.title?.rendered || p.title || '').replace(/<[^>]*>/g,'')} className="block aspect-video w-full object-contain" loading="lazy"/>{p.image_credit && <figcaption className="absolute right-1 top-2 bg-black/75 p-1 text-[9px] text-white [writing-mode:vertical-rl]">{p.image_credit}</figcaption>}</figure><div className="p-4"><p className="text-xs font-bold uppercase text-blue-800">{p.category || 'Notícias'} · {diaBrasilia(new Date(p.published_at || p.date || p.created_at))}</p><h2 className="mt-2 text-xl font-black leading-tight text-slate-950">{String(p.title?.rendered || p.title || '').replace(/<[^>]*>/g,'')}</h2><p className="mt-2 text-sm text-slate-700">{String(p.excerpt?.rendered || p.excerpt || '').replace(/<[^>]*>/g,'').slice(0,180)}</p></div></a>)}</div>{capaAtual.length===0 && <p className="text-slate-600">As editorias e o acervo seguem disponíveis abaixo.</p>}</div><aside id="charges" className="rounded-xl border border-slate-200 bg-white p-3"><a href="/charges" className="mb-3 block border-b border-slate-200 pb-2 text-lg font-black text-slate-950">CHARGES →</a><div className="grid grid-cols-2 gap-3 lg:grid-cols-1"><a href="/charges#charge-trabuco-2026-11-27" aria-label="Assistir à charge de Trabuco" className="block"><video src="https://static.metricool.com/planner/202611/6885599-file-16867010696485176087.mp4#t=0.5" preload="metadata" muted playsInline className="pointer-events-none aspect-video w-full rounded bg-slate-100 object-contain"/><span className="block text-xs font-bold text-slate-800">▶ Trabuco</span><span className="sr-only">Trabuco</span></a><a href="/charges#charge-caixa-brb-2026-11-27" aria-label="Assistir à charge Caixa e BRB" className="relative block"><video src="https://static.metricool.com/planner/202611/6885599-file-16205665926275444574.mp4#t=0.5" preload="metadata" muted playsInline className="pointer-events-none aspect-video w-full rounded bg-slate-100 object-contain"/><span aria-hidden="true" className="absolute inset-0 grid place-items-center text-2xl text-white drop-shadow">▶</span><span className="sr-only">Caixa e BRB</span></a></div><a href="/charges" className="mt-3 block text-xs font-bold text-blue-800">Ver todas as charges</a></aside></section>
+<section className="mx-auto grid max-w-[1400px] items-start gap-5 px-4 py-5 lg:grid-cols-[minmax(0,1fr)_220px]" aria-label="Notícias de hoje e charges"><div className="min-w-0"><h1 className="mb-4 border-b-2 border-amber-500 pb-3 text-3xl font-black text-slate-950">NOTÍCIAS EM DESTAQUE</h1><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{capaAtual.slice(0,30).map((p:any)=><a key={p.slug || p.id} href={'/noticia/'+encodeURIComponent(p.slug)} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-lg"><figure className="relative bg-slate-100"><img src={p.featured_image} alt={String(p.title?.rendered || p.title || '').replace(/<[^>]*>/g,'')} className="block aspect-video w-full object-contain" loading="lazy"/>{p.image_credit && <figcaption className="absolute right-1 top-2 bg-black/75 p-1 text-[9px] text-white [writing-mode:vertical-rl]">{p.image_credit}</figcaption>}</figure><div className="p-4"><p className="text-xs font-bold uppercase text-blue-800">{p.category || 'Notícias'} · {formatoData.format(dataPost(p))}</p><h2 className="mt-2 text-xl font-black leading-tight text-slate-950">{String(p.title?.rendered || p.title || '').replace(/<[^>]*>/g,'')}</h2><p className="mt-2 text-sm text-slate-700">{String(p.excerpt?.rendered || p.excerpt || '').replace(/<[^>]*>/g,'').slice(0,180)}</p></div></a>)}</div>{capaAtual.length===0 && <p className="text-slate-600">As editorias e o acervo seguem disponíveis abaixo.</p>}</div><aside id="charges" className="rounded-xl border border-slate-200 bg-white p-3"><a href="/charges" className="mb-3 block border-b border-slate-200 pb-2 text-lg font-black text-slate-950">CHARGES →</a><div className="grid grid-cols-2 gap-3 lg:grid-cols-1"><a href="/charges#charge-trabuco-2026-11-27" aria-label="Assistir à charge de Trabuco" className="block"><video src="https://static.metricool.com/planner/202611/6885599-file-16867010696485176087.mp4#t=0.5" preload="metadata" muted playsInline className="pointer-events-none aspect-video w-full rounded bg-slate-100 object-contain"/><span className="block text-xs font-bold text-slate-800">▶ Trabuco</span><span className="sr-only">Trabuco</span></a><a href="/charges#charge-caixa-brb-2026-11-27" aria-label="Assistir à charge Caixa e BRB" className="relative block"><video src="https://static.metricool.com/planner/202611/6885599-file-16205665926275444574.mp4#t=0.5" preload="metadata" muted playsInline className="pointer-events-none aspect-video w-full rounded bg-slate-100 object-contain"/><span aria-hidden="true" className="absolute inset-0 grid place-items-center text-2xl text-white drop-shadow">▶</span><span className="sr-only">Caixa e BRB</span></a></div><a href="/charges" className="mt-3 block text-xs font-bold text-blue-800">Ver todas as charges</a></aside></section>
 <section aria-label="Agendas públicas" className="mx-auto max-w-[1400px] px-4 pb-4"><div className="grid max-w-[856px] grid-cols-1 items-start gap-3 sm:grid-cols-2"><div id="agenda-governadora">
           <details className="group w-full max-w-[420px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <summary className="flex cursor-pointer list-none items-center gap-3 p-4 text-slate-900 hover:bg-slate-50 focus-visible:outline focus-visible:outline-blue-700 [&::-webkit-details-marker]:hidden">
@@ -274,7 +285,7 @@ export default async function Home() {
                 <a href={`/noticia/${encodeURIComponent(p.slug)}`} className="block">
                   <img src={p.featured_image} alt="" loading="lazy" className="h-44 w-full object-cover" />
                   <div className="p-5">
-                    <p className="mb-2 text-xs font-semibold text-slate-500">{p.category || 'Jornalismo'} · {p.date ? new Date(p.date).toLocaleDateString('pt-BR') : 'Arquivo'}</p>
+                    <p className="mb-2 text-xs font-semibold text-slate-500">{p.category || 'Jornalismo'} · {p.date ? formatoData.format(new Date(p.date)) : 'Arquivo'}</p>
                     <h3 className="text-lg font-bold text-slate-900">{String(p.title?.rendered || p.title || '').replace(/<[^>]*>/g, '')}</h3>
                     <p className="mt-3 text-sm text-slate-600">{String(p.excerpt?.rendered || p.excerpt || '').replace(/<[^>]*>/g, '').slice(0, 180)}</p>
                     <span className="mt-4 inline-block font-semibold text-green-700">Ler reportagem completa</span>
