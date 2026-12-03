@@ -18,14 +18,20 @@ function StoryCard({ story, lead = false, compact = false }: { story: CoverStory
   return (
     <article className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white">
       <a href={story.href} className={`group h-full focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700 ${compact ? "grid grid-cols-[minmax(0,37%)_minmax(0,1fr)]" : "block"}`}>
-        <figure className={`relative overflow-hidden bg-slate-900 ${compact ? "min-h-[125px]" : ""}`}>
-          <img
-            src={story.image}
-            alt=""
-            loading={lead ? 'eager' : 'lazy'}
-            className={lead ? 'block aspect-[16/9] w-full object-cover' : compact ? 'absolute inset-0 h-full w-full object-cover' : 'block aspect-[2/1] w-full object-cover'}
-          />
-          {story.credit && <figcaption className="absolute bottom-0 right-0 max-w-[95%] bg-slate-950/85 px-2 py-1 text-right text-[11px] text-white">{story.credit}</figcaption>}
+        <figure className={`grid grid-cols-[minmax(0,1fr)_auto] overflow-hidden bg-slate-900 ${compact ? "min-h-[125px]" : ""}`}>
+          <div className="relative min-w-0">
+            <img
+              src={story.image}
+              alt=""
+              loading={lead ? 'eager' : 'lazy'}
+              className={lead ? 'block aspect-[16/9] w-full object-cover' : compact ? 'absolute inset-0 h-full w-full object-cover' : 'block aspect-[2/1] w-full object-cover'}
+            />
+          </div>
+          {story.credit && (
+            <figcaption className="bg-slate-950 px-0.5 py-1 text-[9px] leading-none text-white [overflow-wrap:anywhere] [writing-mode:vertical-rl]">
+              {story.credit}
+            </figcaption>
+          )}
         </figure>
         <div className={lead ? 'p-5 sm:p-7' : 'p-4'}>
           <p className="flex flex-wrap items-center gap-x-2 text-xs font-semibold text-slate-600">
