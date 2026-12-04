@@ -1,3 +1,4 @@
+import { edicao0312 } from '@/lib/edicao-0312-autoral';
 import { CoverSponsors, EditorialCover, PreviousCover, type CoverStory } from '@/components/home/EditorialCover';
 import { boletim2711 } from '@/lib/boletim-2711';
 import DetranCampaignBanner from '@/components/common/DetranCampaignBanner';
@@ -78,98 +79,7 @@ export default async function Home() {
     image: post.featured_image,
     credit: post.image_credit,
   });
-  const edicaoDezembro03: CoverStory[] = [
-    {
-      "category": "Segurança Pública",
-      "title": "Lula cria Ministério da Segurança Pública e indica Alckmin para chefiar a pasta",
-      "excerpt": "A medida provisória foi assinada após a promulgação da PEC da Segurança no Congresso. A emenda reforça a integração entre as esferas de governo.",
-      "href": "https://www1.folha.uol.com.br/cotidiano/2026/12/congresso-promulga-pec-da-seguranca-e-abre-caminho-para-lula-criar-ministerio-de-alckmin.shtml",
-      "image": "https://www.gov.br/sri/pt-br/noticias/pec-da-seguranca-publica-e-aprovada-por-unanimidade-no-senado-federal/img_1327.jpeg/@@images/61984cb5-295e-4bd1-86c1-b5b17cf1ef56.jpeg",
-      "credit": "Pedro Reis/Ascom-SRI · arquivo",
-      "date": "03/12/2026"
-    },
-    {
-      "category": "Cidadania",
-      "title": "GDF leva ao Senado propostas para ampliar a inclusão no trabalho",
-      "excerpt": "O debate tratou de como as compras públicas podem abrir oportunidades para pessoas com deficiência.",
-      "href": "https://www.agenciabrasilia.df.gov.br/w/gdf-leva-ao-senado-propostas-para-fortalecer-a-inclusao-profissional-de-pessoas-com-deficiencia",
-      "image": "https://www.agenciabrasilia.df.gov.br/documents/d/guest/55687644176_5845c988ce_z-jpg",
-      "credit": "Carolina Curi/Agência Senado",
-      "date": "03/12/2026"
-    },
-    {
-      "category": "Turismo e esporte",
-      "title": "Final da Copa do Brasil terá atendimento turístico no estádio",
-      "excerpt": "A Secretaria de Turismo do DF levará uma unidade móvel para orientar visitantes e torcedores.",
-      "href": "https://www.agenciabrasilia.df.gov.br/w/final-da-copa-do-brasil-tera-cat-movel-no-estadio-para-orientar-torcedores",
-      "image": "https://www.agenciabrasilia.df.gov.br/documents/d/guest/cat-1-jpg",
-      "credit": "Joel Rodrigues/Agência Brasília",
-      "date": "03/12/2026"
-    },
-    {
-      "category": "Saúde",
-      "title": "Hospital Regional da Asa Norte fará atendimento para avaliar lesões de pele",
-      "excerpt": "A ação está marcada para sábado, dia 5, com previsão de atendimento a 500 pessoas na campanha Dezembro Laranja.",
-      "href": "https://www.agenciabrasilia.df.gov.br/w/hran-realiza-atendimentos-para-diagnostico-de-cancer-de-pele-neste-sabado-5-",
-      "image": "https://www.agenciabrasilia.df.gov.br/documents/d/guest/saude-foto-tony-oliveira-3-jpg-1",
-      "credit": "Tony Oliveira/Agência Brasília · arquivo",
-      "date": "03/12/2026"
-    },
-    {
-      "category": "Direitos e trabalho",
-      "title": "Encontro discute vagas para mulheres que sofreram violência doméstica",
-      "excerpt": "A Secretaria da Mulher reuniu representantes do poder público e de empresas para ampliar as oportunidades de trabalho.",
-      "href": "https://www.agenciabrasilia.df.gov.br/w/encontro-conexao-debate-oportunidades-de-emprego-para-mulheres-vitimas-de-violencia-domestica",
-      "image": "https://www.agenciabrasilia.df.gov.br/documents/d/guest/3-12-foto-smdf-jpeg",
-      "credit": "Divulgação/SMDF",
-      "date": "03/12/2026"
-    },
-    {
-      "category": "Saúde e renda",
-      "title": "Pacientes do Hospital de Base recebem formação para empreender",
-      "excerpt": "A iniciativa oferece 50 horas de atividades de artesanato, beleza e empreendedorismo a 12 mulheres em tratamento contra o câncer.",
-      "href": "https://www.agenciabrasilia.df.gov.br/w/mulheres-em-tratamento-contra-o-cancer-descobrem-novas-possibilidades-de-geracao-de-renda",
-      "image": "https://www.agenciabrasilia.df.gov.br/documents/d/guest/img_6622-jpg-jpeg",
-      "credit": "Divulgação/IgesDF",
-      "date": "03/12/2026"
-    },
-    {
-      "category": "Distrito Federal",
-      "title": "Plano Piloto terá ação de acolhimento em quatro pontos na sexta",
-      "excerpt": "As equipes farão abordagens a pessoas em situação de rua em quatro locais da região administrativa.",
-      "href": "https://www.agenciabrasilia.df.gov.br/w/plano-piloto-recebem-acao-de-acolhimento-a-populacao-em-situacao-de-rua-nesta-sexta-4-",
-      "image": "https://www.agenciabrasilia.df.gov.br/documents/d/guest/dentro-95-jpg-1",
-      "credit": "Paulo H. Carvalho/Agência Brasília · imagem de arquivo",
-      "date": "03/12/2026"
-    },
-    {
-      "category": "Energia",
-      "title": "Manutenção interrompe fornecimento em pontos de Samambaia na sexta",
-      "excerpt": "A suspensão temporária prevista para o dia 4 vai permitir intervenções na rede elétrica. Veja os endereços e o horário no aviso.",
-      "href": "https://www.agenciabrasilia.df.gov.br/w/enderecos-de-samambaia-terao-fornecimento-de-energia-suspenso-nesta-sexta-feira-4-",
-      "image": "https://www.agenciabrasilia.df.gov.br/documents/d/guest/dentro-4-33-jpg",
-      "credit": "Lúcio Bernardo Jr./Agência Brasília · imagem de arquivo",
-      "date": "03/12/2026"
-    },
-    {
-      "category": "Tecnologia",
-      "title": "Câmara aprova projeto de regras para grandes plataformas digitais",
-      "excerpt": "O texto estabelece regras econômicas para os mercados digitais e segue para análise do Senado.",
-      "href": "https://www.uol.com.br/tilt/noticias/redacao/2026/12/03/camara-pl-das-big-techs-mercados-digitais.ghtm",
-      "image": "https://imagens.ebc.com.br/i6T3j3xXCS0h1OqZyVRODjl0tos=/1170x700/smart/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/11/29/fab_conclui_lancamento_comercial_em_alcantara.jpg?itok=Z_bHeTpe",
-      "credit": "FAB/Divulgação · imagem de arquivo",
-      "date": "03/12/2026"
-    },
-    {
-      "category": "Política econômica",
-      "title": "Lula discute novo ajuste fiscal com presidentes da Câmara e do Senado",
-      "excerpt": "Hugo Motta, Davi Alcolumbre e Bruno Moretti participaram da reunião sobre as medidas em discussão no governo.",
-      "href": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/03/lula-se-reune-com-motta-alcolumbre-e-moretti-e-discute-novo-ajuste-fiscal.ghtm",
-      "image": "https://imagens.ebc.com.br/_zBVPg3qlnE1l6Dy8_ts1X1_ojw=/1170x700/smart/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/11/29/pzzb1795.jpg?itok=m9Fid7zD",
-      "credit": "Fabio Rodrigues-Pozzebom/Agência Brasil · arquivo",
-      "date": "03/12/2026"
-    }
-  ];
+  const edicaoDezembro03: CoverStory[] = edicao0312.map(({slug, ...story}) => ({...story, href: '/noticia/' + slug}));
   const publicarEdicaoDezembro03 = hoje === '03/12/2026';
   const capaAtual = publicarEdicaoDezembro03
     ? edicaoDezembro03
