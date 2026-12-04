@@ -1,3 +1,4 @@
+import { edicao0312 } from '@/lib/edicao-0312-autoral';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
@@ -18,6 +19,14 @@ function textField(value: unknown): string {
   return '';
 }
 
+async function editorialPost(slug: string): Promise<any> {
+  const s = edicao0312.find(item => item.slug === slug);
+  if (!s) return getPostBySlug(slug);
+  return { slug, title: s.title, excerpt: s.excerpt, date: '2026-12-03T18:00:00-03:00', image_credit: s.credit,
+    content: s.paragraphs.map(p => '<p>' + p + '</p>').join('') + '<p><small>Fonte da informação: ' + s.source + '. Texto editorial da TV Voz de Brasília.</small></p>',
+    _embedded: { 'wp:featuredmedia': [{source_url:s.image}], author:[{name:'Redação TV Voz de Brasília'}], 'wp:term':[[{name:s.category,slug:'noticias'}]] }
+  };
+}
 export const dynamicParams = true;
 export const revalidate = 60;
 
@@ -33,7 +42,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const post = await getPostBySlug(params.slug);
+  const post = await editorialPost(params.slug);
   if (!post) return { title: 'Notícia não encontrada — TV Voz de Brasília' };
   const titulo = textField(post.title).replace(/<[^>]+>/g, '');
   const bruto = (textField(post.excerpt) || textField(post.content)).replace(/<[^>]+>/g, '').trim();
@@ -66,7 +75,7 @@ export default async function NoticiaPage({
 }: {
   params: { slug: string };
 }) {
-  const post = await getPostBySlug(params.slug);
+  const post = await editorialPost(params.slug);
   const related = await getPosts(6);
 
   if (!post) {
@@ -147,6 +156,7 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
                   />
                 )}
 
+                {(post as any).image_credit && <div className="px-3 text-right text-[10px] text-slate-500">{(post as any).image_credit}</div>}
                 <div className="p-5 md:p-12">
                   <div className="mb-4">
                     <Link
