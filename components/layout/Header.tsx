@@ -19,6 +19,8 @@ export default function Header({ dataEdicao }: { dataEdicao?: string } = {}) {
 
   const mainMenuItems = [
     { label: 'Início', href: '/' },
+    { label: 'Eventos', href: '/eventos' },
+    { label: 'Corridas', href: '/corridas' },
     { label: 'Entrevistas', href: '/entrevistas' },
     { label: 'Vídeos Virais', href: '/videos' },
     { label: 'Charges', href: '/charges' },
