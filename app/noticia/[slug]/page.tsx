@@ -1,3 +1,4 @@
+import { edicao0412 } from '@/lib/edicao-0412-autoral';
 import { edicao0312 } from '@/lib/edicao-0312-autoral';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
@@ -20,9 +21,9 @@ function textField(value: unknown): string {
 }
 
 async function editorialPost(slug: string): Promise<any> {
-  const s = edicao0312.find(item => item.slug === slug);
+  const s = [...edicao0412, ...edicao0312].find(item => item.slug === slug);
   if (!s) return getPostBySlug(slug);
-  return { slug, title: s.title, excerpt: s.excerpt, date: '2026-12-03T18:00:00-03:00', image_credit: s.credit,
+  return { slug, title: s.title, excerpt: s.excerpt, date: s.date.split('/').reverse().join('-') + 'T12:00:00-03:00', image_credit: s.credit,
     content: s.paragraphs.map(p => '<p>' + p + '</p>').join('') + '<p><small>Fonte da informação: ' + s.source + '. Texto editorial da TV Voz de Brasília.</small></p>',
     _embedded: { 'wp:featuredmedia': [{source_url:s.image}], author:[{name:'Redação TV Voz de Brasília'}], 'wp:term':[[{name:s.category,slug:'noticias'}]] }
   };

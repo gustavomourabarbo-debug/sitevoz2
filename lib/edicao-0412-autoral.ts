@@ -1,0 +1,222 @@
+export const edicao0412 = [
+  {
+    "slug": "ministerio-seguranca-publica-mp-alckmin-0412",
+    "category": "Política",
+    "title": "Lula publica medida provisória que cria Ministério da Segurança Pública",
+    "excerpt": "Geraldo Alckmin vai comandar a pasta, que passa a reunir as polícias Federal, Rodoviária Federal e Penal Federal.",
+    "image": "https://www.gov.br/sri/pt-br/noticias/pec-da-seguranca-publica-e-aprovada-por-unanimidade-no-senado-federal/img_1327.jpeg/@@images/61984cb5-295e-4bd1-86c1-b5b17cf1ef56.jpeg",
+    "credit": "Pedro Reis/Ascom-SRI · arquivo",
+    "source": "Estadão Conteúdo/UOL e Congresso Nacional",
+    "date": "04/12/2026",
+    "paragraphs": [
+      "O presidente Luiz Inácio Lula da Silva publicou nesta sexta-feira (4) a Medida Provisória nº 1.405, que cria o Ministério da Segurança Pública.",
+      "O vice-presidente Geraldo Alckmin foi escolhido para chefiar o novo ministério.",
+      "A publicação no Diário Oficial da União formaliza a divisão das atribuições federais de Justiça e Segurança Pública.",
+      "A Polícia Federal passa para a nova pasta.",
+      "A Polícia Rodoviária Federal também fica sob a estrutura do ministério.",
+      "A Polícia Penal Federal integra o mesmo conjunto de órgãos.",
+      "O Fundo Nacional Antidrogas permanece no Ministério da Justiça.",
+      "O Fundo de Defesa de Direitos Difusos também fica com a Justiça.",
+      "A Agência Brasileira de Inteligência sai da Casa Civil e passa para o Ministério da Justiça.",
+      "A medida provisória produz efeitos imediatos e segue para análise da Câmara e do Senado."
+    ]
+  },
+  {
+    "slug": "celina-leao-posse-proerd-0412",
+    "category": "Distrito Federal",
+    "title": "Celina Leão prevê missa e culto para marcar a posse em janeiro",
+    "excerpt": "Governadora detalhou os planos após participar da formatura do Proerd em Vicente Pires.",
+    "image": "https://agenciabrasilia.df.gov.br/documents/d/guest/dentro-406-jpg",
+    "credit": "Matheus Borges/Agência Brasília · formatura do Proerd",
+    "source": "Planalto News e Agência Brasília",
+    "date": "04/12/2026",
+    "paragraphs": [
+      "A governadora Celina Leão disse que pretende marcar sua posse com uma missa pela manhã e um culto.",
+      "Ela anunciou os planos na quinta-feira (3), após participar de uma formatura do Proerd.",
+      "A declaração tratou da programação que acompanha a solenidade oficial da Câmara Legislativa.",
+      "Celina descartou shows e festas de grande porte para a celebração.",
+      "A governadora disse que as cerimônias religiosas servirão para agradecer e pedir força para o mandato.",
+      "O anúncio foi feito em Vicente Pires, onde a formatura reuniu cerca de três mil estudantes.",
+      "O programa de prevenção coordenado pela Polícia Militar formou mais de 17 mil alunos no DF em 2026, segundo a Agência Brasília.",
+      "Na quarta-feira (2), Celina recebeu a primeira-dama Janja no Palácio do Buriti.",
+      "O encontro tratou dos preparativos para a posse presidencial, cuja coordenação geral está a cargo de Janja.",
+      "Segundo o Planalto News, a posse da governadora está prevista para 6 de janeiro."
+    ]
+  },
+  {
+    "slug": "stf-julgamento-lei-dosimetria-0412",
+    "category": "Justiça",
+    "title": "STF abre análise da Lei da Dosimetria no plenário virtual",
+    "excerpt": "A Corte examina ações que questionam regras com possíveis efeitos sobre as penas da trama golpista e do 8 de Janeiro.",
+    "image": "https://sbtnews.sbt.com.br/imagens/sede_stf_brasilia_7ade11709a.jpg",
+    "credit": "Antonio Augusto/STF · arquivo",
+    "source": "SBT News e UOL",
+    "date": "04/12/2026",
+    "paragraphs": [
+      "O Supremo Tribunal Federal abre nesta sexta-feira (4) o julgamento de ações contra a Lei da Dosimetria.",
+      "O caso será examinado no plenário virtual, onde os ministros registram votos pelo sistema eletrônico da Corte.",
+      "O início da sessão foi marcado para as 11h.",
+      "O prazo previsto para o encerramento é 15 de dezembro, às 23h59.",
+      "Quatro ações questionam a constitucionalidade da norma.",
+      "Uma das regras em discussão envolve a aplicação das penas de golpe de Estado e abolição violenta do Estado Democrático de Direito quando os dois crimes ocorrem no mesmo contexto.",
+      "Nessa hipótese, a lei prevê a aplicação da pena mais grave.",
+      "O resultado pode ter efeitos para condenados pela trama golpista e pelos ataques de 8 de janeiro de 2023.",
+      "Entre os condenados que podem ser atingidos está o ex-presidente Jair Bolsonaro.",
+      "O julgamento trata da validade da norma. Eventuais efeitos sobre penas específicas dependem da aplicação da decisão a cada caso."
+    ]
+  },
+  {
+    "slug": "final-copa-brasil-operacao-mane-0412",
+    "category": "Esportes",
+    "title": "DF prepara operação para receber 72 mil pessoas na final da Copa do Brasil",
+    "excerpt": "Grêmio e Palmeiras jogam no Mané Garrincha neste domingo (6). Plano reúne policiamento, monitoramento e atendimento de emergência.",
+    "image": "https://agenciabrasilia.df.gov.br/documents/d/guest/4-12-foto-divulgacao-ssp-df-2jpeg-jpeg",
+    "credit": "Divulgação/SSP-DF",
+    "source": "Agência Brasília e SSP-DF",
+    "date": "04/12/2026",
+    "paragraphs": [
+      "Brasília prepara uma operação integrada para a final da Copa do Brasil entre Grêmio e Palmeiras.",
+      "A partida está marcada para domingo (6) na Arena Mané Garrincha.",
+      "A expectativa da organização é de 72 mil pessoas no estádio.",
+      "A Secretaria de Segurança Pública do DF organizou o plano com as forças de segurança, a administração da arena e os responsáveis pela partida.",
+      "O policiamento inclui o acompanhamento de torcidas organizadas.",
+      "O monitoramento e o apoio ao atendimento de emergências também integram o planejamento.",
+      "O Corpo de Bombeiros ficará de prontidão, em apoio às equipes de brigadistas contratadas pelo evento.",
+      "A SSP-DF informou que não havia previsão inicial de alterações no trânsito nas imediações do estádio.",
+      "Ao fim do jogo, intervenções poderão ser adotadas conforme o movimento de pedestres e veículos.",
+      "A lista de itens proibidos inclui sinalizadores, fogos, recipientes de vidro e guarda-chuvas."
+    ]
+  },
+  {
+    "slug": "transito-df-fim-de-semana-0412",
+    "category": "Mobilidade",
+    "title": "Detran anuncia bloqueios no Eixo Monumental, no Guará e no Setor de Clubes Sul",
+    "excerpt": "Intervenções ocorrem no sábado (5) e no domingo (6) por causa de corrida, atividades comunitárias e show.",
+    "image": "https://agenciabrasilia.df.gov.br/documents/d/guest/mapa-circuito-das-estacoes-geral-jpg",
+    "credit": "Detran-DF · mapa da operação",
+    "source": "Detran-DF e Agência Brasília",
+    "date": "04/12/2026",
+    "paragraphs": [
+      "Motoristas terão mudanças no trânsito em três áreas do Distrito Federal neste fim de semana.",
+      "No sábado (5), o Detran-DF começa a atuar às 15h no Setor de Clubes Esportivos Sul pelo show no Na Praia Parque.",
+      "A rotatória e o primeiro retorno do trecho 2 serão interditados na altura do acesso ao evento.",
+      "Haverá áreas para idosos, pessoas com deficiência, táxis e veículos de aplicativo nas proximidades.",
+      "No domingo (6), o Circuito das Estações afeta as vias S1 e N1 do Eixo Monumental.",
+      "A primeira interdição no Eixo está prevista para as 6h30.",
+      "Na S1, a intervenção atinge três faixas entre a Praça do Cruzeiro e o Eixo Cultural Ibero-Americano.",
+      "Na N1, o bloqueio de três faixas vai do Eixo Cultural em direção à Epia.",
+      "A Rua do Lazer fecha acessos na Avenida Central do Guará II, perto da 4ª Delegacia de Polícia e do Edifício Consei, das 6h às 17h.",
+      "Quem vai correr no Circuito das Estações encontra a largada e a chegada na Praça do Buriti, em percursos de 5 e 10 quilômetros."
+    ]
+  },
+  {
+    "slug": "cafe-som-viola-nucleo-bandeirante-0412",
+    "category": "Cultura",
+    "title": "Café Som Viola celebra o Núcleo Bandeirante com encontro gratuito",
+    "excerpt": "O Museu Vivo da Memória Candanga recebe violeiros, alunos e o público no sábado (5), das 9h às 12h.",
+    "image": "https://agenciabrasilia.df.gov.br/documents/d/guest/foto-divulgacao-20-jpeg",
+    "credit": "Divulgação/Agência Brasília",
+    "source": "Agência Brasília",
+    "date": "04/12/2026",
+    "paragraphs": [
+      "A última edição de 2026 do Café Som Viola celebra os 70 anos do Núcleo Bandeirante.",
+      "O encontro ocorre neste sábado (5), das 9h às 12h, no Museu Vivo da Memória Candanga.",
+      "A entrada é gratuita e a programação tem classificação livre.",
+      "A dupla F. Paulo & Fillipe Viola leva ao palco modas tradicionais, clássicos caipiras e pagodes de viola.",
+      "O violeiro e produtor cultural Volmi Batista também se apresenta.",
+      "Alunos do Núcleo de Ensinamento da Viola participam do encerramento das atividades do grupo no ano.",
+      "A programação inclui um café da manhã comunitário, com contribuições do público.",
+      "O encontro homenageia trabalhadores, pioneiros e famílias que ajudaram a construir Brasília.",
+      "A iniciativa tem apoio do Fundo de Apoio à Cultura do Distrito Federal.",
+      "A programação também terá transmissão no canal do Clube do Violeiro Caipira no YouTube."
+    ]
+  },
+  {
+    "slug": "cine-brasilia-lumen-exposicoes-0412",
+    "category": "Cultura",
+    "title": "Cine Brasília recebe festival gratuito e museus mantêm exposições no fim de semana",
+    "excerpt": "A mostra Lumen segue até domingo (6). Museu de Arte de Brasília e Memorial dos Povos Indígenas também têm programação.",
+    "image": "https://agenciabrasilia.df.gov.br/documents/d/guest/lumen-foto-divulgacao-jpeg",
+    "credit": "Divulgação/Agência Brasília",
+    "source": "Agência Brasília",
+    "date": "04/12/2026",
+    "paragraphs": [
+      "O Cine Brasília recebe até domingo (6) a programação do Lumen, festival de cinema independente do Rio de Janeiro.",
+      "A mostra traz filmes nacionais e internacionais selecionados na edição de 2026.",
+      "São três sessões por dia, todas gratuitas.",
+      "Na sexta-feira (4), a primeira sessão começa às 15h, com A Tradutora e A Voz da Virgem.",
+      "A sessão das 17h10 inclui Venezia Diorama, Planetário e A Amiga do Meu Amigo.",
+      "Às 19h, a programação reúne Fragmentos Perdidos de Uma Convulsão e Bebendo e Dirigindo.",
+      "No Museu de Arte de Brasília, a exposição de longa duração apresenta obras do acervo.",
+      "A galeria temporária do museu recebe Mamafrica até 10 de janeiro.",
+      "O Memorial dos Povos Indígenas apresenta Conexões Ancestrais, composta por peças de sua coleção.",
+      "O Memorial também recebe uma exposição sobre povos e territórios indígenas no olhar de viajantes tchecos e abre de terça a domingo, das 9h às 17h."
+    ]
+  },
+  {
+    "slug": "prazo-consulta-plano-mobilidade-df-0412",
+    "category": "Distrito Federal",
+    "title": "Consulta do plano de mobilidade termina hoje e terá audiência no sábado",
+    "excerpt": "Moradores podem propor mudanças pela internet nesta sexta. Relatório será apresentado no Museu Nacional da República.",
+    "image": "https://agenciabrasilia.df.gov.br/documents/d/guest/23617673320_320ceb1450_c-1-jpg",
+    "credit": "Divulgação/Semob-DF",
+    "source": "Agência Brasília e Semob-DF",
+    "date": "04/12/2026",
+    "paragraphs": [
+      "Esta sexta-feira (4) é o último dia para sugerir mudanças no projeto de lei que institui o plano de mobilidade do DF.",
+      "A consulta está aberta no portal do Plano Diretor de Transporte Urbano.",
+      "O sistema permite apresentar contribuições sobre artigos específicos da proposta.",
+      "A etapa digital antecede a quinta audiência pública sobre o plano.",
+      "A sessão de sábado (5) está marcada para as 9h.",
+      "O encontro será no auditório do Museu Nacional da República, na Esplanada dos Ministérios.",
+      "A previsão é que a audiência termine às 12h.",
+      "O relatório final do Plano Diretor de Transporte e Mobilidade Sustentável será apresentado na reunião.",
+      "Entre os temas em discussão estão a rede de transporte coletivo, as calçadas e as ciclovias.",
+      "O prazo desta sexta se refere ao envio pela internet. A audiência é a etapa presencial prevista para o dia seguinte."
+    ]
+  },
+  {
+    "slug": "nosso-parque-legal-parcerias-df-0412",
+    "category": "Meio ambiente",
+    "title": "DF define regras para doações e parcerias em parques urbanos",
+    "excerpt": "Programa Nosso Parque Legal abre caminho para propostas de pessoas físicas e jurídicas junto às administrações regionais.",
+    "image": "https://agenciabrasilia.df.gov.br/documents/d/guest/foto-1-lucio-bernardo-jr-agencia-brasilia-jpg",
+    "credit": "Lúcio Bernardo Jr./Agência Brasília",
+    "source": "Agência Brasília",
+    "date": "04/12/2026",
+    "paragraphs": [
+      "O Governo do Distrito Federal publicou nesta sexta-feira (4) a regulamentação do programa Nosso Parque Legal.",
+      "A portaria orienta moradores, empresas e organizações que queiram contribuir para os parques urbanos.",
+      "As contribuições podem envolver doações de bens, materiais ou serviços.",
+      "Também estão previstas ações de cooperação voltadas à conservação e à melhoria dos espaços.",
+      "Interessados podem apresentar uma proposta preliminar à administração regional responsável pelo parque.",
+      "Doações com contrapartida e cooperações técnicas devem passar por chamamento público.",
+      "O mobiliário e os materiais de construção estão entre os exemplos de bens que podem ser oferecidos.",
+      "Em determinadas parcerias, a administração pode autorizar publicidade ou eventos como contrapartida.",
+      "Essas autorizações são temporárias e podem ser revistas para proteger o interesse público.",
+      "A portaria mantém a gestão dos parques sob responsabilidade do poder público."
+    ]
+  },
+  {
+    "slug": "cartao-vermelho-racismo-copa-brasil-0412",
+    "category": "Cidadania",
+    "title": "Final da Copa do Brasil terá ato coletivo contra o racismo em Brasília",
+    "excerpt": "Torcedores, jogadores e arbitragem serão convidados a erguer cartões vermelhos durante a decisão no Mané Garrincha.",
+    "image": "https://agenciabrasilia.df.gov.br/documents/d/guest/4-12-foto-divulgacao-sejus-df-jpeg",
+    "credit": "Divulgação/Sejus-DF",
+    "source": "Agência Brasília e Sejus-DF",
+    "date": "04/12/2026",
+    "paragraphs": [
+      "A final entre Grêmio e Palmeiras terá uma manifestação contra o racismo no domingo (6), em Brasília.",
+      "A Secretaria de Justiça e Cidadania do DF organiza a campanha Cartão Vermelho para o Racismo em parceria com a CBF.",
+      "Equipes da secretaria distribuirão cartões aos torcedores na entrada da Arena Mané Garrincha.",
+      "Jogadores, comissões técnicas e arbitragem também serão convidados a participar.",
+      "A proposta é que os cartões sejam erguidos simultaneamente durante a partida.",
+      "O gesto usa um símbolo conhecido do futebol para marcar o repúdio à discriminação racial.",
+      "A arena também exibirá mensagens da campanha nos telões.",
+      "Outros espaços de comunicação visual do estádio receberão as mensagens.",
+      "A ação pretende aproveitar a visibilidade da decisão nacional para incentivar o combate ao racismo.",
+      "O jogo está marcado para as 16h."
+    ]
+  }
+];
