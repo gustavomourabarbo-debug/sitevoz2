@@ -1,3 +1,4 @@
+import { edicao0612 } from '@/lib/edicao-0612-autoral';
 import { edicao0512, analiseMiriam } from '@/lib/edicao-0512-autoral';
 import { edicao0412 } from '@/lib/edicao-0412-autoral';
 import { edicao0312 } from '@/lib/edicao-0312-autoral';
@@ -22,7 +23,7 @@ function textField(value: unknown): string {
 }
 
 async function editorialPost(slug: string): Promise<any> {
-  const s = [...edicao0512, ...edicao0412, ...edicao0312].find(item => item.slug === slug);
+  const s = [...edicao0612, ...edicao0512, ...edicao0412, ...edicao0312].find(item => item.slug === slug);
   if (!s) return getPostBySlug(slug);
   const analise = slug === analiseMiriam.slug
     ? '<section aria-labelledby="analise-paulo-fayad"><h2 id="analise-paulo-fayad">Análise | O que a Globo deve explicar ao público</h2><p><strong>Por Paulo Fayad</strong></p>'
