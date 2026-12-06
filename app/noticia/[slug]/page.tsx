@@ -32,7 +32,7 @@ async function editorialPost(slug: string): Promise<any> {
   const licencaFoto = analise
     ? '<p><small><a href="https://commons.wikimedia.org/wiki/File:Miriam.leitao.jpg">Foto de arquivo</a> de Elza Fiúza/Agência Brasil, <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>. A foto é recortada na capa.</small></p>'
     : '';
-  return { slug, title: s.title, excerpt: s.excerpt, date: s.date.split('/').reverse().join('-') + 'T12:00:00-03:00', image_credit: s.credit,
+  return { slug, title: s.title, excerpt: s.excerpt, date: (s.date || (slug.endsWith('-0612') ? '06/12/2026' : '05/12/2026')).split('/').reverse().join('-') + 'T12:00:00-03:00', image_credit: s.credit,
     content: s.paragraphs.map(p => '<p>' + p + '</p>').join('') + '<p><small>Fonte da informação: ' + s.source + '. Texto editorial da TV Voz de Brasília.</small></p>' + licencaFoto + analise,
     _embedded: { 'wp:featuredmedia': [{source_url:s.image}], author:[{name:'Redação TV Voz de Brasília'}], 'wp:term':[[{name:s.category,slug:'noticias'}]] }
   };
