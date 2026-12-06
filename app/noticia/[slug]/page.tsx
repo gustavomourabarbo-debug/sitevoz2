@@ -1,3 +1,4 @@
+import { edicao0512, analiseMiriam } from '@/lib/edicao-0512-autoral';
 import { edicao0412 } from '@/lib/edicao-0412-autoral';
 import { edicao0312 } from '@/lib/edicao-0312-autoral';
 import Header from '@/components/layout/Header';
@@ -21,10 +22,17 @@ function textField(value: unknown): string {
 }
 
 async function editorialPost(slug: string): Promise<any> {
-  const s = [...edicao0412, ...edicao0312].find(item => item.slug === slug);
+  const s = [...edicao0512, ...edicao0412, ...edicao0312].find(item => item.slug === slug);
   if (!s) return getPostBySlug(slug);
+  const analise = slug === analiseMiriam.slug
+    ? '<section aria-labelledby="analise-paulo-fayad"><h2 id="analise-paulo-fayad">Análise | O que a Globo deve explicar ao público</h2><p><strong>Por Paulo Fayad</strong></p>'
+      + analiseMiriam.paragraphs.map(p => '<p>' + p + '</p>').join('') + '</section>'
+    : '';
+  const licencaFoto = analise
+    ? '<p><small><a href="https://commons.wikimedia.org/wiki/File:Miriam.leitao.jpg">Foto de arquivo</a> de Elza Fiúza/Agência Brasil, <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>. A foto é recortada na capa.</small></p>'
+    : '';
   return { slug, title: s.title, excerpt: s.excerpt, date: s.date.split('/').reverse().join('-') + 'T12:00:00-03:00', image_credit: s.credit,
-    content: s.paragraphs.map(p => '<p>' + p + '</p>').join('') + '<p><small>Fonte da informação: ' + s.source + '. Texto editorial da TV Voz de Brasília.</small></p>',
+    content: s.paragraphs.map(p => '<p>' + p + '</p>').join('') + '<p><small>Fonte da informação: ' + s.source + '. Texto editorial da TV Voz de Brasília.</small></p>' + licencaFoto + analise,
     _embedded: { 'wp:featuredmedia': [{source_url:s.image}], author:[{name:'Redação TV Voz de Brasília'}], 'wp:term':[[{name:s.category,slug:'noticias'}]] }
   };
 }

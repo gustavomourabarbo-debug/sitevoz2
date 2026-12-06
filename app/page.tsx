@@ -1,3 +1,4 @@
+import { edicao0512 } from '@/lib/edicao-0512-autoral';
 import { edicao0412 } from '@/lib/edicao-0412-autoral';
 import { edicao0312 } from '@/lib/edicao-0312-autoral';
 import { CoverSponsors, EditorialCover, PreviousCover, type CoverStory } from '@/components/home/EditorialCover';
@@ -82,16 +83,20 @@ export default async function Home() {
   });
   const edicaoDezembro03: CoverStory[] = edicao0312.map(({slug, ...story}) => ({...story, href: '/noticia/' + slug}));
   const edicaoDezembro04: CoverStory[] = edicao0412.map(({slug, ...story}) => ({...story, href: '/noticia/' + slug}));
+  const edicaoDezembro05: CoverStory[] = edicao0512.map(({slug, ...story}) => ({...story, href: '/noticia/' + slug}));
+  const dataEdicao05 = edicaoDezembro05[0].date;
+  const edicao05Disponivel = agora >= new Date('2026-12-05T00:00:00-03:00');
   const dataEdicao04 = edicaoDezembro04[0].date;
   const dataEdicao03 = edicaoDezembro03[0].date;
   const edicao04Disponivel = agora >= new Date('2026-12-04T00:00:00-03:00');
   const edicao03Disponivel = agora >= new Date('2026-12-03T00:00:00-03:00');
-  const edicaoEditorial = edicao04Disponivel ? edicaoDezembro04 : edicao03Disponivel ? edicaoDezembro03 : [];
+  const edicaoEditorial = edicao05Disponivel ? edicaoDezembro05 : edicao04Disponivel ? edicaoDezembro04 : edicao03Disponivel ? edicaoDezembro03 : [];
   const capaAtual = edicaoEditorial[0]?.date === hoje || (edicaoEditorial.length && !atuais.length)
     ? edicaoEditorial
     : (atuais.length ? atuais : anteriores).slice(0, 5).map(toCoverStory);
   const publicadosNaCapa = new Set(capaAtual.map((story: CoverStory) => story.href));
   const anterioresDaCapa: CoverStory[] = [
+    ...(edicao05Disponivel && capaAtual[0]?.date !== dataEdicao05 ? edicaoDezembro05 : []),
     ...(edicao04Disponivel && capaAtual[0]?.date !== dataEdicao04 ? edicaoDezembro04 : []),
     ...(edicao03Disponivel && capaAtual[0]?.date !== dataEdicao03 ? edicaoDezembro03 : []),
     ...anteriores.filter((post: any) => formatoData.format(dataPost(post)) === '02/12/2026')
