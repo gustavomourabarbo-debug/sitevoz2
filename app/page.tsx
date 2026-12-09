@@ -26,6 +26,18 @@ import SponsorBanner from '@/components/common/SponsorBanner';
 import TopStoryBanner from '@/components/common/TopStoryBanner';
 
 const edicaoBrasilia09 = [
+{
+  "slug": "educacao-carreiras-cultura",
+  "category": "Educação, Carreiras e Cultura",
+  "title": "Orquestra de Bandolins de Brasília celebra dois séculos do instrumento no Brasil",
+  "date": "09/12",
+  "source": "Assessoria da Orquestra de Bandolins de Brasília",
+  "lead": "Vivaldi, Ernesto Nazareth e Jacob do Bandolim entram no mesmo programa neste domingo, 13 de dezembro. Às 17h, a Orquestra de Bandolins de Brasília apresenta o concerto gratuito “200 Anos do Bandolim no Brasil” no SESI Lab, na capital federal.",
+  "context": "Fernando Duarte assina a direção musical, os arranjos e a regência. Os 20 músicos distribuem-se entre bandolins de oito e dez cordas e bandolas. O repertório passa também por Mozart e Hamilton de Holanda.",
+  "image": "https://www.voznewsbrasil.com.br/assets/orquestra-bandolins-gabriel-migao.webp",
+  "url": "",
+  "href": "/noticias/concerto-bandolins-brasilia-sesi-lab.html"
+},
   {
     "slug": "poder-justica-cidadania",
     "category": "Poder, Justiça e Cidadania",
@@ -255,16 +267,16 @@ export default async function Home() {
               {edicaoBrasilia09.map((story) => (
                 <article key={story.slug} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={story.image} alt={`Imagem ilustrativa de ${story.category}`} className="h-36 w-full object-cover" loading="lazy" />
+                  <img src={story.image} alt={story.href ? "Orquestra de Bandolins de Brasília, por Gabriel Migão" : `Imagem ilustrativa de ${story.category}`} className="h-36 w-full object-cover" loading="lazy" />
                   <div className="p-4">
                     <p className="mb-1 text-xs font-semibold text-blue-800">{story.category} · {story.date}</p>
                     <h3 className="mb-2 text-lg font-bold leading-tight">{story.title}</h3>
                     <p className="mb-2 text-sm leading-relaxed">{story.lead}</p>
-                    <details className="text-sm">
+                    {story.href ? <a href={story.href} className="font-semibold text-blue-800">Leia a reportagem e veja o serviço</a> : (<details className="text-sm">
                       <summary className="cursor-pointer font-semibold text-blue-800">Leia mais</summary>
                       <p className="mt-2">{story.context}</p>
                       <p className="mt-2 text-xs text-slate-600">Apuração: {story.source}. Imagem ilustrativa.</p>
-                    </details>
+                    </details>)}
                   </div>
                 </article>
               ))}
