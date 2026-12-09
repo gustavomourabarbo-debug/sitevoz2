@@ -25,6 +25,59 @@ import InstagramVideoBanner from '@/components/common/InstagramVideoBanner';
 import SponsorBanner from '@/components/common/SponsorBanner';
 import TopStoryBanner from '@/components/common/TopStoryBanner';
 
+const edicaoBrasilia09 = [
+  {
+    "slug": "poder-justica-cidadania",
+    "category": "Poder, Justiça e Cidadania",
+    "title": "Projeto sobre o BRB abre discussão sobre quem poderá assumir o controle do banco",
+    "date": "09/12",
+    "source": "Radioagência Nacional",
+    "lead": "A proposta enviada pelo GDF à Câmara Legislativa abre a possibilidade de transferir o controle do BRB à União ou de privatizar o banco. A iniciativa ocorre após as perdas associadas às operações com o Banco Master.",
+    "context": "A tramitação do texto é a próxima etapa. A autorização legislativa e as condições de uma eventual transferência são decisões distintas.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Brasilia_DF_Brasil_-_C%C3%A2mara_legislativa_-_panoramio.jpg"
+  },
+  {
+    "slug": "saude-beleza",
+    "category": "Saúde e Bem-Estar",
+    "title": "Conselho Nacional de Saúde debate financiamento do SUS em Brasília",
+    "date": "09/12",
+    "source": "Conselho Nacional de Saúde",
+    "lead": "A última reunião ordinária do ano do Conselho Nacional de Saúde começa nesta quarta-feira em Brasília e segue até sexta. A agenda inclui o financiamento do SUS e os preparativos para a 18ª Conferência Nacional de Saúde.",
+    "context": "O conselho também incluiu na pauta o complexo industrial da saúde, direitos humanos e o enfrentamento ao HIV e à aids.",
+    "image": "https://www.voznewsbrasil.com.br/assets/verticais-2026-10-v2/saude.jpg"
+  },
+  {
+    "slug": "agenda-brasilia",
+    "category": "Brasília",
+    "title": "Brasília recebe segundo dia de seminário sobre participação social",
+    "date": "09/12",
+    "source": "Secretaria-Geral da Presidência da República",
+    "lead": "O seminário Governo do Povo chega ao segundo dia nesta quarta-feira, no Centro Internacional de Convenções do Brasil. A programação reúne representantes do governo federal e da sociedade civil em Brasília.",
+    "context": "A agenda discute mecanismos para a participação de cidadãos e organizações na formulação de políticas públicas.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Brasilia_DF_Brasil_-_C%C3%A2mara_legislativa_-_panoramio.jpg"
+  },
+  {
+    "slug": "moveis-decoracao",
+    "category": "Casa, Móveis e Decoração",
+    "title": "Indicação na CLDF propõe destinar terreno a campus da UnB no Paranoá Parque",
+    "date": "09/12",
+    "source": "Diário da Câmara Legislativa do DF",
+    "lead": "Uma indicação publicada nesta quarta-feira sugere que o GDF, em articulação com a UnB, destine uma área no Paranoá Parque à construção de um campus.",
+    "context": "A indicação registra uma proposta. A destinação do terreno, o projeto e o cronograma dependem de decisões posteriores dos órgãos envolvidos.",
+    "image": "https://www.voznewsbrasil.com.br/assets/verticais-2026-10/casa.jpg"
+  },
+  {
+    "slug": "estilo-esporte-experiencias",
+    "category": "Estilo, Esporte e Experiências",
+    "title": "Palmeiras tem estreia contra o Toluca na agenda da Copa Intercontinental",
+    "date": "Agenda · 09/12",
+    "source": "Agência Brasil",
+    "lead": "O Palmeiras entra na Copa Intercontinental da FIFA diante do Toluca, do México. A partida está marcada para esta quarta-feira em Doha, no Catar, segundo a programação publicada pela Agência Brasil.",
+    "context": "O clube brasileiro chega ao torneio após conquistar a Copa do Brasil. O duelo internacional é disputado em jogo eliminatório.",
+    "image": "https://www.voznewsbrasil.com.br/assets/verticais-2026-10-v2/estilo.jpg"
+  }
+];
+
 const edicaoBrasilia08 = [
   {
     "slug": "poder-justica-cidadania",
@@ -195,6 +248,29 @@ export default async function Home() {
     <div className="min-h-screen bg-gray-50">
       <Header  />
       <main className="pt-0">
+        <section aria-labelledby="edicao-09-12" className="bg-slate-50 py-6 text-slate-900">
+          <div className="mx-auto max-w-[1400px] px-4">
+            <h2 id="edicao-09-12" className="mb-4 text-2xl font-bold">Brasília | Edição de 9 de dezembro de 2026</h2>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {edicaoBrasilia09.map((story) => (
+                <article key={story.slug} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={story.image} alt={`Imagem ilustrativa de ${story.category}`} className="h-36 w-full object-cover" loading="lazy" />
+                  <div className="p-4">
+                    <p className="mb-1 text-xs font-semibold text-blue-800">{story.category} · {story.date}</p>
+                    <h3 className="mb-2 text-lg font-bold leading-tight">{story.title}</h3>
+                    <p className="mb-2 text-sm leading-relaxed">{story.lead}</p>
+                    <details className="text-sm">
+                      <summary className="cursor-pointer font-semibold text-blue-800">Leia mais</summary>
+                      <p className="mt-2">{story.context}</p>
+                      <p className="mt-2 text-xs text-slate-600">Apuração: {story.source}. Imagem ilustrativa.</p>
+                    </details>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
         <section aria-labelledby="edicao-08-12" className="bg-slate-50 py-6 text-slate-900">
           <div className="mx-auto max-w-[1400px] px-4">
             <h2 id="edicao-08-12" className="mb-4 text-2xl font-bold">Brasília | Edição de 8 de dezembro de 2026</h2>
