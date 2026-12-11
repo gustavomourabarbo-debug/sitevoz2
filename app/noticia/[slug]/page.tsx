@@ -2,6 +2,7 @@ import { edicao0612 } from '@/lib/edicao-0612-autoral';
 import { edicao0512, analiseMiriam } from '@/lib/edicao-0512-autoral';
 import { edicao0412 } from '@/lib/edicao-0412-autoral';
 import { edicao0312 } from '@/lib/edicao-0312-autoral';
+import { edicao1112Local } from '@/lib/edicao-1112-local';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
@@ -23,6 +24,8 @@ function textField(value: unknown): string {
 }
 
 async function editorialPost(slug: string): Promise<any> {
+  const local = edicao1112Local.find(item => item.slug === slug);
+  if (local) return {slug, title:local.title, excerpt:local.lead, date:local.date, content:'<p>'+local.lead+'</p><p><small>Apuração: '+local.source+'</small></p><section><h2>Comentário editorial</h2><p>'+local.comment+'</p><p><small>Texto editorial preparado para Paulo Fayad.</small></p></section>', _embedded:{'wp:featuredmedia':[{source_url:local.image}],author:[{name:'Redação TV Voz de Brasília'}],'wp:term':[[{name:local.category,slug:'noticias'}]]}};
   const s = [...edicao0612, ...edicao0512, ...edicao0412, ...edicao0312].find(item => item.slug === slug);
   if (!s) return getPostBySlug(slug);
   const analise = slug === analiseMiriam.slug
