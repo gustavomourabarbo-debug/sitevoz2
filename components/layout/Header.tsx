@@ -83,6 +83,13 @@ export default function Header({ dataEdicao }: { dataEdicao?: string } = {}) {
               <Link href="/eventos" aria-label="Agenda de Eventos" title="Eventos" className="inline-flex items-center justify-center rounded-xl bg-green-800 p-2 text-white hover:bg-green-900">
                 <svg viewBox="0 0 64 64" width="48" height="48" fill="none" aria-hidden="true"><rect x="6" y="12" width="52" height="46" rx="8" stroke="currentColor" strokeWidth="4"/><path d="M7 25h50M20 7v11M44 7v11" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/><path d="m32 29 3.6 7.2 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="#FFD55C"/></svg>
               </Link>
+              <div className="flex items-center gap-2">
+                <a href="https://recomeca-junto.lovable.app/" className="flex flex-col items-center text-xs font-bold text-green-900 hover:underline">
+                  <img src="https://recomeca-junto.lovable.app/pwa-icon-192.png" alt="RECOMEÇAR do IBJ" width="48" height="48" />
+                  Clique para abrir o app
+                </a>
+                <a href="https://recomeca-junto.lovable.app/ajudar" className="max-w-24 text-sm font-bold leading-tight text-green-800 hover:underline"><span aria-hidden="true">→ </span>Clique aqui e contribua</a>
+              </div>
             </div>
 
             <div className="hidden lg:block flex-1 max-w-md">
