@@ -261,16 +261,18 @@ export default async function Home() {
       <Header  />
       <main className="pt-0">
         <GdfCampaignBanner placement="sitewide" />
-        {atuais.length > 0 && <EditorialCover stories={capaAtual} date={capaAtual[0]?.date} isToday={capaAtual[0]?.date === hoje} />}
+
         <section aria-labelledby="edicao-10-12" className="mx-auto max-w-[1400px] px-4 py-5 text-slate-950">
           <h2 id="edicao-10-12" className="border-b-4 border-emerald-800 pb-2 font-serif text-3xl font-bold">Brasília | Edição de 10 de dezembro de 2026</h2>
           <div className="grid gap-5 py-4 md:grid-cols-[1.35fr_1fr]">
             <article><small>ECONOMIA</small><h3 className="my-2 font-serif text-3xl font-bold leading-tight sm:text-4xl">DF aprova prorrogação de 29 benefícios de ICMS até 2028</h3><p>Transporte público, alimentação, saúde e educação estão entre os setores contemplados. Na aviação, o incentivo reduz o imposto sobre o querosene para estimular voos internacionais em Brasília.</p></article>
             <div className="grid gap-4"><article><small>SAÚDE</small><h3 className="font-serif text-xl font-bold">GDF negocia apoio da FGV e do Einstein para a rede pública</h3><p>A proposta apresentada ao Ministério Público prevê consultorias para a gestão administrativa e a assistência aos pacientes.</p></article>
-            <article className="border-t pt-3"><small>BRASÍLIA</small><h3 className="font-serif text-xl font-bold">Eixão do Lazer recebe exposição da Operação Rodovida no domingo</h3><p>Na altura da 108 Norte, o público poderá conhecer equipamentos do Samu e receber orientações sobre socorro.</p></article></div>
+            <article className="border-t pt-3"><small>BRASÍLIA</small><h3 className="font-serif text-xl font-bold">Eixão do Lazer recebe exposição da Operação Rodovida no domingo</h3><p>Na altura da 108 Norte, o público poderá conhecer equipamentos do Samu e receber orientações sobre socorro.</p></article><article className="border-t pt-3"><a className="flex items-start gap-3" href="/noticia/celina-gdf-saude-credito-inas-25-novembro-2026"><img className="h-20 w-20 shrink-0 rounded object-cover object-top" src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Deputada_Celina_Le%C3%A3o_%282022%29.jpg" alt="Celina Leão, foto de arquivo" /><div><small>ARQUIVO · 25/11</small><h3 className="font-serif text-xl font-bold">Celina Leão e o financiamento do GDF Saúde</h3><small>Foto: Edilson Rodrigues/Agência Senado</small></div></a></article>
+<article className="border-t pt-3"><a className="flex items-start gap-3" href="/noticia/lula-ajuste-fiscal-orcamento-25-novembro-2026"><img className="h-20 w-20 shrink-0 rounded object-cover object-top" src="https://upload.wikimedia.org/wikipedia/commons/4/40/Foto_oficial_de_Luiz_In%C3%A1cio_Lula_da_Silva_%28estreita%29.jpg" alt="Lula, foto de arquivo" /><div><small>ARQUIVO · 25/11</small><h3 className="font-serif text-xl font-bold">Após sanção de Lula, governo libera R$ 3,43 bilhões do orçamento</h3><small>Foto: Ricardo Stuckert/PR</small></div></a></article></div>
           </div><p className="text-xs text-slate-600">Fonte: Agência Brasília, 10 de dezembro de 2026.</p>
         </section>
         <CoverSponsors />
+        {atuais.length > 0 && <EditorialCover stories={capaAtual} date={capaAtual[0]?.date} isToday={capaAtual[0]?.date === hoje} />}
         <section aria-labelledby="edicao-09-12" className="bg-white py-6 text-slate-900">
           <div className="mx-auto max-w-[1400px] px-4">
             <h2 id="edicao-09-12" className="mb-5 border-b-4 border-emerald-800 pb-3 font-serif text-2xl font-bold">Brasília | Edição de 9 de dezembro de 2026</h2>
