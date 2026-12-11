@@ -45,7 +45,7 @@ export default function Header({ dataEdicao }: { dataEdicao?: string } = {}) {
               <span>Brasília, {(dataEdicao ? new Date(dataEdicao + "T12:00:00-03:00") : new Date()).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span>
             </div>
             <div className="flex items-center gap-4 text-white text-xs">
-              <a href="#" className="hover:text-yellow-300 transition-colors flex items-center gap-1">
+              <a href="https://www.facebook.com/search/pages/?q=TV%20Voz%20de%20Bras%C3%ADlia" className="hover:text-yellow-300 transition-colors flex items-center gap-1">
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                   <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                 </svg>
@@ -93,7 +93,7 @@ export default function Header({ dataEdicao }: { dataEdicao?: string } = {}) {
               <span className="font-semibold">Últimas Entrevistas</span>
             </Link>
 
-            <button className="lg:hidden text-gray-700" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>{isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}</button>
+            <button aria-label={isMobileMenuOpen ? "Fechar menu do site" : "Abrir menu do site"} aria-expanded={isMobileMenuOpen} className="p-2 text-gray-700" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>{isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}</button>
           </div>
         </div>
 
@@ -108,11 +108,10 @@ export default function Header({ dataEdicao }: { dataEdicao?: string } = {}) {
         </nav>
 
         {isMobileMenuOpen && (
-          <div className="lg:hidden border-t border-gray-200 bg-white">
+          <div className="max-h-[65vh] overflow-y-auto border-t border-gray-200 bg-white">
             <div className="max-w-[1400px] mx-auto px-4 py-4">
-              <div className="mb-4"><input type="text" placeholder="Buscar notícias..." className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600" /></div>
-              <div className="space-y-2">
-                {mainMenuItems.map((item) => (
+              <div className="grid grid-cols-2 gap-x-5 sm:grid-cols-3 lg:grid-cols-4">
+                {[...mainMenuItems, ...[{"label":"Voz News Brasil e verticais","href":"https://voznewsbrasil.com.br"},{"label":"XELVYA","href":"https://www.xelvya.com"},{"label":"Instituto Brazil Just (IBJ)","href":"/instituto-brazil-just"},{"label":"YouTube","href":"https://www.youtube.com/@VozdebrasiliaTV"},{"label":"Instagram","href":"https://www.instagram.com/tvvozdebrasilia/"},{"label":"Buscar TV Voz no Facebook","href":"https://www.facebook.com/search/pages/?q=TV%20Voz%20de%20Bras%C3%ADlia"},{"label":"Contato","href":"/contato"}]].map((item) => (
                   <Link key={item.href} href={item.href} className="block py-2 text-gray-700 hover:text-green-600 font-medium" onClick={() => setIsMobileMenuOpen(false)}>{item.label}</Link>
                 ))}
                 <Link href="/entrevistas" className="flex items-center gap-2 bg-gradient-to-r from-green-600 to-green-700 text-white px-4 py-2 rounded-lg justify-center mt-4" onClick={() => setIsMobileMenuOpen(false)}>
