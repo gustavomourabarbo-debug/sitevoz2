@@ -261,6 +261,16 @@ export default async function Home() {
       <Header  />
       <main className="pt-0">
         <GdfCampaignBanner placement="sitewide" />
+        {atuais.length > 0 && <EditorialCover stories={capaAtual} date={capaAtual[0]?.date} isToday={capaAtual[0]?.date === hoje} />}
+        <section aria-labelledby="edicao-10-12" className="mx-auto max-w-[1400px] px-4 py-5 text-slate-950">
+          <h2 id="edicao-10-12" className="border-b-4 border-emerald-800 pb-2 font-serif text-3xl font-bold">Brasília | Edição de 10 de dezembro de 2026</h2>
+          <div className="grid gap-5 py-4 md:grid-cols-[1.35fr_1fr]">
+            <article><small>ECONOMIA</small><h3 className="my-2 font-serif text-3xl font-bold leading-tight sm:text-4xl">DF aprova prorrogação de 29 benefícios de ICMS até 2028</h3><p>Transporte público, alimentação, saúde e educação estão entre os setores contemplados. Na aviação, o incentivo reduz o imposto sobre o querosene para estimular voos internacionais em Brasília.</p></article>
+            <div className="grid gap-4"><article><small>SAÚDE</small><h3 className="font-serif text-xl font-bold">GDF negocia apoio da FGV e do Einstein para a rede pública</h3><p>A proposta apresentada ao Ministério Público prevê consultorias para a gestão administrativa e a assistência aos pacientes.</p></article>
+            <article className="border-t pt-3"><small>BRASÍLIA</small><h3 className="font-serif text-xl font-bold">Eixão do Lazer recebe exposição da Operação Rodovida no domingo</h3><p>Na altura da 108 Norte, o público poderá conhecer equipamentos do Samu e receber orientações sobre socorro.</p></article></div>
+          </div><p className="text-xs text-slate-600">Fonte: Agência Brasília, 10 de dezembro de 2026.</p>
+        </section>
+        <CoverSponsors />
         <section aria-labelledby="edicao-09-12" className="bg-white py-6 text-slate-900">
           <div className="mx-auto max-w-[1400px] px-4">
             <h2 id="edicao-09-12" className="mb-5 border-b-4 border-emerald-800 pb-3 font-serif text-2xl font-bold">Brasília | Edição de 9 de dezembro de 2026</h2>
@@ -284,7 +294,7 @@ export default async function Home() {
             </div>
           </div>
         </section>
-        <CoverSponsors />
+
         <section aria-labelledby="edicao-08-12" className="bg-slate-50 py-6 text-slate-900">
           <div className="mx-auto max-w-[1400px] px-4">
             <h2 id="edicao-08-12" className="mb-4 text-2xl font-bold">Brasília | Edição de 8 de dezembro de 2026</h2>
@@ -309,7 +319,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <EditorialCover stories={capaAtual} date={capaAtual[0]?.date} isToday={capaAtual[0]?.date === hoje} />
+        {!atuais.length && <EditorialCover stories={capaAtual} date={capaAtual[0]?.date} isToday={capaAtual[0]?.date === hoje} />}
 
         <PreviousCover stories={anterioresDaCapa} />
         <div className="mx-auto max-w-[1400px] px-4 pb-5 sm:px-6 lg:w-full"><aside id="charges" className="max-w-md rounded-xl border border-slate-200 bg-white p-3"><a href="/charges" className="mb-3 block border-b border-slate-200 pb-2 text-lg font-black text-slate-950">CHARGES →</a><div className="grid grid-cols-2 gap-3"><a href="/charges#charge-trabuco-2026-11-27" aria-label="Assistir à charge de Trabuco" className="block"><video src="https://static.metricool.com/planner/202611/6885599-file-16867010696485176087.mp4#t=0.5" preload="metadata" muted playsInline className="pointer-events-none aspect-video w-full rounded bg-slate-100 object-contain"/><span className="block text-xs font-bold text-slate-800">▶ Trabuco</span><span className="sr-only">Trabuco</span></a><a href="/charges#charge-caixa-brb-2026-11-27" aria-label="Assistir à charge Caixa e BRB" className="relative block"><video src="https://static.metricool.com/planner/202611/6885599-file-16205665926275444574.mp4#t=0.5" preload="metadata" muted playsInline className="pointer-events-none aspect-video w-full rounded bg-slate-100 object-contain"/><span aria-hidden="true" className="absolute inset-0 grid place-items-center text-2xl text-white drop-shadow">▶</span><span className="sr-only">Caixa e BRB</span></a></div><a href="/charges" className="mt-3 block text-xs font-bold text-blue-800">Ver todas as charges</a></aside></div>
