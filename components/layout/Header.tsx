@@ -69,7 +69,7 @@ export default function Header({ dataEdicao }: { dataEdicao?: string } = {}) {
 
         <div className="max-w-[1400px] mx-auto px-4 py-4">
           <div className="flex items-center justify-between gap-3 md:gap-6">
-            <div className="flex flex-1 lg:flex-none items-center justify-between sm:justify-start gap-3 sm:gap-8 min-w-0" aria-label="Marcas do grupo">
+            <div className="flex flex-wrap flex-1 lg:flex-none items-center justify-between sm:justify-start gap-3 sm:gap-8 min-w-0" aria-label="Marcas do grupo">
               <Link href="/" className="flex items-center shrink-0" aria-label="TV Voz de Brasília">
                 <img src="/marcas/voz-brasilia-40.webp" alt="TV Voz de Brasília — 40 anos — Você na Frente" className="h-16 sm:h-24 w-auto max-w-[28vw] object-contain" />
               </Link>
@@ -79,6 +79,10 @@ export default function Header({ dataEdicao }: { dataEdicao?: string } = {}) {
               <a href="https://xelvya.com" target="_blank" rel="noopener noreferrer" className="flex items-center min-w-0" aria-label="Xelvya">
                 <img src="/marcas/xelvya.webp" alt="XELVYA AI" className="h-16 sm:h-24 w-auto max-w-[28vw] object-contain" />
               </a>
+              <div className="flex shrink-0 flex-col gap-1 border-l border-gray-200 pl-2 text-xs font-bold text-green-800 sm:pl-4 sm:text-sm">
+                <Link className="py-1 hover:underline" href="/clube-de-permutas">Clube de Permutas</Link>
+                <Link className="py-1 hover:underline" href="/eventos">Eventos</Link>
+              </div>
             </div>
 
             <div className="hidden lg:block flex-1 max-w-md">
