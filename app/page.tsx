@@ -260,17 +260,18 @@ export default async function Home() {
     <div className="min-h-screen bg-gray-50">
       <Header  />
       <main className="pt-0">
-        <section aria-labelledby="edicao-09-12" className="bg-slate-50 py-6 text-slate-900">
+        <GdfCampaignBanner placement="sitewide" />
+        <section aria-labelledby="edicao-09-12" className="bg-white py-6 text-slate-900">
           <div className="mx-auto max-w-[1400px] px-4">
-            <h2 id="edicao-09-12" className="mb-4 text-2xl font-bold">Brasília | Edição de 9 de dezembro de 2026</h2>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {edicaoBrasilia09.map((story) => (
-                <article key={story.slug} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <h2 id="edicao-09-12" className="mb-5 border-b-4 border-emerald-800 pb-3 font-serif text-2xl font-bold">Brasília | Edição de 9 de dezembro de 2026</h2>
+            <div className="grid gap-x-6 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
+              {edicaoBrasilia09.map((story, index) => (
+                <article key={story.slug} className={`border-b border-slate-300 pb-4 ${index === 0 ? "md:col-span-2 lg:row-span-2" : ""}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={story.image} alt={story.href ? "Orquestra de Bandolins de Brasília, por Gabriel Migão" : `Imagem ilustrativa de ${story.category}`} className="h-36 w-full object-cover" loading="lazy" />
-                  <div className="p-4">
+                  <img src={story.image} alt={story.href ? "Orquestra de Bandolins de Brasília, por Gabriel Migão" : `Imagem ilustrativa de ${story.category}`} className={`w-full object-cover ${index === 0 ? "aspect-[16/10]" : "aspect-video"}`} loading={index === 0 ? "eager" : "lazy"} />
+                  <div className="pt-3">
                     <p className="mb-1 text-xs font-semibold text-blue-800">{story.category} · {story.date}</p>
-                    <h3 className="mb-2 text-lg font-bold leading-tight">{story.title}</h3>
+                    <h3 className={`mb-2 font-serif font-bold leading-tight ${index === 0 ? "text-3xl lg:text-5xl" : "text-xl"}`}>{story.title}</h3>
                     <p className="mb-2 text-sm leading-relaxed">{story.lead}</p>
                     {story.href ? <a href={story.href} className="font-semibold text-blue-800">Leia a reportagem e veja o serviço</a> : (<details className="text-sm">
                       <summary className="cursor-pointer font-semibold text-blue-800">Leia mais</summary>
@@ -283,6 +284,7 @@ export default async function Home() {
             </div>
           </div>
         </section>
+        <CoverSponsors />
         <section aria-labelledby="edicao-08-12" className="bg-slate-50 py-6 text-slate-900">
           <div className="mx-auto max-w-[1400px] px-4">
             <h2 id="edicao-08-12" className="mb-4 text-2xl font-bold">Brasília | Edição de 8 de dezembro de 2026</h2>
@@ -306,9 +308,9 @@ export default async function Home() {
             </div>
           </div>
         </section>
-        <GdfCampaignBanner placement="sitewide" />
+
         <EditorialCover stories={capaAtual} date={capaAtual[0]?.date} isToday={capaAtual[0]?.date === hoje} />
-        <CoverSponsors />
+
         <PreviousCover stories={anterioresDaCapa} />
         <div className="mx-auto max-w-[1400px] px-4 pb-5 sm:px-6 lg:w-full"><aside id="charges" className="max-w-md rounded-xl border border-slate-200 bg-white p-3"><a href="/charges" className="mb-3 block border-b border-slate-200 pb-2 text-lg font-black text-slate-950">CHARGES →</a><div className="grid grid-cols-2 gap-3"><a href="/charges#charge-trabuco-2026-11-27" aria-label="Assistir à charge de Trabuco" className="block"><video src="https://static.metricool.com/planner/202611/6885599-file-16867010696485176087.mp4#t=0.5" preload="metadata" muted playsInline className="pointer-events-none aspect-video w-full rounded bg-slate-100 object-contain"/><span className="block text-xs font-bold text-slate-800">▶ Trabuco</span><span className="sr-only">Trabuco</span></a><a href="/charges#charge-caixa-brb-2026-11-27" aria-label="Assistir à charge Caixa e BRB" className="relative block"><video src="https://static.metricool.com/planner/202611/6885599-file-16205665926275444574.mp4#t=0.5" preload="metadata" muted playsInline className="pointer-events-none aspect-video w-full rounded bg-slate-100 object-contain"/><span aria-hidden="true" className="absolute inset-0 grid place-items-center text-2xl text-white drop-shadow">▶</span><span className="sr-only">Caixa e BRB</span></a></div><a href="/charges" className="mt-3 block text-xs font-bold text-blue-800">Ver todas as charges</a></aside></div>
 <section aria-label="Agendas públicas" className="mx-auto max-w-[1400px] px-4 pb-4"><div className="grid max-w-[856px] grid-cols-1 items-start gap-3 sm:grid-cols-2"><div id="agenda-governadora">
