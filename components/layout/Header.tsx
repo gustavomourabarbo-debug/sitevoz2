@@ -84,12 +84,12 @@ export default function Header({ dataEdicao }: { dataEdicao?: string } = {}) {
                 <svg viewBox="0 0 64 64" width="36" height="36" fill="none" aria-hidden="true"><rect x="6" y="12" width="52" height="46" rx="8" stroke="currentColor" strokeWidth="4"/><path d="M7 25h50M20 7v11M44 7v11" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/><path d="m32 29 3.6 7.2 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="#FFD55C"/></svg><span>Eventos</span>
               </Link>
               <div className="flex h-16 sm:h-20 flex-col overflow-hidden rounded-lg bg-gradient-to-br from-teal-950 via-emerald-800 to-teal-600 text-white shadow-sm">
-                <a href="https://recomeca-junto.lovable.app/" className="flex min-h-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 py-1 text-center hover:bg-white/10" aria-label="Recomeçar — abrir aplicativo do IBJ">
-                  <img src="https://recomeca-junto.lovable.app/pwa-icon-192.png" alt="Recomeçar IBJ" className="h-5 w-5 shrink-0 rounded-full bg-white object-contain sm:h-6 sm:w-6" />
+                <a href="https://recomeca-junto.lovable.app/" className="flex min-h-0 flex-1 flex-col items-center justify-center px-1 text-center hover:bg-white/10" aria-label="Recomeçar — abrir aplicativo do IBJ">
+                  <img src="https://recomeca-junto.lovable.app/pwa-icon-192.png" alt="Recomeçar IBJ" className="h-4 w-4 shrink-0 rounded-full bg-white object-contain sm:h-5 sm:w-5" />
                   <span className="text-[11px] font-black leading-tight tracking-tight">RECOMEÇAR</span>
                   <span className="text-[9px] leading-tight text-emerald-100">Abra o app</span>
                 </a>
-                <a href="https://recomeca-junto.lovable.app/ajudar" className="shrink-0 bg-amber-300 px-1 py-1.5 text-center text-[9px] font-extrabold leading-tight text-emerald-950 hover:bg-amber-200">Clique e contribua →</a>
+                <a href="https://recomeca-junto.lovable.app/ajudar" className="flex h-7 shrink-0 items-center justify-center bg-amber-300 px-0.5 text-center text-[10px] font-extrabold leading-[11px] text-emerald-950 hover:bg-amber-200"><span>Clique aqui<br/>e contribua</span></a>
               </div>
             </div>
 
