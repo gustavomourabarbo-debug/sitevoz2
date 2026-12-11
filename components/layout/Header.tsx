@@ -69,7 +69,7 @@ export default function Header({ dataEdicao }: { dataEdicao?: string } = {}) {
 
         <div className="max-w-[1400px] mx-auto px-3 py-2 sm:px-4">
           <div className="flex items-center justify-between gap-2">
-            <div className="grid min-w-0 flex-1 grid-cols-3 items-center gap-2 sm:grid-cols-6 sm:gap-3" aria-label="Marcas do grupo">
+            <div className="grid min-w-0 flex-1 grid-cols-3 items-center gap-2 sm:grid-cols-6 sm:gap-3 [&>a]:h-16 sm:[&>a]:h-20 [&>a]:w-full [&>a]:justify-center [&>a]:rounded-lg [&>a]:border [&>a]:border-slate-200 [&>a]:overflow-hidden [&>a>img]:max-w-full" aria-label="Marcas do grupo">
               <Link href="/" className="flex items-center shrink-0" aria-label="TV Voz de Brasília">
                 <img src="/marcas/voz-brasilia-40.webp" alt="TV Voz de Brasília — 40 anos — Você na Frente" className="mx-auto h-16 w-full object-contain sm:h-20" />
               </Link>
@@ -83,12 +83,13 @@ export default function Header({ dataEdicao }: { dataEdicao?: string } = {}) {
               <Link href="/eventos" aria-label="Agenda de Eventos" title="Eventos" className="flex h-20 flex-col items-center justify-center rounded-lg bg-gradient-to-br from-emerald-900 to-green-700 text-sm font-bold text-white hover:brightness-110">
                 <svg viewBox="0 0 64 64" width="36" height="36" fill="none" aria-hidden="true"><rect x="6" y="12" width="52" height="46" rx="8" stroke="currentColor" strokeWidth="4"/><path d="M7 25h50M20 7v11M44 7v11" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/><path d="m32 29 3.6 7.2 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2z" fill="#FFD55C"/></svg><span>Eventos</span>
               </Link>
-              <div className="flex min-h-20 flex-col items-center justify-center rounded-lg border border-amber-200 bg-amber-50 px-1 py-1 text-center">
-                <a href="https://recomeca-junto.lovable.app/" className="flex flex-col items-center text-xs font-bold text-green-900 hover:underline">
-                  <img src="https://recomeca-junto.lovable.app/pwa-icon-192.png" alt="RECOMEÇAR do IBJ" width="50" height="50" className="h-10 w-10 object-contain" />
-                  Clique para abrir o app
+              <div className="flex h-16 sm:h-20 flex-col overflow-hidden rounded-lg bg-gradient-to-br from-teal-950 via-emerald-800 to-teal-600 text-white shadow-sm">
+                <a href="https://recomeca-junto.lovable.app/" className="flex min-h-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-center hover:bg-white/10" aria-label="Recomeçar — abrir aplicativo do IBJ">
+                  <img src="https://recomeca-junto.lovable.app/pwa-icon-192.png" alt="Recomeçar IBJ" className="h-7 w-7 rounded-full bg-white object-contain sm:h-9 sm:w-9" />
+                  <span className="text-[10px] font-black leading-none tracking-tight">RECOMEÇAR</span>
+                  <span className="text-[9px] leading-none text-emerald-100">Abra o app</span>
                 </a>
-                <a href="https://recomeca-junto.lovable.app/ajudar" className="mt-1 rounded-full bg-emerald-800 px-2 py-1 text-xs font-bold leading-tight text-white hover:bg-emerald-900"><span aria-hidden="true">→ </span>Clique e contribua</a>
+                <a href="https://recomeca-junto.lovable.app/ajudar" className="bg-amber-300 px-1 py-1 text-center text-[10px] font-extrabold leading-none text-emerald-950 hover:bg-amber-200">Clique e contribua →</a>
               </div>
             </div>
 
