@@ -1,3 +1,4 @@
+import { edicao1212, publicacao1212 } from '@/lib/edicao-1212-autoral';
 import { edicao0612 } from '@/lib/edicao-0612-autoral';
 import { edicao0512, analiseMiriam } from '@/lib/edicao-0512-autoral';
 import { edicao0412 } from '@/lib/edicao-0412-autoral';
@@ -24,6 +25,23 @@ function textField(value: unknown): string {
 }
 
 async function editorialPost(slug: string): Promise<any> {
+  const noticia = edicao1212.find(item => item.slug === slug);
+  if (noticia) {
+    const fontes = noticia.sources.map(([name, url]) =>
+      '<a href="' + url + '" rel="noopener noreferrer">' + name + '</a>'
+    ).join(' · ');
+    return {
+      slug, title: noticia.title, excerpt: noticia.lead, date: publicacao1212,
+      image_credit: noticia.credit,
+      content: noticia.paragraphs.map(p => '<p>' + p + '</p>').join('') +
+        '<p><small>Com informações de ' + fontes + '.</small></p>',
+      _embedded: {
+        'wp:featuredmedia': [{source_url: noticia.image}],
+        author: [{name: 'Redação TV Voz de Brasília'}],
+        'wp:term': [[{name: noticia.category, slug: 'distrito-federal'}]]
+      }
+    };
+  }
   const local = edicao1112Local.find(item => item.slug === slug);
   if (local) return {slug, title:local.title, excerpt:local.lead, date:local.date, content:'<p>'+local.lead+'</p><p><small>Apuração: '+local.source+'</small></p><section><h2>Comentário editorial</h2><p>'+local.comment+'</p><p><small>Texto editorial preparado para Paulo Fayad.</small></p></section>', _embedded:{'wp:featuredmedia':[{source_url:local.image}],author:[{name:'Redação TV Voz de Brasília'}],'wp:term':[[{name:local.category,slug:'noticias'}]]}};
   const s = [...edicao0612, ...edicao0512, ...edicao0412, ...edicao0312].find(item => item.slug === slug);
