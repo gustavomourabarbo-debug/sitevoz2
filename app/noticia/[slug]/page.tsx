@@ -107,7 +107,20 @@ export default async function NoticiaPage({
   params: { slug: string };
 }) {
   const post = await editorialPost(params.slug);
-  const related = await getPosts(6);
+  // The local editions do not appear in the WordPress feed.
+  const latestLocal = [
+    ...edicao1212.map(item => ({ ...item, date: publicacao1212 })),
+    ...edicao1112Local
+  ].map(item => ({
+    id: item.slug, slug: item.slug, title: item.title, date: item.date,
+    _embedded: { 'wp:featuredmedia': [{ source_url: item.image }] }
+  }));
+  const localSlugs = new Set(latestLocal.map(item => item.slug));
+  const recentPosts = (await getPosts(6)) || [];
+  const related = [
+    ...latestLocal,
+    ...recentPosts.filter((item: any) => item.slug && !localSlugs.has(item.slug))
+  ].sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
 
   if (!post) {
     return (

@@ -111,7 +111,7 @@ export default function Header({ dataEdicao }: { dataEdicao?: string } = {}) {
 
         <nav className="border-t border-gray-200 hidden lg:block">
           <div className="max-w-[1400px] mx-auto px-4">
-            <div className="flex items-center gap-6 overflow-x-auto">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 2xl:justify-between">
               {mainMenuItems.map((item) => (
                 <Link key={item.href} href={item.href} className="py-3 text-sm font-medium text-gray-700 hover:text-green-600 whitespace-nowrap border-b-2 border-transparent hover:border-green-600 transition-all">{item.label}</Link>
               ))}
