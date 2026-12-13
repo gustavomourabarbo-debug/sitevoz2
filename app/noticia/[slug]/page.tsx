@@ -1,3 +1,4 @@
+import { edicao1312, publicacao1312 } from '@/lib/edicao-1312-autoral';
 import { edicao1212, publicacao1212 } from '@/lib/edicao-1212-autoral';
 import { edicao0612 } from '@/lib/edicao-0612-autoral';
 import { edicao0512, analiseMiriam } from '@/lib/edicao-0512-autoral';
@@ -25,6 +26,8 @@ function textField(value: unknown): string {
 }
 
 async function editorialPost(slug: string): Promise<any> {
+  const hoje = edicao1312.find(item => item.slug === slug);
+  if (hoje) return {slug,title:hoje.title,excerpt:hoje.lead,date:publicacao1312,image_credit:hoje.credit,content:hoje.paragraphs.map(p=>'<p>'+p+'</p>').join('')+'<p><small>Apuração: '+hoje.source+'. Redação TV Voz de Brasília.</small></p>',_embedded:{'wp:featuredmedia':[{source_url:hoje.image}],author:[{name:'Redação TV Voz de Brasília'}],'wp:term':[[{name:hoje.category,slug:'distrito-federal'}]]}};
   const noticia = edicao1212.find(item => item.slug === slug);
   if (noticia) {
     const fontes = noticia.sources.map(([name, url]) =>
@@ -109,7 +112,8 @@ export default async function NoticiaPage({
   const post = await editorialPost(params.slug);
   // The local editions do not appear in the WordPress feed.
   const latestLocal = [
-    ...edicao1212.map(item => ({ ...item, date: publicacao1212 })),
+    ...edicao1312.map(item => ({ ...item, date: publicacao1312 })),
+    ...edicao1212.filter(item=>!edicao1312.some(n=>n.slug===item.slug)).map(item => ({ ...item, date: publicacao1212 })),
     ...edicao1112Local
   ].map(item => ({
     id: item.slug, slug: item.slug, title: item.title, date: item.date,
