@@ -3,14 +3,14 @@ export const edicao1312 = [
   {
     "title": "Natal do Alvorada abre programação cultural gratuita em Brasília",
     "category": "Cultura",
-    "image": "https://imagens.ebc.com.br/nxRX4LAEb0LKynVYCQI0iG7Xo9s%3D/754x0/smart/https%3A/agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/12/12/_mg_6209_0.jpg?itok=tOkAeqeg",
+    "image": "https://agencia.petrobras.com.br/documents/10623376/0/Petrobras%20celebra%20Natal%20Alvorada%20em%20Bras%C3%ADlia%20com%20luz%2C%20arte%20e%20m%C3%BAsica/2afad666-14d3-31dc-647f-ac3549850132",
     "paragraphs": [
       "Brasília ganhou uma nova opção de lazer neste fim de semana. A programação natalina na área de visitação do Palácio da Alvorada começou na noite de sábado (12), com participação do presidente Luiz Inácio Lula da Silva.",
       "O evento reúne apresentações musicais ao ar livre e tem entrada gratuita. A agenda prossegue até 5 de janeiro, aos fins de semana e feriados.",
       "Nas noites de programação, há transporte gratuito saindo da Rodoviária do Plano Piloto. A iniciativa conta com patrocínio da Petrobras e da BB Seguros, por meio da Lei Rouanet."
     ],
     "source": "Agência Brasil, 12/12, às 21h32",
-    "credit": "Bruno Peres/Agência Brasil",
+    "credit": "Imagem de divulgação / Natal Alvorada – Agência Petrobras",
     "slug": "natal-alvorada-1312",
     "lead": "Brasília ganhou uma nova opção de lazer neste fim de semana. A programação natalina na área de visitação do Palácio da Alvorada começou na noite de sábado (12), com participação do presidente Luiz Inácio Lula da Silva."
   },
