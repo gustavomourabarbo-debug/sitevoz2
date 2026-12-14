@@ -28,12 +28,12 @@ jobs:
           panel_background_id = 1
           panel_items = TC
           panel_padding = 10 1 8
-          panel_dock = 1
-          strut_policy = follow_size
+          panel_dock = 0
+          strut_policy = minimum
           taskbar_mode = single_desktop
           task_icon = 1
           task_text = 1
-          task_maximum_size = 420 45
+          task_maximum_size = 340 45
           task_font = DejaVu Sans 10
           task_font_color = #ffffff 100
           time1_format = %d/%m/%Y
@@ -93,6 +93,27 @@ jobs:
               time.sleep(1.3)
               print(output('wmctrl','-lG'),flush=True)
           maximize()
+          def geometry():
+              state=output('xdotool','getwindowgeometry','--shell',wid)
+              print(state,flush=True)
+              return {k:int(v) for k,v in [s.split('=') for s in state.splitlines() if '=' in s]}
+          g=geometry()
+          if g.get('WIDTH',0)<1840 or g.get('Y',0)<45:
+              output('wmctrl','-ir',wid,'-b','remove,maximized_vert,maximized_horz')
+              time.sleep(.6)
+              output('xdotool','windowsize',wid,'1918','1364')
+              output('xdotool','windowmove',wid,'0','49')
+              time.sleep(.6)
+              g=geometry()
+          if g.get('WIDTH',0)<1840 or g.get('X',0)>45:
+              output('openbox','--exit')
+              time.sleep(1)
+              output('xdotool','windowsize',wid,'1920','1391')
+              output('xdotool','windowmove',wid,'0','49')
+              output('xdotool','windowfocus',wid)
+              time.sleep(.6)
+              geometry()
+          print(output('wmctrl','-lG'),flush=True)
           def scene(screen):
               for y in range(235,516,3):
                   p=screen.getpixel((618,y))[:3]
@@ -126,6 +147,7 @@ jobs:
               for i,screen in enumerate(samples): screen.save('capturas/'+name+'-'+str(i)+'.png')
           capture('Capa','GDF')
           output('wmctrl','-ia',wid)
+          output('xdotool','windowfocus',wid)
           output('xdotool','key','ctrl+l')
           time.sleep(.3)
           output('xdotool','type','--delay','18',urls[1])
