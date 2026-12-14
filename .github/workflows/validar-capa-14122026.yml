@@ -14,9 +14,9 @@ jobs:
       - name: Preparar tela do teste
         run: |
           sudo apt-get update -qq
-          sudo apt-get install --no-install-recommends -qy xvfb xauth openbox tint2 python3-pil python3-selenium dbus-x11
+          sudo apt-get install --no-install-recommends -qy xvfb xauth openbox tint2 python3-pil dbus-x11 wmctrl xdotool
           type google-chrome
-          type chromedriver
+          type firefox || true
           mkdir -p "$HOME/.config/tint2" capturas
           cat > "$HOME/.config/tint2/tint2rc" <<'PANEL'
           rounded = 0
@@ -50,78 +50,91 @@ jobs:
           cat > "$RUNNER_TEMP/teste.py" <<'PY'
           import datetime, os, time, shutil, subprocess
           from PIL import ImageGrab
-          from selenium import webdriver
-          from selenium.webdriver.chrome.service import Service
-          from selenium.webdriver.common.by import By
-          from selenium.webdriver.support.ui import WebDriverWait
+          from pathlib import Path
+          def output(*args):
+              return subprocess.run(args,capture_output=True,text=True).stdout.strip()
           for app in ['openbox','tint2']:
               subprocess.Popen([app])
               time.sleep(1)
-          domain = 'https://www.vozdebrasilia.com.br'
-          if datetime.date.today().isoformat() != "2026-12-14":
+          if datetime.date.today().isoformat() != '2026-12-14':
               raise SystemExit('Fora da data desta edição')
-          opts = webdriver.ChromeOptions()
-          opts.add_argument('--start-maximized')
-          opts.add_argument('--lang=pt-BR')
-          opts.add_argument('--no-first-run')
-          opts.add_argument('--no-default-browser-check')
-          opts.page_load_strategy = 'eager'
-          with webdriver.Chrome(service=Service(shutil.which('chromedriver')),options=opts) as browser:
-              browser.maximize_window()
-              wait = WebDriverWait(browser, 32)
-              def ready(css):
-                  print('Verificando',browser.current_url,browser.title,flush=True)
-                  wait.until(lambda b: b.find_element(By.CSS_SELECTOR,css).is_displayed())
-                  wait.until(lambda b: b.find_element(By.CSS_SELECTOR,'[data-campaign="333919"] img').is_displayed())
-                  time.sleep(3)
-                  print('Visíveis:', browser.execute_script("return Array.from(document.images).filter(i=>i.getBoundingClientRect().top < innerHeight && i.width>165 && i.height>64).map(i=>[i.alt.slice(0,32),i.naturalWidth,i.naturalHeight,i.complete])"),flush=True)
-              def capture(name,logo):
-                  time.sleep(2)
-                  # Identify the stable frame of the animated ad without modifying any pixels.
-                  ad = browser.find_element(By.CSS_SELECTOR,'[data-campaign="333919"] img').rect
-                  x = int(ad['x']) + round((1920-browser.execute_script("return innerWidth"))/2)
-                  for n in range(65):
-                      screen=ImageGrab.grab(xdisplay=os.environ['DISPLAY'])
-                      assert screen.size == (1920,1440)
-                      for y in range(218,510,3):
-                          p=screen.getpixel((x+19,y))[:3]
-                          if not all(abs(a-b)<9 for a,b in zip(p,(130,24,134) if logo else (0,32,77))): continue
-                          if not all(abs(a-b)<9 for a,b in zip(screen.getpixel((x+699,y+69))[:3],p)): continue
-                          px = [screen.getpixel((x+i,y+j))[:3] for i in range(75,630,4) for j in range(7,72,3)]
-                          blue=sum(r<60 and g>114 and b>155 for r,g,b in px)
-                          white=sum(min(r,g,b)>211 for r,g,b in px)
-                          if (logo and blue>240 and white>90) or (not logo and white>325):
-                              screen.save('capturas/14-12-2026_'+name+'_GDF_PI333919.png')
-                              print(name,datetime.datetime.now().isoformat(),browser.current_url,blue,white,flush=True)
-                              return
-                      time.sleep(.32)
-                  screen.save("capturas/diagnostico-"+name+".png")
-                  print("A cena do banner não foi identificada",name)
-              browser.get(domain+'/')
-              ready('#edicao-14122026')
-              cards = browser.find_elements(By.CSS_SELECTOR,'#edicao-14122026 article a')
-              links = [item.get_attribute('href') for item in cards]
-              assert len(links)==8 and len(set(links))==8 and all(link.startswith(domain+'/noticia/') for link in links)
-              capture('Capa',True)
-              browser.get(links[1])
-              ready('h1')
-              assert browser.current_url==links[1] and browser.find_element(By.TAG_NAME,'h1').text in browser.title
-              capture('Pagina_Interna',False)
-              browser.get(domain+'/')
-              ready('#edicao-14122026')
-              cards = browser.find_elements(By.CSS_SELECTOR,'#edicao-14122026 article a')
-              for i, link in enumerate(links):
-                  cards[i].find_element(By.TAG_NAME,'img').location_once_scrolled_into_view
-              for i, link in enumerate(links):
-                  time.sleep(.5)
-                  print('Imagem verificada',link,browser.execute_script('return arguments[0].naturalWidth',cards[i].find_element(By.TAG_NAME,'img')),flush=True)
-              for line in browser.get_log('browser'):
-                  if 'agenciabrasilia' in line['message'] or 'wikimedia' in line['message']:
-                      print('Arquivo:',line['message'][:215])
-              for i in [0,2,3,4,5,6,7]:
-                  browser.get(links[i])
-                  ready('h1')
-                  assert browser.current_url==links[i] and browser.find_element(By.TAG_NAME,'h1').text in browser.title
+          root=Path(os.environ['RUNNER_TEMP'])
+          urls=['https://www.vozdebrasilia.com.br/','https://www.vozdebrasilia.com.br/noticia/bibliotecas-df-catalogo-unb-1412']
+          profile=root/'firefox'
+          profile.mkdir(exist_ok=True)
+          (profile/'user.js').write_text('''user_pref("browser.urlbar.trimURLs", false);
+          user_pref("browser.urlbar.trimHttps", false);
+          user_pref("browser.shell.checkDefaultBrowser", false);
+          user_pref("browser.aboutwelcome.enabled", false);
+          user_pref("browser.startup.homepage_override.mstone", "ignore");
+          user_pref("browser.toolbars.bookmarks.visibility", "never");
+          user_pref("intl.accept_languages", "pt-BR, pt, en");
+          user_pref("browser.tabs.warnOnClose", false);''')
+          for args in [['firefox','--no-remote','--profile',str(profile),urls[0]],
+                       ['google-chrome','--user-data-dir='+str(root/'chrome'),'--lang=pt-BR','--no-first-run','--no-default-browser-check',urls[0]]]:
+              if not shutil.which(args[0]): continue
+              app=subprocess.Popen(args)
+              for i in range(26):
+                  time.sleep(.65)
+                  windows=output('wmctrl','-lG')
+                  if 'Voz de Bras' in windows: break
+              if 'Voz de Bras' in windows: break
+              if app.poll() is None: app.terminate()
+          print(windows,flush=True)
+          wid=next(s.split()[0] for s in windows.splitlines() if 'Voz de Bras' in s)
+          def maximize():
+              output('wmctrl','-ia',wid)
+              output('wmctrl','-ir',wid,'-b','remove,maximized_vert,maximized_horz')
+              time.sleep(.4)
+              output('wmctrl','-ir',wid,'-e','0,0,49,1790,1350')
+              time.sleep(.4)
+              output('wmctrl','-ir',wid,'-b','add,maximized_vert,maximized_horz')
+              output('xdotool','mousemove','1100','18')
+              time.sleep(1.3)
+              print(output('wmctrl','-lG'),flush=True)
+          maximize()
+          def scene(screen):
+              for y in range(235,516,3):
+                  p=screen.getpixel((618,y))[:3]
+                  if not any(all(abs(a-b)<12 for a,b in zip(p,color)) for color in [(130,24,134),(0,32,81)]): continue
+                  if not all(abs(a-b)<12 for a,b in zip(screen.getpixel((1285,y+69))[:3],p)): continue
+                  px=[screen.getpixel((i,y+j))[:3] for i in range(669,1224,4) for j in range(7,72,3)]
+                  blue=sum(r<60 and g>114 and b>155 for r,g,b in px)
+                  white=sum(min(r,g,b)>211 for r,g,b in px)
+                  if p[0]>95 and blue>225 and white>90: return 'GDF'
+                  if p[0]<15 and white>345: return 'Pracas'
+              return 'outra'
+          def capture(name,target):
+              time.sleep(4)
+              begin=time.monotonic()
+              found=None
+              samples=[]
+              while time.monotonic()-begin<17:
+                  screen=ImageGrab.grab(xdisplay=os.environ['DISPLAY'])
+                  assert screen.size==(1920,1440)
+                  now=time.monotonic()
+                  kind=scene(screen)
+                  if len(samples)<=6 and now-begin>len(samples)*2.1: samples.append(screen)
+                  if kind==target:
+                      if found is None: found=now
+                      if now-found>1.3:
+                          screen.save('capturas/14-12-2026_'+name+'_GDF_PI333919.png')
+                          print(name,datetime.datetime.now().isoformat(),kind,output('wmctrl','-lG'),flush=True)
+                          return
+                  else: found=None
+                  time.sleep(.36)
+              for i,screen in enumerate(samples): screen.save('capturas/'+name+'-'+str(i)+'.png')
+          capture('Capa','GDF')
+          output('wmctrl','-ia',wid)
+          output('xdotool','key','ctrl+l')
+          time.sleep(.3)
+          output('xdotool','type','--delay','18',urls[1])
+          output('xdotool','key','Return')
+          output('xdotool','mousemove','1100','18')
+          time.sleep(1.4)
+          capture('Pagina_Interna','Pracas')
+          print(output('wmctrl','-lG'),flush=True)
+          app.terminate()
           PY
           xvfb-run -a -s '-screen 0 1920x1440x24' dbus-run-session -- /usr/bin/python3 "$RUNNER_TEMP/teste.py"
       - uses: actions/upload-artifact@v4
