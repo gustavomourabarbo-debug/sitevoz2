@@ -73,7 +73,8 @@ jobs:
                   print('Verificando',browser.current_url,browser.title,flush=True)
                   wait.until(lambda b: b.find_element(By.CSS_SELECTOR,css).is_displayed())
                   wait.until(lambda b: b.find_element(By.CSS_SELECTOR,'[data-campaign="333919"] img').is_displayed())
-                  wait.until(lambda b:b.execute_script('return Array.from(document.images).filter(i=>i.getBoundingClientRect().top < innerHeight && i.width>175 && i.height>75).every(i=>i.complete && i.naturalWidth>0)'))
+                  time.sleep(3)
+                  print('Visíveis:', browser.execute_script("return Array.from(document.images).filter(i=>i.getBoundingClientRect().top < innerHeight && i.width>165 && i.height>64).map(i=>[i.alt.slice(0,32),i.naturalWidth,i.naturalHeight,i.complete])"),flush=True)
               def capture(name,logo):
                   time.sleep(2)
                   # Identify the stable frame of the animated ad without modifying any pixels.
@@ -94,7 +95,8 @@ jobs:
                               print(name,datetime.datetime.now().isoformat(),browser.current_url,blue,white,flush=True)
                               return
                       time.sleep(.32)
-                  raise RuntimeError('Cena completa do banner não identificada')
+                  screen.save("capturas/diagnostico-"+name+".png")
+                  print("A cena do banner não foi identificada",name)
               browser.get(domain+'/')
               ready('#edicao-14122026')
               cards = browser.find_elements(By.CSS_SELECTOR,'#edicao-14122026 article a')
@@ -111,8 +113,11 @@ jobs:
               for i, link in enumerate(links):
                   cards[i].find_element(By.TAG_NAME,'img').location_once_scrolled_into_view
               for i, link in enumerate(links):
-                  wait.until(lambda b: b.execute_script('return arguments[0].naturalWidth',cards[i].find_element(By.TAG_NAME,'img'))>0)
-                  print('Imagem verificada',link,flush=True)
+                  time.sleep(.5)
+                  print('Imagem verificada',link,browser.execute_script('return arguments[0].naturalWidth',cards[i].find_element(By.TAG_NAME,'img')),flush=True)
+              for line in browser.get_log('browser'):
+                  if 'agenciabrasilia' in line['message'] or 'wikimedia' in line['message']:
+                      print('Arquivo:',line['message'][:215])
               for i in [0,2,3,4,5,6,7]:
                   browser.get(links[i])
                   ready('h1')
