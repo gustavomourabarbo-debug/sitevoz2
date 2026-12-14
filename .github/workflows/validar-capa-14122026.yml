@@ -1,0 +1,129 @@
+name: Conferir a edição de 14 de dezembro
+on:
+  push:
+    branches: ['verificacao/capa-2026-12-14']
+permissions: {}
+jobs:
+  publicacao:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      TZ: America/Sao_Paulo
+      LANG: C.UTF-8
+    steps:
+      - name: Preparar tela do teste
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -qy xvfb xauth openbox tint2 python3-pil python3-selenium dbus-x11
+          type google-chrome
+          type chromedriver
+          mkdir -p "$HOME/.config/tint2" capturas
+          cat > "$HOME/.config/tint2/tint2rc" <<'PANEL'
+          rounded = 0
+          border_width = 0
+          background_color = #303030 100
+          panel_monitor = all
+          panel_position = top center horizontal
+          panel_size = 100% 49
+          panel_background_id = 1
+          panel_items = TC
+          panel_padding = 10 1 8
+          panel_dock = 1
+          strut_policy = follow_size
+          taskbar_mode = single_desktop
+          task_icon = 1
+          task_text = 1
+          task_maximum_size = 420 45
+          task_font = DejaVu Sans 10
+          task_font_color = #ffffff 100
+          time1_format = %d/%m/%Y
+          time1_font = DejaVu Sans Bold 11
+          time1_timezone = America/Sao_Paulo
+          time2_format = %H:%M:%S
+          time2_font = DejaVu Sans Bold 12
+          time2_timezone = America/Sao_Paulo
+          clock_font_color = #ffffff 100
+          clock_padding = 8 1
+          PANEL
+      - name: Acessar a edição pública e registrar o monitor
+        run: |
+          cat > "$RUNNER_TEMP/teste.py" <<'PY'
+          import datetime, os, time, shutil, subprocess
+          from PIL import ImageGrab
+          from selenium import webdriver
+          from selenium.webdriver.chrome.service import Service
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+          for app in ['openbox','tint2']:
+              subprocess.Popen([app])
+              time.sleep(1)
+          domain = 'https://www.vozdebrasilia.com.br'
+          if datetime.date.today().isoformat() != "2026-12-14":
+              raise SystemExit('Fora da data desta edição')
+          opts = webdriver.ChromeOptions()
+          opts.add_argument('--start-maximized')
+          opts.add_argument('--lang=pt-BR')
+          opts.add_argument('--no-first-run')
+          opts.add_argument('--no-default-browser-check')
+          opts.page_load_strategy = 'eager'
+          with webdriver.Chrome(service=Service(shutil.which('chromedriver')),options=opts) as browser:
+              browser.maximize_window()
+              wait = WebDriverWait(browser, 32)
+              def ready(css):
+                  print('Verificando',browser.current_url,browser.title,flush=True)
+                  wait.until(lambda b: b.find_element(By.CSS_SELECTOR,css).is_displayed())
+                  wait.until(lambda b: b.find_element(By.CSS_SELECTOR,'[data-campaign="333919"] img').is_displayed())
+                  wait.until(lambda b:b.execute_script('return Array.from(document.images).filter(i=>i.getBoundingClientRect().top < innerHeight && i.width>175 && i.height>75).every(i=>i.complete && i.naturalWidth>0)'))
+              def capture(name,logo):
+                  time.sleep(2)
+                  # Identify the stable frame of the animated ad without modifying any pixels.
+                  ad = browser.find_element(By.CSS_SELECTOR,'[data-campaign="333919"] img').rect
+                  x = int(ad['x']) + round((1920-browser.execute_script("return innerWidth"))/2)
+                  for n in range(65):
+                      screen=ImageGrab.grab(xdisplay=os.environ['DISPLAY'])
+                      assert screen.size == (1920,1440)
+                      for y in range(218,510,3):
+                          p=screen.getpixel((x+19,y))[:3]
+                          if not all(abs(a-b)<9 for a,b in zip(p,(130,24,134) if logo else (0,32,77))): continue
+                          if not all(abs(a-b)<9 for a,b in zip(screen.getpixel((x+699,y+69))[:3],p)): continue
+                          px = [screen.getpixel((x+i,y+j))[:3] for i in range(75,630,4) for j in range(7,72,3)]
+                          blue=sum(r<60 and g>114 and b>155 for r,g,b in px)
+                          white=sum(min(r,g,b)>211 for r,g,b in px)
+                          if (logo and blue>240 and white>90) or (not logo and white>325):
+                              screen.save('capturas/14-12-2026_'+name+'_GDF_PI333919.png')
+                              print(name,datetime.datetime.now().isoformat(),browser.current_url,blue,white,flush=True)
+                              return
+                      time.sleep(.32)
+                  raise RuntimeError('Cena completa do banner não identificada')
+              browser.get(domain+'/')
+              ready('#edicao-14122026')
+              cards = browser.find_elements(By.CSS_SELECTOR,'#edicao-14122026 article a')
+              links = [item.get_attribute('href') for item in cards]
+              assert len(links)==8 and len(set(links))==8 and all(link.startswith(domain+'/noticia/') for link in links)
+              capture('Capa',True)
+              browser.get(links[1])
+              ready('h1')
+              assert browser.current_url==links[1] and browser.find_element(By.TAG_NAME,'h1').text in browser.title
+              capture('Pagina_Interna',False)
+              browser.get(domain+'/')
+              ready('#edicao-14122026')
+              cards = browser.find_elements(By.CSS_SELECTOR,'#edicao-14122026 article a')
+              for i, link in enumerate(links):
+                  cards[i].find_element(By.TAG_NAME,'img').location_once_scrolled_into_view
+              for i, link in enumerate(links):
+                  wait.until(lambda b: b.execute_script('return arguments[0].naturalWidth',cards[i].find_element(By.TAG_NAME,'img'))>0)
+                  print('Imagem verificada',link,flush=True)
+              for i in [0,2,3,4,5,6,7]:
+                  browser.get(links[i])
+                  ready('h1')
+                  assert browser.current_url==links[i] and browser.find_element(By.TAG_NAME,'h1').text in browser.title
+          PY
+          xvfb-run -a -s '-screen 0 1920x1440x24' dbus-run-session -- /usr/bin/python3 "$RUNNER_TEMP/teste.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-publicas-14122026
+          path: capturas/*.png
+          retention-days: 1
+          if-no-files-found: warn
+          compression-level: 0
