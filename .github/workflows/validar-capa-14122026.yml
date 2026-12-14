@@ -5,7 +5,7 @@ on:
 permissions: {}
 jobs:
   edicao:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 8
     env:
       TZ: America/Sao_Paulo
@@ -75,9 +75,9 @@ jobs:
               info.redPrimary=CGPointMake(0.64,0.33);
               info.greenPrimary=CGPointMake(0.30,0.60);
               info.bluePrimary=CGPointMake(0.15,0.06);
-              extraScreen=[[NSClassFromString(@"CGVirtualDisplay") alloc] initWithDescriptor:info];
+              extraScreen=[(TestScreen *)[NSClassFromString(@"CGVirtualDisplay") alloc] initWithDescriptor:info];
               if(!extraScreen) return 1;
-              TestScreenResolution *mode=[[NSClassFromString(@"CGVirtualDisplayMode") alloc] initWithWidth:w height:h refreshRate:60.0];
+              TestScreenResolution *mode=[(TestScreenResolution *)[NSClassFromString(@"CGVirtualDisplayMode") alloc] initWithWidth:w height:h refreshRate:60.0];
               TestScreenSettings *settings=[NSClassFromString(@"CGVirtualDisplaySettings") new];
               settings.modes=@[mode];
               settings.hiDPI=0;
@@ -95,7 +95,7 @@ jobs:
             NSScreen *s=NSScreen.screens.firstObject;
             NSRect f=s.frame,v=s.visibleFrame;
             printf("%d %d %d %d %d\n",(int)f.size.width,(int)f.size.height,(int)v.origin.y,(int)(NSMaxY(f)-NSMaxY(v)),(int)s.backingScaleFactor);
-            for(NSString *name in @[@"Big Sur Graphic.heic",@"Big Sur.heic",@"Monterey Graphic.heic",@"Ventura Graphic.heic",@"Solar Gradients.heic",@"Sequoia Sunrise.heic",@"Sonoma Horizon.heic", @"Hello Blue.heic", @"Hello Orange.heic", @"Hello Pink.heic", @"Hello Yellow.heic"]) {
+            for(NSString *name in @[@"Big Sur Graphic.heic",@"Big Sur.heic",@"Monterey Graphic.heic",@"Ventura Graphic.heic",@"Solar Gradients.heic",@"Sequoia Sunrise.heic",@"Sonoma Horizon.heic", @"Hello Blue.heic", @"Hello Orange.heic", @"Hello Pink.heic", @"Hello Yellow.heic",@"Sequoia.heic",@"Monterey.heic",@"Chroma Red.heic",@"Solar Gradients.jpg",@"Hello.heic", @"The Cliffs.heic", @"The Desert.heic", @"Ventura.heic", @"Sonoma.heic", @"Hello Green.heic", @"Hello Purple.heic", @"Hello Silver.heic", @"Chroma Blue.heic", @"Peaks.heic", @"Rocks.heic", @"Ribbons Blue.heic"]) {
               NSString *wall=[@"/System/Library/Desktop Pictures" stringByAppendingPathComponent:name];
               if([[NSFileManager defaultManager]fileExistsAtPath:wall]){
                 if([[NSWorkspace sharedWorkspace]setDesktopImageURL:[NSURL fileURLWithPath:wall] forScreen:s options:@{} error:nil])break;
@@ -111,6 +111,7 @@ jobs:
           cat "$RUNNER_TEMP/resultado"
           "$RUNNER_TEMP/monitor" | tee "$RUNNER_TEMP/medidas"
           ls "/System/Library/Desktop Pictures" | head -55
+          command -v geckodriver || true
           python3 -m venv "$RUNNER_TEMP/env"
           "$RUNNER_TEMP/env/bin/pip" -q install --only-binary=:all: Pillow selenium
       - name: Abrir o Firefox e verificar a edição pública
@@ -149,6 +150,7 @@ jobs:
                       cyan=sum(a<65 and t>104 and s>154 for a,t,s in points)
                       if r<34 and white>170: return 'Pracas'
                       if r>93 and white>39 and cyan>99: return 'GDF'
+                      if r>93 and white>140 and cyan<22: return 'Mensagem'
               return 'outra'
           def capture(name):
               seen=set()
@@ -167,7 +169,7 @@ jobs:
                       print(name,kind,datetime.datetime.now().isoformat(),Image.open(target).size,flush=True)
                       shutil.copyfile(target,'capturas/'+name+'-'+kind+'.png')
                       seen.add(kind)
-                  if len(seen)==2: break
+                  if len(seen)==3: break
                   time.sleep(.45)
               if len(seen)<2:
                   print('Revisao',name,len(shots),flush=True)
