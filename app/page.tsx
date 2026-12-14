@@ -1,3 +1,4 @@
+import { edicao1412 } from '@/lib/edicao-1412-autoral';
 import { edicao1312 } from '@/lib/edicao-1312-autoral';
 import Link from 'next/link';
 import { edicao1212 } from '@/lib/edicao-1212-autoral';
@@ -264,6 +265,29 @@ export default async function Home() {
       <Header  />
       <main className="pt-0">
         <GdfCampaignBanner placement="sitewide" />
+        <section id="edicao-14122026" aria-label="Edição de 14 de dezembro de 2026" className="mx-auto max-w-[1400px] px-4 py-5">
+          <div className="mb-4 border-b-2 border-amber-400 pb-3">
+            <p className="text-sm font-bold text-amber-800">TV VOZ DE BRASÍLIA · SEGUNDA-FEIRA · 14/12/2026</p>
+            <h2 className="text-3xl font-black text-slate-900">Brasília abre a semana com música, oportunidades e serviços</h2>
+          </div>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {edicao1412.map((story, index) => (
+              <article key={story.slug} className="overflow-hidden rounded-xl border border-amber-300 bg-white shadow-sm">
+                <Link href={`/noticia/${story.slug}`} className="block h-full hover:bg-amber-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-green-700">
+                  <img src={story.image} alt={story.title} className="h-56 w-full object-cover" loading={index < 4 ? 'eager' : 'lazy'} />
+                  <div className="p-4">
+                    <p className="text-right text-xs text-slate-500">{story.credit}</p>
+                    <p className="mt-1 text-xs font-bold text-amber-800">{story.category} · 14/12</p>
+                    <h3 className="text-2xl font-black text-slate-900">{story.title}</h3>
+                    <p className="mt-2 text-justify">{story.lead}</p>
+                    <span className="mt-3 block font-bold text-blue-800">Leia a reportagem completa →</span>
+                    <p className="mt-3 text-xs text-slate-500">{story.source}</p>
+                  </div>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </section>
 <section id="edicao-13122026" aria-label="Edição de 13 de dezembro de 2026" className="mx-auto max-w-[1400px] px-4 py-5"><div className="mb-4 border-b-2 border-amber-400 pb-3"><p className="text-sm font-bold text-amber-800">TV VOZ DE BRASÍLIA · DOMINGO · 13/12/2026</p><h2 className="text-3xl font-black text-slate-900">Brasília: Natal, cultura e serviços neste domingo</h2></div><div className="grid grid-cols-1 gap-4 lg:grid-cols-2">{edicao1312.map((story,index)=>(<article key={story.title} className="overflow-hidden rounded-xl border border-amber-300 bg-white shadow-sm"><img src={story.image} alt={story.title} className="h-56 w-full object-cover"/><div className="p-4"><p className="text-xs text-slate-500">{story.credit}</p><p className="mt-1 text-xs font-bold text-amber-800">{story.category} · 13/12</p><h3 className="text-2xl font-black text-slate-900">{story.title}</h3><p className="mt-2 text-justify">{story.paragraphs[0]}</p><a href={`/noticia/${story.slug}`} className="mt-3 block font-bold text-blue-800">Leia a reportagem completa →</a><p className="mt-3 text-xs text-slate-500">Apuração: {story.source}</p></div></article>))}</div></section>
         
         <section id="edicao-12122026" aria-label="Edição de 12 de dezembro de 2026" className="mx-auto max-w-[1400px] px-4 py-5">

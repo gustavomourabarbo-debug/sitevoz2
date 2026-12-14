@@ -1,3 +1,4 @@
+import { edicao1412 } from '@/lib/edicao-1412-autoral';
 import { edicao1312, publicacao1312 } from '@/lib/edicao-1312-autoral';
 import { edicao1212, publicacao1212 } from '@/lib/edicao-1212-autoral';
 import { edicao0612 } from '@/lib/edicao-0612-autoral';
@@ -26,6 +27,23 @@ function textField(value: unknown): string {
 }
 
 async function editorialPost(slug: string): Promise<any> {
+  const atual = edicao1412.find(item => item.slug === slug);
+  if (atual) {
+    const foto = slug === 'lula-agenda-g20-miami-1412'
+      ? '<p><small>Fotografia de P. Hughes, <a href="https://commons.wikimedia.org/wiki/File:Miami_-_Skyline_from_Harbor.jpg">Miami – Skyline from Harbor</a>, sob licença <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Enquadramento adaptado na capa.</small></p>'
+      : '';
+    return {
+      slug, title: atual.title, excerpt: atual.lead, date: atual.date, image_credit: atual.credit,
+      content: atual.paragraphs.map(p => '<p>' + p + '</p>').join('') +
+        '<p><small>' + atual.fact + '.<br>Apuração com informações de ' + atual.source +
+        '.<br>Atualização da TV Voz de Brasília em 14/12/2026.</small></p>' + foto,
+      _embedded: {
+        'wp:featuredmedia': [{ source_url: atual.image }],
+        author: [{ name: 'Redação TV Voz de Brasília' }],
+        'wp:term': [[{ name: atual.category, slug: atual.categorySlug }]]
+      }
+    };
+  }
   const hoje = edicao1312.find(item => item.slug === slug);
   if (hoje) return {slug,title:hoje.title,excerpt:hoje.lead,date:publicacao1312,image_credit:hoje.credit,content:hoje.paragraphs.map(p=>'<p>'+p+'</p>').join('')+'<p><small>Apuração: '+hoje.source+'. Redação TV Voz de Brasília.</small></p>',_embedded:{'wp:featuredmedia':[{source_url:hoje.image}],author:[{name:'Redação TV Voz de Brasília'}],'wp:term':[[{name:hoje.category,slug:'distrito-federal'}]]}};
   const noticia = edicao1212.find(item => item.slug === slug);
@@ -112,6 +130,7 @@ export default async function NoticiaPage({
   const post = await editorialPost(params.slug);
   // The local editions do not appear in the WordPress feed.
   const latestLocal = [
+    ...edicao1412,
     ...edicao1312.map(item => ({ ...item, date: publicacao1312 })),
     ...edicao1212.filter(item=>!edicao1312.some(n=>n.slug===item.slug)).map(item => ({ ...item, date: publicacao1212 })),
     ...edicao1112Local
