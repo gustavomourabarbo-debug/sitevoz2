@@ -15,6 +15,7 @@ jobs:
           test "$(date +%F)" = "2026-12-14"
           sudo systemsetup -settimezone America/Sao_Paulo
           sudo systemsetup -gettimezone
+          defaults write NSGlobalDomain AppleShowScrollBars -string WhenScrolling
           defaults write NSGlobalDomain AppleLocale -string pt_BR
           defaults write NSGlobalDomain AppleLanguages -array pt-BR en-US
           defaults write NSGlobalDomain AppleICUForce24HourTime -bool true
@@ -33,6 +34,8 @@ jobs:
           defaults write org.mozilla.firefox DisableTelemetry -bool true
           defaults write org.mozilla.firefox DontCheckDefaultBrowser -bool true
           defaults write org.mozilla.firefox DisableFirefoxStudies -bool true
+          defaults write org.mozilla.firefox OverrideFirstRunPage -string ''
+          defaults write org.mozilla.firefox OverridePostUpdatePage -string ''
           cat > "$RUNNER_TEMP/monitor.m" <<'SCREEN'
           #import <AppKit/AppKit.h>
           #import <CoreGraphics/CoreGraphics.h>
@@ -113,11 +116,11 @@ jobs:
           ls "/System/Library/Desktop Pictures" | head -55
           command -v geckodriver || true
           python3 -m venv "$RUNNER_TEMP/env"
-          "$RUNNER_TEMP/env/bin/pip" -q install --only-binary=:all: Pillow selenium
+          "$RUNNER_TEMP/env/bin/pip" -q install --only-binary=:all: Pillow
       - name: Abrir o Firefox e verificar a edição pública
         run: |
           browser=/Applications/Firefox.app/Contents/MacOS/firefox
-          if curl -fsSL --max-time 40 'https://download.mozilla.org/?product=firefox-latest-ssl&os=osx&lang=pt-BR' -o "$RUNNER_TEMP/firefox.dmg" && hdiutil attach -quiet -nobrowse -readonly -mountpoint "$RUNNER_TEMP/moz" "$RUNNER_TEMP/firefox.dmg"; then
+          if curl -fsSL --max-time 40 'https://download.mozilla.org/?product=firefox-esr-latest-ssl&os=osx&lang=pt-BR' -o "$RUNNER_TEMP/firefox.dmg" && hdiutil attach -quiet -nobrowse -readonly -mountpoint "$RUNNER_TEMP/moz" "$RUNNER_TEMP/firefox.dmg"; then
             if codesign --verify --strict "$RUNNER_TEMP/moz/Firefox.app" && codesign -dv --verbose=2 "$RUNNER_TEMP/moz/Firefox.app" 2>&1 | grep -q 'TeamIdentifier=43AQ936H96'; then
               ditto "$RUNNER_TEMP/moz/Firefox.app" "$RUNNER_TEMP/Firefox.app"
               browser="$RUNNER_TEMP/Firefox.app/Contents/MacOS/firefox"
@@ -133,7 +136,7 @@ jobs:
           tmp=Path(os.environ['RUNNER_TEMP'])
           W,H,bottom,top,scale=map(int,(tmp/'medidas').read_text().strip().split())
           margin=round(W*.0180)
-          rect={'screenX':str(margin),'screenY':str(top),'width':str(W-margin*2),'height':str(H-bottom-top),'sizemode':'normal'}
+          rect={'screenX':str(margin),'screenY':str(top),'width':str(W-margin*2-2),'height':str(H-bottom-top-10),'sizemode':'normal'}
           print('Janela',rect,flush=True)
           domain='https://www.vozdebrasilia.com.br'
           def detect(path):
@@ -158,7 +161,7 @@ jobs:
               prev=None
               start=time.monotonic()
               shots=[]
-              while time.monotonic()-start<17:
+              while time.monotonic()-start<21:
                   target=tmp/('tela-'+name+'-'+str(len(shots))+'.png')
                   subprocess.run(['/usr/sbin/screencapture','-x','-m','-t','png',str(target)],check=True)
                   kind=detect(target)
@@ -173,29 +176,31 @@ jobs:
                   time.sleep(.45)
               if len(seen)<2:
                   print('Revisao',name,len(shots),flush=True)
-                  for i,f in enumerate(shots): shutil.copyfile(f,'capturas/'+name+'-'+str(i)+'.png')
+                  if shots: shutil.copyfile(shots[-1],'capturas/'+name+'-revisao.png')
               return seen
-          from selenium import webdriver
-          from selenium.webdriver.firefox.options import Options
-          from selenium.webdriver.common.by import By
-          from selenium.webdriver.support.ui import WebDriverWait
-          opts=Options()
-          opts.binary_location=os.environ["FIREFOX_BIN"]
-          opts.page_load_strategy='eager'
-          prefs={'browser.urlbar.trimURLs':False,'browser.urlbar.trimHttps':False,'browser.toolbars.bookmarks.visibility':'never','browser.aboutwelcome.enabled':False,'sidebar.revamp':True,'sidebar.visibility':'always-show','intl.accept_languages':'pt-BR, pt, en'}
-          for key,value in prefs.items(): opts.set_preference(key,value)
-          with webdriver.Firefox(options=opts) as ff:
-              ff.set_window_rect(margin,top,W-2*margin,H-top-bottom)
-              print('Geometria',ff.get_window_rect(),flush=True)
-              wait=WebDriverWait(ff,42)
-              for name,url in [('Capa',domain+'/'),('Interna',domain+'/noticia/bibliotecas-df-catalogo-unb-1412')]:
-                  ff.get(url)
-                  wait.until(lambda b:b.find_element(By.CSS_SELECTOR,'[data-campaign="333919"] img').is_displayed())
-                  wait.until(lambda b:b.find_element(By.CSS_SELECTOR,'#edicao-14122026' if name=='Capa' else 'h1').is_displayed())
-                  time.sleep(5)
-                  print('Site',ff.current_url,ff.title,flush=True)
-                  print('Banner',ff.find_element(By.CSS_SELECTOR,'[data-campaign="333919"] img').rect,flush=True)
-                  capture(name)
+          profile=tmp/'perfil'
+          profile.mkdir()
+          prefs={'browser.urlbar.trimURLs':False,'browser.urlbar.trimHttps':False,'browser.shell.checkDefaultBrowser':False,'browser.aboutwelcome.enabled':False,'browser.startup.homepage_override.mstone':'ignore','browser.toolbars.bookmarks.visibility':'never','browser.tabs.warnOnClose':False,'sidebar.revamp':True,'sidebar.visibility':'always-show','sidebar.verticalTabs':False,'intl.accept_languages':'pt-BR, pt, en'}
+          (profile/'user.js').write_text(''.join('user_pref('+json.dumps(k)+', '+json.dumps(v)+');\n' for k,v in prefs.items()))
+          (profile/'xulstore.json').write_text(json.dumps({'chrome://browser/content/browser.xhtml':{'main-window':rect}}))
+          binary=os.environ['FIREFOX_BIN']
+          bundle=Path(binary).parents[2]
+          cover=domain+'/'
+          article=domain+'/noticia/bibliotecas-df-catalogo-unb-1412'
+          print('Site',cover,flush=True)
+          browser=subprocess.Popen([binary,'-profile',str(profile),'-width',rect['width'],'-height',rect['height'],cover])
+          try:
+              time.sleep(32)
+              first=capture('Capa')
+              if first:
+                  print('Site',article,flush=True)
+                  subprocess.run(['/usr/bin/open','-a',str(bundle),article],check=True)
+                  time.sleep(8)
+                  capture('Interna')
+          finally:
+              if browser.poll() is None: browser.terminate()
+              try: browser.wait(timeout=6)
+              except subprocess.TimeoutExpired: browser.kill()
           PY
           "$RUNNER_TEMP/env/bin/python" "$RUNNER_TEMP/captura.py"
       - uses: actions/upload-artifact@v4
