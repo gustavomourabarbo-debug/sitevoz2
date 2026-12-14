@@ -5,8 +5,8 @@ on:
 permissions: {}
 jobs:
   edicao:
-    runs-on: macos-15-intel
-    timeout-minutes: 7
+    runs-on: macos-15
+    timeout-minutes: 8
     env:
       TZ: America/Sao_Paulo
     steps:
@@ -29,27 +29,90 @@ jobs:
           killall SystemUIServer || true
           killall Dock || true
           mkdir -p capturas
-          cat > "$RUNNER_TEMP/display.swift" <<'SWIFT'
-          import Foundation
-          import AppKit
-          import CoreGraphics
-          let display = CGMainDisplayID()
-          let modes = CGDisplayCopyAllDisplayModes(display,nil) as? [CGDisplayMode] ?? []
-          func quality(_ m: CGDisplayMode)->Int {
-              let size = abs(m.width-1600)+abs(m.height-900)
-              return size + (m.width != m.pixelWidth ? 4000:0) + (m.width < 1410 ? 1000:0)
+          defaults write org.mozilla.firefox EnterprisePoliciesEnabled -bool true
+          defaults write org.mozilla.firefox DisableTelemetry -bool true
+          defaults write org.mozilla.firefox DontCheckDefaultBrowser -bool true
+          defaults write org.mozilla.firefox DisableFirefoxStudies -bool true
+          cat > "$RUNNER_TEMP/monitor.m" <<'SCREEN'
+          #import <AppKit/AppKit.h>
+          #import <CoreGraphics/CoreGraphics.h>
+          #include <unistd.h>
+          @interface TestScreenParameters : NSObject
+          @property(copy) NSString *name;
+          @property(strong) dispatch_queue_t queue;
+          @property unsigned int maxPixelsWide, maxPixelsHigh, vendorID, productID, serialNum;
+          @property CGSize sizeInMillimeters;
+          @property CGPoint whitePoint, redPrimary, greenPrimary, bluePrimary;
+          @end
+          @interface TestScreenSettings : NSObject
+          @property unsigned int hiDPI;
+          @property(copy) NSArray *modes;
+          @end
+          @interface TestScreenResolution : NSObject
+          - (instancetype)initWithWidth:(unsigned int)width height:(unsigned int)height refreshRate:(double)refresh;
+          @end
+          @interface TestScreen : NSObject
+          -(instancetype)initWithDescriptor:(TestScreenParameters *)descriptor;
+          @property(readonly) CGDirectDisplayID displayID;
+          - (BOOL)applySettings:(TestScreenSettings *)settings;
+          @end
+          static TestScreen *extraScreen;
+          int main(int argc, const char *argv[]) {
+           @autoreleasepool {
+            CGDirectDisplayID base=CGMainDisplayID();
+            if(argc>1) {
+              unsigned int w=1600,h=900;
+              TestScreenParameters *info=[NSClassFromString(@"CGVirtualDisplayDescriptor") new];
+              info.name=@"Monitor de teste 1600x900";
+              info.queue=dispatch_get_main_queue();
+              info.maxPixelsWide=w;
+              info.maxPixelsHigh=h;
+              info.vendorID=1;
+              info.productID=1600;
+              info.serialNum=900;
+              info.sizeInMillimeters=CGSizeMake(406.4,228.6);
+              info.whitePoint=CGPointMake(0.3127,0.3290);
+              info.redPrimary=CGPointMake(0.64,0.33);
+              info.greenPrimary=CGPointMake(0.30,0.60);
+              info.bluePrimary=CGPointMake(0.15,0.06);
+              extraScreen=[[NSClassFromString(@"CGVirtualDisplay") alloc] initWithDescriptor:info];
+              if(!extraScreen) return 1;
+              TestScreenResolution *mode=[[NSClassFromString(@"CGVirtualDisplayMode") alloc] initWithWidth:w height:h refreshRate:60.0];
+              TestScreenSettings *settings=[NSClassFromString(@"CGVirtualDisplaySettings") new];
+              settings.modes=@[mode];
+              settings.hiDPI=0;
+              if(![extraScreen applySettings:settings]) return 2;
+              sleep(2);
+              CGDisplayConfigRef changes;
+              if (CGBeginDisplayConfiguration(&changes)!=kCGErrorSuccess) return 3;
+              CGConfigureDisplayOrigin(changes,base,1600,0);
+              CGConfigureDisplayOrigin(changes,extraScreen.displayID,0,0);
+              CGError result=CGCompleteDisplayConfiguration(changes,kCGConfigureForSession);
+              printf("Monitor auxiliar %d, alteracao %d\n",extraScreen.displayID,result);fflush(stdout);
+              [[NSRunLoop mainRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:355]];
+              return 0;
+            }
+            NSScreen *s=NSScreen.screens.firstObject;
+            NSRect f=s.frame,v=s.visibleFrame;
+            printf("%d %d %d %d %d\n",(int)f.size.width,(int)f.size.height,(int)v.origin.y,(int)(NSMaxY(f)-NSMaxY(v)),(int)s.backingScaleFactor);
+            for(NSString *name in @[@"Big Sur Graphic.heic",@"Big Sur.heic",@"Monterey Graphic.heic",@"Ventura Graphic.heic",@"Solar Gradients.heic",@"Sequoia Sunrise.heic",@"Sonoma Horizon.heic", @"Hello Blue.heic", @"Hello Orange.heic", @"Hello Pink.heic", @"Hello Yellow.heic"]) {
+              NSString *wall=[@"/System/Library/Desktop Pictures" stringByAppendingPathComponent:name];
+              if([[NSFileManager defaultManager]fileExistsAtPath:wall]){
+                if([[NSWorkspace sharedWorkspace]setDesktopImageURL:[NSURL fileURLWithPath:wall] forScreen:s options:@{} error:nil])break;
+              }
+            }
+           }
+           return 0;
           }
-          print("Opcoes",modes.map { "\($0.width)x\($0.height)/\($0.pixelWidth)" }.prefix(50))
-          if let mode = modes.min(by:{ quality($0)<quality($1) }) {
-              let result=CGDisplaySetDisplayMode(display,mode,nil)
-              print("Modo de video",result.rawValue)
-          }
-          SWIFT
-          swift "$RUNNER_TEMP/display.swift"
-          sleep 3
-          swift -e 'import AppKit; let s=NSScreen.main!; print(Int(s.frame.width), Int(s.frame.height), Int(s.visibleFrame.minY), Int(s.frame.maxY-s.visibleFrame.maxY), Int(s.backingScaleFactor))' | tee "$RUNNER_TEMP/medidas"
+          SCREEN
+          clang -fobjc-arc -framework AppKit -framework CoreGraphics "$RUNNER_TEMP/monitor.m" -o "$RUNNER_TEMP/monitor"
+          "$RUNNER_TEMP/monitor" configurar > "$RUNNER_TEMP/resultado" 2>&1 &
+          sleep 6
+          cat "$RUNNER_TEMP/resultado"
+          "$RUNNER_TEMP/monitor" | tee "$RUNNER_TEMP/medidas"
+          ls "/System/Library/Desktop Pictures" | head -55
           python3 -m venv "$RUNNER_TEMP/env"
-          "$RUNNER_TEMP/env/bin/pip" -q install --only-binary=:all: Pillow
+          "$RUNNER_TEMP/env/bin/pip" -q install --only-binary=:all: Pillow selenium
       - name: Abrir o Firefox e verificar a edição pública
         run: |
           browser=/Applications/Firefox.app/Contents/MacOS/firefox
@@ -68,7 +131,7 @@ jobs:
           from PIL import Image
           tmp=Path(os.environ['RUNNER_TEMP'])
           W,H,bottom,top,scale=map(int,(tmp/'medidas').read_text().strip().split())
-          margin=round(W*.0185)
+          margin=round(W*.0180)
           rect={'screenX':str(margin),'screenY':str(top),'width':str(W-margin*2),'height':str(H-bottom-top),'sizemode':'normal'}
           print('Janela',rect,flush=True)
           domain='https://www.vozdebrasilia.com.br'
@@ -87,43 +150,50 @@ jobs:
                       if r<34 and white>170: return 'Pracas'
                       if r>93 and white>39 and cyan>99: return 'GDF'
               return 'outra'
-          def register(name,url):
-              profile=tmp/name
-              profile.mkdir()
-              prefs={'browser.urlbar.trimURLs':False,'browser.urlbar.trimHttps':False,'browser.shell.checkDefaultBrowser':False,'browser.aboutwelcome.enabled':False,'browser.startup.homepage_override.mstone':'ignore','browser.toolbars.bookmarks.visibility':'never','browser.tabs.warnOnClose':False,'sidebar.revamp':True,'sidebar.visibility':'always-show','intl.accept_languages':'pt-BR, pt, en'}
-              (profile/'user.js').write_text(''.join('user_pref('+json.dumps(k)+', '+json.dumps(v)+');\n' for k,v in prefs.items()))
-              (profile/'xulstore.json').write_text(json.dumps({'chrome://browser/content/browser.xhtml':{'main-window':rect}}))
-              app=subprocess.Popen([os.environ['FIREFOX_BIN'],'-no-remote','-profile',str(profile),'-width',rect['width'],'-height',rect['height'],url])
-              time.sleep(8)
+          def capture(name):
               seen=set()
-              prev=None
               last=0
+              prev=None
               start=time.monotonic()
               shots=[]
-              try:
-                  while time.monotonic()-start<19 and app.poll() is None:
-                      target=tmp/('tela-'+name+'-'+str(len(shots))+'.png')
-                      subprocess.run(['/usr/sbin/screencapture','-x','-m','-t','png',str(target)],check=True)
-                      kind=detect(target)
-                      now=time.monotonic()
-                      if now-start>len(shots)*2.15 and len(shots)<7: shots.append(target)
-                      if kind!=prev: prev=kind;last=now
-                      if kind!='outra' and kind not in seen and now-last>.65:
-                          print(name,url,kind,datetime.datetime.now().isoformat(),Image.open(target).size,flush=True)
-                          shutil.copyfile(target,'capturas/'+name+'-'+kind+'.png')
-                          seen.add(kind)
-                      if len(seen)==2: break
-                      time.sleep(.46)
-                  if len(seen)<2:
-                      print('Revisao',name,len(shots),flush=True)
-                      for i,f in enumerate(shots): shutil.copyfile(f,'capturas/'+name+'-'+str(i)+'.png')
-              finally:
-                  if app.poll() is None: app.terminate()
-                  try: app.wait(timeout=6)
-                  except subprocess.TimeoutExpired: app.kill()
-                  time.sleep(2)
-          register('Capa',domain+'/')
-          register('Interna',domain+'/noticia/bibliotecas-df-catalogo-unb-1412')
+              while time.monotonic()-start<17:
+                  target=tmp/('tela-'+name+'-'+str(len(shots))+'.png')
+                  subprocess.run(['/usr/sbin/screencapture','-x','-m','-t','png',str(target)],check=True)
+                  kind=detect(target)
+                  now=time.monotonic()
+                  if now-start>len(shots)*2.15 and len(shots)<7: shots.append(target)
+                  if kind!=prev: prev=kind;last=now
+                  if kind!='outra' and kind not in seen and now-last>.62:
+                      print(name,kind,datetime.datetime.now().isoformat(),Image.open(target).size,flush=True)
+                      shutil.copyfile(target,'capturas/'+name+'-'+kind+'.png')
+                      seen.add(kind)
+                  if len(seen)==2: break
+                  time.sleep(.45)
+              if len(seen)<2:
+                  print('Revisao',name,len(shots),flush=True)
+                  for i,f in enumerate(shots): shutil.copyfile(f,'capturas/'+name+'-'+str(i)+'.png')
+              return seen
+          from selenium import webdriver
+          from selenium.webdriver.firefox.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+          opts=Options()
+          opts.binary_location=os.environ["FIREFOX_BIN"]
+          opts.page_load_strategy='eager'
+          prefs={'browser.urlbar.trimURLs':False,'browser.urlbar.trimHttps':False,'browser.toolbars.bookmarks.visibility':'never','browser.aboutwelcome.enabled':False,'sidebar.revamp':True,'sidebar.visibility':'always-show','intl.accept_languages':'pt-BR, pt, en'}
+          for key,value in prefs.items(): opts.set_preference(key,value)
+          with webdriver.Firefox(options=opts) as ff:
+              ff.set_window_rect(margin,top,W-2*margin,H-top-bottom)
+              print('Geometria',ff.get_window_rect(),flush=True)
+              wait=WebDriverWait(ff,42)
+              for name,url in [('Capa',domain+'/'),('Interna',domain+'/noticia/bibliotecas-df-catalogo-unb-1412')]:
+                  ff.get(url)
+                  wait.until(lambda b:b.find_element(By.CSS_SELECTOR,'[data-campaign="333919"] img').is_displayed())
+                  wait.until(lambda b:b.find_element(By.CSS_SELECTOR,'#edicao-14122026' if name=='Capa' else 'h1').is_displayed())
+                  time.sleep(5)
+                  print('Site',ff.current_url,ff.title,flush=True)
+                  print('Banner',ff.find_element(By.CSS_SELECTOR,'[data-campaign="333919"] img').rect,flush=True)
+                  capture(name)
           PY
           "$RUNNER_TEMP/env/bin/python" "$RUNNER_TEMP/captura.py"
       - uses: actions/upload-artifact@v4
