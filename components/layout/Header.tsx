@@ -8,7 +8,7 @@ function VivaBrasilia() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
-  const src = '/api/viva-brasilia?v=20261215-2';
+  const src = '/api/viva-brasilia?v=20261215-3';
   return (
     <div className="border-t border-emerald-800 bg-slate-950 text-white" aria-label="Apresentação institucional da TV Voz de Brasília">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-3 py-1.5 sm:px-4">
