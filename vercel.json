@@ -7,5 +7,5 @@
       "destination": "/inicio"
     }
   ],
-  "buildCommand": "npm run vercel-build"
+  "buildCommand": "node scripts/viva-brasilia.mjs && npm run vercel-build"
 }
