@@ -2,9 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
-const transcript="Olá! Eu sou a VIVA, a voz da TV Voz de Brasília.\nHá quarenta anos, nossa história se confunde com a história da capital do Brasil.\nSob a direção do jornalista Paulo Fayad, construímos uma trajetória de credibilidade, registrando acontecimentos, entrevistando grandes personalidades e dando voz à sociedade.\nSão mais de mil entrevistas, mais de duzentos e sessenta mil seguidores no Instagram, duzentos milhões de visualizações mensais e uma média de sete milhões de visualizações diárias.\nAqui, você acompanha os bastidores do poder, a política, a economia, a justiça, a saúde, a cultura e o mundo dos negócios.\nConheça também nossos projetos, eventos, o Clube de Permutas e as dez verticais especializadas do Voz News Brasil.\nMais do que informar, conectamos pessoas, instituições, empresas e oportunidades.\nTV Voz de Brasília. Quatro décadas de história, credibilidade e compromisso com a informação. De Brasília para o Brasil e para o mundo!";
+const transcript="Olá! Eu sou a VIVA. A voz da tevê Voz de Brasília.\nHá quarenta anos, nossa história se confunde com a história da capital do Brasil.\nSob a direção do jornalista Paulo Fayad, construímos uma trajetória de credibilidade.\nRegistramos acontecimentos. Entrevistamos grandes personalidades. E damos voz à sociedade.\nSão mais de mil entrevistas. Mais de duzentos e sessenta mil seguidores no Instagram.\nDuzentos milhões de visualizações por mês. E uma média de sete milhões por dia.\nAqui, você acompanha os bastidores do poder. Política, economia e justiça. Saúde, cultura e o mundo dos negócios.\nConheça nossos projetos e eventos. O Clube de Permutas. E as dez verticais especializadas do Voz Nius Brasil.\nMais do que informar, conectamos pessoas, instituições, empresas e oportunidades.\nTevê Voz de Brasília. Quatro décadas de história, credibilidade e compromisso com a informação.\nDe Brasília para o Brasil. E para o mundo!";
 
-const asset='viva/voz-de-brasilia-institucional-20261215.wav';
+const asset='viva/voz-de-brasilia-institucional-20261215-v3.wav';
 const dest=path.join('public',asset);
 const valid=b=>b.length>1200000&&b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WAVE';
 async function generate(){
@@ -23,13 +23,16 @@ async function generate(){
    const res=await fetch(root+name,{signal:AbortSignal.timeout(90000)});if(!res.ok)throw Error('Modelo de voz: HTTP '+res.status);fs.writeFileSync(path.join(dir,name),Buffer.from(await res.arrayBuffer()));
   }
   console.log('VIVA Brasília: gerando apresentação com voz feminina Helena, licença MIT');
-  run(path.join(dir,'venv','bin','piper'),['--model',path.join(dir,model),'--output_file',path.join(dir,'voz.wav'),'--length_scale','1.10','--sentence_silence','0.30'],180000,transcript.replace(/\n/g,' '));
+  run(path.join(dir,'venv','bin','piper'),['--model',path.join(dir,model),'--output_file',path.join(dir,'voz.wav'),'--length_scale','1.16','--sentence_silence','0.45'],180000,transcript);
   const bytes=fs.readFileSync(path.join(dir,'voz.wav'));if(!valid(bytes))throw Error('Áudio incompleto');
   fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,bytes);
   console.log('VIVA Brasília: WAV integral gerado ('+bytes.length+' bytes)');
  }finally{fs.rmSync(dir,{force:true,recursive:true})}
 }
-try{await generate()}catch(e){console.log('VIVA Brasília: gravação indisponível; demais funções do portal preservadas: '+String(e).slice(0,700))}
+try{await generate()}catch(e){
+ console.log('VIVA Brasília: nova gravação indisponível: '+String(e).slice(0,700));
+ try{const res=await fetch('https://www.vozdebrasilia.com.br/viva/voz-de-brasilia-institucional-20261215.wav',{signal:AbortSignal.timeout(10000)});const bytes=Buffer.from(await res.arrayBuffer());if(!res.ok||!valid(bytes))throw Error('Gravação anterior indisponível');fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,bytes);console.log('VIVA Brasília: áudio anterior preservado nesta publicação')}catch{}
+}
 if(fs.existsSync(dest)&&valid(fs.readFileSync(dest))){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'viva-mp3-'));
  const env={PATH:process.env.PATH,HOME:dir,TMPDIR:dir,LANG:'C.UTF-8',PYTHONUTF8:'1'};
@@ -53,7 +56,7 @@ if(fs.existsSync(dest)&&valid(fs.readFileSync(dest))){
   const mp3=fs.readFileSync(path.join(dir,'output.mp3'));
   if(mp3.length<200000||!(mp3[0]===255&&((mp3[1]&224)===224)))throw Error('MP3 inválido');
   data=mp3;type='audio/mpeg';
-  fs.writeFileSync(path.join('public','viva','voz-de-brasilia-institucional-20261215.mp3'),data);
+  fs.writeFileSync(path.join('public','viva','voz-de-brasilia-institucional-20261215-v3.mp3'),data);
   console.log('VIVA Brasília: MP3 validado ('+data.length+' bytes)');
  }catch(e){console.log('VIVA Brasília: usando WAV validado: '+String(e).slice(0,500))}
  finally{fs.rmSync(dir,{recursive:true,force:true})}
@@ -65,7 +68,7 @@ if(fs.existsSync(dest)&&valid(fs.readFileSync(dest))){
   'const bytes = Buffer.from('+JSON.stringify(data.toString('base64'))+', "base64");',
   'const mime = '+JSON.stringify(type)+';',
   'function serve(request: Request, head = false) {',
-  ' const headers = new Headers({"Content-Type":mime,"Accept-Ranges":"bytes","Cache-Control":"public, max-age=86400"});',
+  ' const headers = new Headers({"Content-Type":mime,"Accept-Ranges":"bytes","Cache-Control":"public, max-age=0, must-revalidate"});',
   ' let start=0,end=bytes.length-1,status=200;',
   ' const range=request.headers.get("range");',
   ' if(range){const m=/^bytes=(\\d*)-(\\d*)$/.exec(range);if(!m||(!m[1]&&!m[2]))return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+bytes.length}});if(!m[1]){start=Math.max(0,bytes.length-Number(m[2]));}else{start=Number(m[1]);if(m[2])end=Math.min(end,Number(m[2]));}if(start>end||start>=bytes.length)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+bytes.length}});status=206;headers.set("Content-Range","bytes "+start+"-"+end+"/"+bytes.length);}',
