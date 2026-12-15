@@ -1,8 +1,42 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Search, Menu, X, Play } from 'lucide-react';
+
+function VivaBrasilia() {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [ready, setReady] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const src = '/viva/voz-de-brasilia-institucional-20261215.wav';
+  useEffect(() => {
+    let active = true;
+    fetch(src, { method: 'HEAD' }).then(r => {
+      if (active) setReady(r.ok && /^audio\\//i.test(r.headers.get('content-type') || ''));
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
+  if (!ready) return null;
+  return (
+    <div className="border-t border-emerald-800 bg-slate-950 text-white" aria-label="Apresentação institucional da TV Voz de Brasília">
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-3 py-1.5 sm:px-4">
+        <span className="min-w-0 truncate text-xs font-semibold tracking-wide text-amber-200 sm:text-sm">TV VOZ DE BRASÍLIA · 40 ANOS DE HISTÓRIA E CREDIBILIDADE</span>
+        <button type="button" onClick={() => {
+          const a = audioRef.current;
+          if (!a) return;
+          if (!a.paused) a.pause();
+          else { setFailed(false); a.play().catch(() => setFailed(true)); }
+        }} aria-pressed={playing} className="flex shrink-0 items-center gap-2 rounded-full border border-amber-300/80 bg-emerald-950 px-2 py-1 text-xs font-bold text-amber-100 hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 sm:px-3 sm:text-sm">
+          <img src="data:image/webp;base64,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" alt="" className="h-8 w-8 rounded-full border border-amber-300 object-cover" />
+          <span className="whitespace-nowrap">{playing ? '❚❚ Pausar VIVA' : '▶ Ouvir a VIVA'}</span>
+        </button>
+        <audio ref={audioRef} src={src} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => {setFailed(true);setPlaying(false);}} />
+        {failed && <span role="status" className="sr-only">Não foi possível reproduzir o áudio. Tente novamente.</span>}
+      </div>
+    </div>
+  );
+}
 
 export default function Header({ dataEdicao }: { dataEdicao?: string } = {}) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -109,6 +143,7 @@ export default function Header({ dataEdicao }: { dataEdicao?: string } = {}) {
           </div>
         </div>
 
+        <VivaBrasilia />
         <nav className="border-t border-gray-200 hidden lg:block">
           <div className="max-w-[1400px] mx-auto px-4">
             <div className="flex flex-wrap items-center justify-center gap-x-3 2xl:justify-between">
