@@ -1,3 +1,4 @@
+import { materias1512 } from '@/lib/edicao-1512-autoral';
 import { edicao1412 } from '@/lib/edicao-1412-autoral';
 import { edicao1312, publicacao1312 } from '@/lib/edicao-1312-autoral';
 import { edicao1212, publicacao1212 } from '@/lib/edicao-1212-autoral';
@@ -27,6 +28,18 @@ function textField(value: unknown): string {
 }
 
 async function editorialPost(slug: string): Promise<any> {
+  const story = materias1512.find(item => item.slug === slug);
+  if (story) {
+    return {
+      slug, title: story.title, excerpt: story.lead, date: story.date,
+      image_credit: story.credit, edicaoLocal1512: story,
+      _embedded: {
+        'wp:featuredmedia': [{ source_url: story.image }],
+        author: [{ name: 'Redação TV Voz de Brasília' }],
+        'wp:term': [[{ name: story.category, slug: story.categorySlug }]]
+      }
+    };
+  }
   const atual = edicao1412.find(item => item.slug === slug);
   if (atual) {
     const foto = slug === 'lula-agenda-g20-miami-1412'
@@ -83,14 +96,16 @@ export const dynamicParams = true;
 export const revalidate = 60;
 
 export async function generateStaticParams() {
+  const slugs = new Set(materias1512.map(item => item.slug));
   try {
     const posts = await getPosts(200);
-    const slugs = (posts || []).map((post: any) => ({ slug: post.slug })).filter((p: any) => p.slug);
-    return slugs.length ? slugs : [{ slug: "placeholder" }];
+    for (const post of posts || []) {
+      if (post?.slug) slugs.add(post.slug);
+    }
   } catch (err) {
     console.error('Error generating static params for news detail:', err);
-    return [{ slug: "placeholder" }];
   }
+  return Array.from(slugs, slug => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
@@ -130,6 +145,7 @@ export default async function NoticiaPage({
   const post = await editorialPost(params.slug);
   // The local editions do not appear in the WordPress feed.
   const latestLocal = [
+    ...materias1512,
     ...edicao1412,
     ...edicao1312.map(item => ({ ...item, date: publicacao1312 })),
     ...edicao1212.filter(item=>!edicao1312.some(n=>n.slug===item.slug)).map(item => ({ ...item, date: publicacao1212 })),
@@ -139,7 +155,9 @@ export default async function NoticiaPage({
     _embedded: { 'wp:featuredmedia': [{ source_url: item.image }] }
   }));
   const localSlugs = new Set(latestLocal.map(item => item.slug));
-  const recentPosts = (await getPosts(6)) || [];
+  const story: (typeof materias1512)[number] | undefined = post?.edicaoLocal1512;
+  // A edição local já oferece mais de cinco matérias relacionadas.
+  const recentPosts = story ? [] : (await getPosts(6)) || [];
   const related = [
     ...latestLocal,
     ...recentPosts.filter((item: any) => item.slug && !localSlugs.has(item.slug))
@@ -166,6 +184,12 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
   const conteudo = textField(post.content);
   const imagem =
     post._embedded?.['wp:featuredmedia']?.[0]?.source_url || '';
+  const fotoPrincipal = imagem && (
+    <figure>
+      <img src={imagem} alt={titulo} className="block w-full h-auto max-h-[520px] object-contain bg-slate-50" />
+      {post.image_credit && <figcaption className="px-3 text-right text-[10px] text-slate-500">{post.image_credit}</figcaption>}
+    </figure>
+  );
   const autor =
     post._embedded?.author?.[0]?.name || 'TV Voz de Brasília';
   const categoria =
@@ -215,15 +239,7 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
             {/* CONTEÚDO PRINCIPAL */}
             <div className="lg:col-span-2">
               <div className="bg-white rounded-xl shadow-md overflow-hidden mb-8">
-                {imagem && (
-                  <img
-                    src={imagem}
-                    alt={titulo}
-                    className="block w-full h-auto max-h-[520px] object-contain bg-slate-50"
-                  />
-                )}
-
-                {(post as any).image_credit && <div className="px-3 text-right text-[10px] text-slate-500">{(post as any).image_credit}</div>}
+                {!story && fotoPrincipal}
                 <div className="p-5 md:p-12">
                   <div className="mb-4">
                     <Link
@@ -256,6 +272,8 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
                       <span>{data}</span>
                     </div>
                   </div>
+
+                  {story && <div className="mb-6">{fotoPrincipal}</div>}
 
                   {/* COMPARTILHAMENTO */}
                   <div className="flex items-center gap-3 mb-8">
@@ -304,16 +322,20 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
                     </a>
                   </div>
 
-                  {/* CONTEÚDO WORDPRESS */}
-                  <div
-                    className="prose prose-lg max-w-none"
-                    dangerouslySetInnerHTML={{ __html: conteudo }}
-                    style={{
-                      lineHeight: '1.8',
-                      fontSize: '1.1rem',
-                      color: '#374151',
-                    }}
-                  />
+                  {story ? (
+                    <div className="prose prose-lg max-w-none text-justify text-gray-700">
+                      {story.paragraphs.map((paragraph, index) => (
+                        <p key={index} className="mb-4 text-lg leading-8">{paragraph}</p>
+                      ))}
+                      <p className="mt-6 text-sm text-slate-600">{story.source}</p>
+                    </div>
+                  ) : (
+                    <div
+                      className="prose prose-lg max-w-none"
+                      dangerouslySetInnerHTML={{ __html: conteudo }}
+                      style={{ lineHeight: '1.8', fontSize: '1.1rem', color: '#374151' }}
+                    />
+                  )}
                 </div>
               </div>
             </div>
