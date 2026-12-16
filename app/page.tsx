@@ -270,7 +270,7 @@ export default async function Home() {
         <section id="edicao-16122026" aria-label="Edição de 16 de dezembro de 2026" className="mx-auto max-w-[1400px] px-4 py-5">
           <div className="mb-4 border-b-2 border-amber-400 pb-3">
             <p className="text-sm font-bold text-amber-800">TV VOZ DE BRASÍLIA · QUARTA-FEIRA · 16/12/2026</p>
-            <h2 className="text-3xl font-black text-slate-900">Distrito Federal em destaque nesta quarta-feira</h2>
+            <h2 className="text-3xl font-black text-slate-900">Edição da noite · Emprego, adoção de cães e educação no DF</h2>
           </div>
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {edicao1612.map((story, index) => (
