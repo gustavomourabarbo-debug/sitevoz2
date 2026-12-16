@@ -330,6 +330,13 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
                       {story.paragraphs.map((paragraph, index) => (
                         <p key={index} className="mb-4 text-lg leading-8">{paragraph}</p>
                       ))}
+                      {story.slug === 'paulo-fayad-wadih-damous-ans-1512' && (
+                        <p className="mt-6">
+                          <a href="https://www.youtube.com/watch?v=vMVMpBXqSe8" target="_blank" rel="noopener noreferrer" className="inline-block rounded-lg bg-blue-800 px-4 py-2 font-semibold text-white no-underline hover:bg-blue-900 focus-visible:outline focus-visible:outline-offset-4">
+                            Assista à entrevista completa
+                          </a>
+                        </p>
+                      )}
                       <p className="mt-6 text-sm text-slate-600">{story.source}</p>
                     </div>
                   ) : (
