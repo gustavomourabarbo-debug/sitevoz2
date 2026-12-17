@@ -9,7 +9,7 @@ export const edicao1712 = [
     "fact": "17/12/2026 (madrugada)",
     "source": "Agência Senado · 17/12/2026, 01h04",
     "sourceUrl": "https://www12.senado.leg.br/noticias/materias/2026/12/17/senado-aprova-reajuste-para-funcoes-de-confianca-do-tcu",
-    "image": "https://www12.senado.leg.br/noticias/materias/2026/12/17/senado-aprova-reajuste-para-funcoes-de-confianca-do-tcu/20261216_03508w.jpg/mural/imagem_materia",
+    "image": "/images/editorial/tcu-1712-senado.jpg",
     "paragraphs": [
       "O Senado aprovou na madrugada desta quinta-feira (17) um projeto que modifica a remuneração das funções de confiança do Tribunal de Contas da União. A medida ainda depende de decisão presidencial para se tornar lei.",
       "O PL 5.808/2026 foi apresentado pelo próprio tribunal. O texto aprovado pretende elevar o pagamento vinculado a responsabilidades de coordenação, supervisão e assessoramento.",
@@ -34,7 +34,7 @@ export const edicao1712 = [
     "fact": "Sessão legislativa de 16 para 17/12/2026",
     "source": "Agência Senado e Agência Câmara · 17/12/2026, 00h54",
     "sourceUrl": "https://www12.senado.leg.br/noticias/materias/2026/12/17/senado-aprova-regulamentacao-da-rede-nacional-de-dados-em-saude",
-    "image": "https://www12.senado.leg.br/noticias/materias/2026/12/17/senado-aprova-regulamentacao-da-rede-nacional-de-dados-em-saude/20261216_07099cm.jpg/mural/imagem_materia",
+    "image": "/images/editorial/rnds-1712-senado.jpg",
     "paragraphs": [
       "O Congresso avançou na definição de regras para a comunicação entre sistemas de saúde. O Senado aprovou projeto sobre a Rede Nacional de Dados em Saúde (RNDS), em notícia oficial divulgada nesta quinta-feira (17). O texto segue à sanção.",
       "O objetivo é permitir que informações relevantes ao atendimento acompanhem o paciente, mesmo quando ele muda de unidade ou utiliza serviços públicos e particulares.",
