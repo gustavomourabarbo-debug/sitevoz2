@@ -1,3 +1,4 @@
+import { edicao1712 } from '@/lib/edicao-1712-autoral';
 import { edicao1612 } from '@/lib/edicao-1612-autoral';
 import { materias1512 as edicaoAnterior } from '@/lib/edicao-1512-autoral';
 import { edicao1412 } from '@/lib/edicao-1412-autoral';
@@ -28,7 +29,7 @@ function textField(value: unknown): string {
   return '';
 }
 
-const materias1512 = [...edicao1612, ...edicaoAnterior];
+const materias1512 = [...edicao1712, ...edicao1612, ...edicaoAnterior];
 
 async function editorialPost(slug: string): Promise<any> {
   const story = materias1512.find(item => item.slug === slug);
@@ -188,9 +189,9 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
   const imagem =
     post._embedded?.['wp:featuredmedia']?.[0]?.source_url || '';
   const fotoPrincipal = imagem && (
-    <figure>
+    <figure className="relative">
       <img src={imagem} alt={titulo} className="block w-full h-auto max-h-[520px] object-contain bg-slate-50" />
-      {post.image_credit && <figcaption className="px-3 text-right text-[10px] text-slate-500">{post.image_credit}</figcaption>}
+      {post.image_credit && <figcaption className="absolute right-1 top-2 bg-black/75 px-1 py-1 text-[9px] text-white [writing-mode:vertical-rl]">{post.image_credit}</figcaption>}
     </figure>
   );
   const autor =
@@ -337,7 +338,7 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
                           </a>
                         </p>
                       )}
-                      <p className="mt-6 text-sm text-slate-600">{story.source}</p>
+                      <p className="mt-6 text-sm text-slate-600">{story.source}</p>{'sourceUrl' in story && typeof story.sourceUrl === 'string' && <p className="mt-2 text-sm text-slate-600">Data do fato: {'fact' in story ? String(story.fact) : ''} · Atualização: 17/12/2026. <a className="font-bold text-blue-800 underline" href={story.sourceUrl} target="_blank" rel="noopener noreferrer">Consultar fonte oficial</a></p>}
                     </div>
                   ) : (
                     <div
