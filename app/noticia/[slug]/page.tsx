@@ -1,3 +1,4 @@
+import { edicao1812 } from '@/lib/edicao-1812-autoral';
 import { edicao1712 } from '@/lib/edicao-1712-autoral';
 import { edicao1612 } from '@/lib/edicao-1612-autoral';
 import { materias1512 as edicaoAnterior } from '@/lib/edicao-1512-autoral';
@@ -29,7 +30,7 @@ function textField(value: unknown): string {
   return '';
 }
 
-const materias1512 = [...edicao1712, ...edicao1612, ...edicaoAnterior];
+const materias1512 = [...edicao1812, ...edicao1712, ...edicao1612, ...edicaoAnterior];
 
 async function editorialPost(slug: string): Promise<any> {
   const story = materias1512.find(item => item.slug === slug);
@@ -338,7 +339,7 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
                           </a>
                         </p>
                       )}
-                      <p className="mt-6 text-sm text-slate-600">{story.source}</p>{'sourceUrl' in story && typeof story.sourceUrl === 'string' && <p className="mt-2 text-sm text-slate-600">Data do fato: {'fact' in story ? String(story.fact) : ''} · Atualização: 17/12/2026. <a className="font-bold text-blue-800 underline" href={story.sourceUrl} target="_blank" rel="noopener noreferrer">Consultar fonte oficial</a></p>}
+                      <p className="mt-6 text-sm text-slate-600">{story.source}</p>{'sourceUrl' in story && typeof story.sourceUrl === 'string' && <p className="mt-2 text-sm text-slate-600">Data do fato: {'fact' in story ? String(story.fact) : ''} · Atualização: {new Date(story.date).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}. <a className="font-bold text-blue-800 underline" href={story.sourceUrl} target="_blank" rel="noopener noreferrer">Consultar fonte oficial</a></p>}
                     </div>
                   ) : (
                     <div
