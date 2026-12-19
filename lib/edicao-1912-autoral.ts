@@ -25,6 +25,31 @@ export const edicao1912 = [
     ]
   },
   {
+    "slug": "reforma-tributaria-proposta-prazo-1912",
+    "category": "Economia",
+    "categorySlug": "economia",
+    "date": "2026-12-19T17:26:00-03:00",
+    "fact": "19/12/2026",
+    "source": "Agência Brasil · 19/12/2026, 17h26; decisão do STF de 18/12",
+    "sourceUrl": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-aceita-aumentar-periodo-de-testes-da-reforma-tributaria",
+    "title": "Governo propõe ampliar prazo de adaptação à reforma tributária; decisão depende do STF",
+    "lead": "Proposta prevê dois meses adicionais de testes. O cronograma atual continua valendo até manifestação do Supremo.",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Nossa_Bras%C3%ADlia_-_Supremo_Tribunal_Federal_%2830831757766%29.jpg/960px-Nossa_Bras%C3%ADlia_-_Supremo_Tribunal_Federal_%2830831757766%29.jpg",
+    "credit": "Toninho Tavares/Agência Brasília · arquivo 08/11/2016 · CC BY 2.0",
+    "paragraphs": [
+      "O Ministério da Fazenda anunciou neste sábado (19) que pretende propor ao Supremo Tribunal Federal um acordo sobre a próxima etapa da reforma tributária do consumo.",
+      "A iniciativa responde a manifestações de entidades empresariais que pedem mais tempo de preparação para as novas obrigações.",
+      "A proposta foi articulada com a Advocacia-Geral da União e o Comitê Gestor do IBS.",
+      "Se o Supremo acolher o acordo, a fase de testes poderá ser ampliada até 1º de março de 2027.",
+      "Na sexta-feira (18), o STF havia mantido, por maioria de votos, o calendário de início em janeiro.",
+      "Portanto, o anúncio do governo ainda não modifica por si só as datas que estão em vigor.",
+      "A transição tributária é um processo progressivo que envolve a atualização de sistemas fiscais e a substituição de tributos sobre o consumo.",
+      "A adaptação dos documentos eletrônicos e ferramentas de faturamento é especialmente importante para a rotina operacional das empresas.",
+      "Até uma nova decisão, o planejamento empresarial precisa considerar o calendário vigente e as orientações oficiais.",
+      "O desfecho dependerá do exame judicial da proposta; a confirmação de prorrogação deverá ser acompanhada separadamente."
+    ]
+  },
+  {
     "slug": "apoio-maternidade-brazlandia-1912",
     "category": "Saúde",
     "categorySlug": "saude",
@@ -150,6 +175,56 @@ export const edicao1912 = [
     ]
   },
   {
+    "slug": "turismo-gastos-estrangeiros-1912",
+    "category": "Turismo",
+    "categorySlug": "turismo",
+    "date": "2026-12-19T12:05:00-03:00",
+    "fact": "Dados de janeiro a novembro de 2026; divulgados em 19/12",
+    "source": "Agência Brasil · 19/12/2026, 12h05, com dados do Ministério do Turismo",
+    "sourceUrl": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/turistas-estrangeiros-gastam-recorde-de-r-555-bi-no-brasil-em-2026",
+    "title": "Turismo internacional movimenta R$ 55,5 bilhões no Brasil até novembro",
+    "lead": "Receita de visitantes estrangeiros atinge recorde para onze meses e supera a meta de 2027.",
+    "image": "https://www.gov.br/turismo/pt-br/assuntos/noticias/turismo-internacional-bate-novo-recorde-e-movimenta-r-53-8-bilhoes-na-economia-brasileira-em-2026/@@images/image-1150-b66dcf5a0ae584dc42e6b0d798a2d8d8.png",
+    "credit": "Roberto Castro/MTur · retrato de arquivo divulgado em 26/11/2026",
+    "paragraphs": [
+      "O Ministério do Turismo divulgou neste sábado um novo resultado da receita obtida com visitantes internacionais no Brasil.",
+      "Entre janeiro e novembro de 2026, as despesas dos estrangeiros somaram R$ 55,5 bilhões, equivalentes a US$ 10,1 bilhões.",
+      "O valor em dólares supera o registrado nos mesmos meses do ano anterior, quando foram contabilizados US$ 9,4 bilhões.",
+      "O desempenho excede as metas de entrada de divisas definidas no Plano Nacional de Turismo para 2026 e 2027.",
+      "O total de chegadas internacionais acumulado até novembro ultrapassou 8,2 milhões de viajantes.",
+      "Os dados de novembro indicam que o país preservou um fluxo relevante de visitantes antes das festas de fim de ano.",
+      "O gasto dos visitantes se distribui por atividades como hospedagem, transporte, alimentação, compras e atrações.",
+      "Para os empreendimentos turísticos, o indicador de receita complementa a medição do número de chegadas.",
+      "Os números nacionais não permitem concluir isoladamente qual foi o desempenho específico de Brasília ou de cada estabelecimento.",
+      "O fechamento completo de 2026 depende dos dados de dezembro, que ainda não integram este levantamento."
+    ]
+  },
+  {
+    "slug": "chegadas-aereas-visitantes-1912",
+    "category": "Mobilidade e aviação",
+    "categorySlug": "distrito-federal",
+    "date": "2026-12-19T12:05:00-03:00",
+    "fact": "Dados de janeiro a novembro de 2026; divulgação em 19/12",
+    "source": "Agência Brasil · 19/12/2026, 12h05; Ministério de Portos e Aeroportos · 09/12",
+    "sourceUrl": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/turistas-estrangeiros-gastam-recorde-de-r-555-bi-no-brasil-em-2026",
+    "title": "Aviação concentra quase 6 milhões de chegadas de turistas estrangeiros em 2026",
+    "lead": "Dados divulgados neste sábado mostram que aeroportos recebem 71,8% dos visitantes internacionais.",
+    "image": "https://www.gov.br/portos-e-aeroportos/pt-br/assuntos/noticias/2026/12/alta-temporada-nos-aeroportos-como-os-terminais-se-preparam-para-receber-mais-passageiros/@@images/image-960-668972f4ca73382674d7948804cd50e2.jpeg",
+    "credit": "Divulgação/MPor · Guarulhos, imagem de arquivo divulgada em 09/12",
+    "paragraphs": [
+      "O transporte aéreo é a principal via de entrada dos turistas internacionais no país, conforme os dados apresentados neste sábado pelo Ministério do Turismo.",
+      "De janeiro a novembro, quase 6 milhões de visitantes estrangeiros chegaram ao Brasil por intermédio dos aeroportos.",
+      "A participação dos desembarques aéreos correspondeu a 71,8% do total de chegadas internacionais.",
+      "Em comparação com os mesmos meses de 2025, a alta desse fluxo foi de 7,8%.",
+      "A conectividade internacional permite que destinos brasileiros atendam diferentes mercados emissores.",
+      "O crescimento também traz desafios operacionais para aeroportos, companhias aéreas e serviços de atendimento ao passageiro.",
+      "Em dezembro, o Ministério de Portos e Aeroportos destacou a importância do planejamento antecipado para a alta temporada.",
+      "A organização de equipes e dos espaços de embarque está entre as medidas de preparação descritas pelo ministério.",
+      "Para quem viaja no fim do ano, confirmar os horários com a companhia aérea e preparar os documentos antes do deslocamento é uma medida prudente.",
+      "O balanço de chegadas não equivale ao total de passageiros da aviação civil brasileira; os indicadores têm universos distintos."
+    ]
+  },
+  {
     "slug": "apartamentos-itapoa-parque-1912",
     "category": "Habitação",
     "categorySlug": "distrito-federal",
@@ -172,6 +247,31 @@ export const edicao1912 = [
       "A entrega integra um conjunto de iniciativas habitacionais desenvolvidas ao longo de 2026.",
       "A mudança para a casa própria abre uma nova etapa de organização financeira e de planejamento do ambiente doméstico.",
       "Além do número de unidades entregues, o desenvolvimento do bairro depende do acesso da população à mobilidade, comércio e serviços públicos."
+    ]
+  },
+  {
+    "slug": "finep-reciclagem-tecnologia-1912",
+    "category": "Tecnologia",
+    "categorySlug": "tecnologia",
+    "date": "2026-12-19T10:43:00-03:00",
+    "fact": "Edital lançado em 18/12/2026; reportagem de 19/12",
+    "source": "Finep · lançamento em 18/12; Agência Brasil · 19/12/2026, 10h43; Planalto · 18/12",
+    "sourceUrl": "https://www.finep.gov.br/w/finep-lan%C3%A7a-edital-de-r-50-milh%C3%B5es-para-levar-tecnologia-a-cooperativas-de-catadores",
+    "title": "Finep abre seleção de R$ 50 milhões para inovação na reciclagem",
+    "lead": "Edital lançado na ExpoCatadores busca integrar empresas e cooperativas para desenvolver soluções tecnológicas.",
+    "image": "https://www.finep.gov.br/documents/d/guest/mundo-coop-png",
+    "credit": "MundoCoop, via Finep · imagem divulgada em 18/12; não é foto do presidente",
+    "paragraphs": [
+      "A Finep lançou na sexta-feira (18), durante a ExpoCatadores, uma seleção pública para incentivar tecnologias aplicadas à reciclagem.",
+      "O edital prevê R$ 50 milhões em subvenção econômica, com projetos desenvolvidos conjuntamente por empresas e cooperativas de catadores.",
+      "As iniciativas selecionadas poderão receber de R$ 1 milhão a R$ 5 milhões, com prazo de até 36 meses.",
+      "Entre os desafios contemplados estão a logística de coleta, a automatização da triagem e a transformação de materiais recicláveis em produtos de maior valor.",
+      "A cooperativa participará da concepção e da avaliação das soluções, ao lado da empresa responsável pela proposta.",
+      "O desenho da seleção prevê remuneração de atividades dos catadores envolvidas no desenvolvimento e a transferência da solução validada à organização parceira.",
+      "Pelo menos 30% dos recursos estão reservados a projetos classificados nas regiões Norte, Nordeste e Centro-Oeste.",
+      "No mesmo evento, em 18 de dezembro, o presidente Lula anunciou iniciativas de financiamento e incentivo à reciclagem. A visita presidencial ocorreu na sexta-feira.",
+      "As inscrições da chamada Finep poderão ser feitas pelas empresas até 25 de março de 2027, conforme o edital.",
+      "A previsão de recursos representa uma oportunidade de desenvolvimento, mas a contratação efetiva de cada projeto dependerá da seleção."
     ]
   }
 ];

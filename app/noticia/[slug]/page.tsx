@@ -340,7 +340,7 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
                           </a>
                         </p>
                       )}
-                      <p className="mt-6 text-sm text-slate-600">{story.source}</p>{'sourceUrl' in story && typeof story.sourceUrl === 'string' && <p className="mt-2 text-sm text-slate-600">Data do fato: {'fact' in story ? String(story.fact) : ''} · Atualização: {new Date(story.date).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}. <a className="font-bold text-blue-800 underline" href={story.sourceUrl} target="_blank" rel="noopener noreferrer">Consultar fonte oficial</a></p>}
+                      <p className="mt-6 text-sm text-slate-600">{story.source}</p>{story.slug === "reforma-tributaria-proposta-prazo-1912" && <p className="text-sm text-slate-600">Fotografia de arquivo: <a href="https://commons.wikimedia.org/wiki/File:Nossa_Bras%C3%ADlia_-_Supremo_Tribunal_Federal_(30831757766).jpg">Toninho Tavares/Agência Brasília</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Sem alteração da imagem original.</p>}{'sourceUrl' in story && typeof story.sourceUrl === 'string' && <p className="mt-2 text-sm text-slate-600">Data do fato: {'fact' in story ? String(story.fact) : ''} · Atualização: {new Date(story.date).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}. <a className="font-bold text-blue-800 underline" href={story.sourceUrl} target="_blank" rel="noopener noreferrer">Consultar fonte oficial</a></p>}
                     </div>
                   ) : (
                     <div
