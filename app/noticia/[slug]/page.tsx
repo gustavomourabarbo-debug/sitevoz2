@@ -1,3 +1,4 @@
+import { edicao2012 } from '@/lib/edicao-2012-autoral';
 import { edicao1912 } from '@/lib/edicao-1912-autoral';
 import { edicao1812 } from '@/lib/edicao-1812-autoral';
 import { edicao1712 } from '@/lib/edicao-1712-autoral';
@@ -17,6 +18,7 @@ import Link from 'next/link';
 import { Clock, Facebook, Twitter, Mail } from 'lucide-react';
 import { getPostBySlug, getPosts } from '@/lib/wordpress';
 import AdComponent from '@/components/common/AdComponent';
+import GdfCampaignBanner from '@/components/common/GdfCampaignBanner';
 
 function textField(value: unknown): string {
   if (typeof value === 'string') return value;
@@ -31,7 +33,7 @@ function textField(value: unknown): string {
   return '';
 }
 
-const materias1512 = [...edicao1912, ...edicao1812, ...edicao1712, ...edicao1612, ...edicaoAnterior];
+const materias1512 = [...edicao2012, ...edicao1912, ...edicao1812, ...edicao1712, ...edicao1612, ...edicaoAnterior];
 
 async function editorialPost(slug: string): Promise<any> {
   const story = materias1512.find(item => item.slug === slug);
@@ -239,7 +241,8 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
       />
       <Header />
 
-      <main className="pt-4 pb-12 md:pt-8">
+      <main className="pt-0 pb-12">
+        <GdfCampaignBanner placement="sitewide" />
         <div className="max-w-[1400px] mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* CONTEÚDO PRINCIPAL */}
@@ -340,7 +343,7 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
                           </a>
                         </p>
                       )}
-                      <p className="mt-6 text-sm text-slate-600">{story.source}</p>{story.slug === "reforma-tributaria-proposta-prazo-1912" && <p className="text-sm text-slate-600">Fotografia de arquivo: <a href="https://commons.wikimedia.org/wiki/File:Nossa_Bras%C3%ADlia_-_Supremo_Tribunal_Federal_(30831757766).jpg">Toninho Tavares/Agência Brasília</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Sem alteração da imagem original.</p>}{'sourceUrl' in story && typeof story.sourceUrl === 'string' && <p className="mt-2 text-sm text-slate-600">Data do fato: {'fact' in story ? String(story.fact) : ''} · Atualização: {new Date(story.date).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}. <a className="font-bold text-blue-800 underline" href={story.sourceUrl} target="_blank" rel="noopener noreferrer">Consultar fonte oficial</a></p>}
+                      <p className="mt-6 text-sm text-slate-600">{story.source}</p>{(story.slug === "reforma-tributaria-proposta-prazo-1912" || story.slug === "setor-produtivo-reforma-domingo-2012") && <p className="text-sm text-slate-600">Fotografia de arquivo: <a href="https://commons.wikimedia.org/wiki/File:Nossa_Bras%C3%ADlia_-_Supremo_Tribunal_Federal_(30831757766).jpg">Toninho Tavares/Agência Brasília</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Sem alteração da imagem original.</p>}{'sourceUrl' in story && typeof story.sourceUrl === 'string' && <p className="mt-2 text-sm text-slate-600">Data do fato: {'fact' in story ? String(story.fact) : ''} · Atualização: {new Date(story.date).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}. <a className="font-bold text-blue-800 underline" href={story.sourceUrl} target="_blank" rel="noopener noreferrer">Consultar fonte oficial</a></p>}
                     </div>
                   ) : (
                     <div
