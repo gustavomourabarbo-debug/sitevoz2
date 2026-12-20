@@ -195,7 +195,7 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
   const fotoPrincipal = imagem && (
     <figure className="relative">
       <img src={imagem} alt={titulo} className="block w-full h-auto max-h-[520px] object-contain bg-slate-50" />
-      {post.image_credit && <figcaption className="absolute right-1 top-2 bg-black/75 px-1 py-1 text-[9px] text-white [writing-mode:vertical-rl]">{post.image_credit}</figcaption>}
+      {post.image_credit && <figcaption className="voz-photo-credit">{post.image_credit}</figcaption>}
     </figure>
   );
   const autor =

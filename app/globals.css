@@ -143,3 +143,21 @@
     color: #047857;
   }
 }
+
+/* Crédito fotográfico: horizontal, discreto, no canto inferior direito, sem cobrir a imagem. */
+.voz-photo-credit, figcaption[class*="writing-mode:vertical-rl"] {
+  position: static !important;
+  writing-mode: horizontal-tb !important;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: none !important;
+  background: transparent !important;
+  color: #64748b !important;
+  padding: 3px 7px !important;
+  text-align: right;
+  font: 10px/1.25 Arial, sans-serif !important;
+  overflow-wrap: anywhere;
+  border: 0;
+  border-radius: 0 !important;
+}

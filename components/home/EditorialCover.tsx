@@ -18,8 +18,8 @@ function StoryCard({ story, lead = false, compact = false }: { story: CoverStory
   return (
     <article className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white">
       <a href={story.href} className={`group h-full focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700 ${compact ? "grid grid-cols-[minmax(0,37%)_minmax(0,1fr)]" : "block"}`}>
-        <figure className={`grid grid-cols-[minmax(0,1fr)_auto] overflow-hidden bg-slate-900 ${compact ? "min-h-[125px]" : ""}`}>
-          <div className="relative min-w-0">
+        <figure className={`flex flex-col overflow-hidden bg-slate-100 ${compact ? "min-h-[125px]" : ""}`}>
+          <div className={`relative min-w-0 ${compact ? "flex-1 min-h-[125px]" : ""}`}>
             <img
               src={story.image}
               alt=""
@@ -28,7 +28,7 @@ function StoryCard({ story, lead = false, compact = false }: { story: CoverStory
             />
           </div>
           {story.credit && (
-            <figcaption className="bg-slate-950 px-0.5 py-1 text-[9px] leading-none text-white [overflow-wrap:anywhere] [writing-mode:vertical-rl]">
+            <figcaption className="voz-photo-credit">
               {story.credit}
             </figcaption>
           )}
