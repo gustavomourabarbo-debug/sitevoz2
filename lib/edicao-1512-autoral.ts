@@ -4,14 +4,22 @@ export const entrevistaANS1512 = {
   "slug": "paulo-fayad-wadih-damous-ans-1512",
   "category": "Saúde · Entrevistas",
   "categorySlug": "saude",
-  "title": "Paulo Fayad entrevistou Wadih Damous, diretor-presidente da ANS",
-  "lead": "Nesta terça-feira, 15 de dezembro de 2026, o jornalista Paulo Fayad, da TV Voz de Brasília, entrevistou Wadih Damous, diretor-presidente da Agência Nacional de Saúde Suplementar (ANS). A pauta da entrevista incluiu o balanço de 2026 e as perspectivas da saúde suplementar para 2027, os direitos dos beneficiários, reajustes e acesso a tratamentos.",
+  "title": "Exclusivo: presidente da ANS defende medir inflação médica com IBGE e fala sobre negativas de cobertura",
+  "lead": "Wadih Damous afirmou a Paulo Fayad que a proposta de medir a inflação médica ainda será debatida na agência; também explicou os direitos dos beneficiários.",
   "image": "https://www.gov.br/ans/pt-br/arquivos/acesso-a-informacao/institucional/quem-somos/02092025-img_0497_diretor_wadih_3.jpg",
   "credit": "Agência Nacional de Saúde Suplementar",
-  "source": "Entrevista de Paulo Fayad para a TV Voz de Brasília, em 15/12/2026.",
+  "source": "Entrevista de Paulo Fayad para a TV Voz de Brasília em 15/12/2026. Texto atualizado em 21/12/2026.",
   "paragraphs": [
-    "Nesta terça-feira, 15 de dezembro de 2026, o jornalista Paulo Fayad, da TV Voz de Brasília, entrevistou Wadih Damous, diretor-presidente da Agência Nacional de Saúde Suplementar (ANS).",
-    "A pauta da entrevista incluiu o balanço de 2026 e as perspectivas da saúde suplementar para 2027, os direitos dos beneficiários, reajustes e acesso a tratamentos."
+    "Em entrevista exclusiva ao jornalista Paulo Fayad, gravada em 15 de dezembro, o diretor-presidente da Agência Nacional de Saúde Suplementar (ANS), Wadih Damous, colocou os reajustes dos planos de saúde e a proteção dos beneficiários no centro do debate.",
+    "Uma das principais novidades foi apresentada quando Damous falou sobre as dificuldades de identificar reajustes abusivos nos contratos coletivos. Ele defendeu que o setor passe a contar com uma medição confiável da inflação médica.",
+    "Para isso, segundo o presidente, está sendo considerada uma possível cooperação com o Instituto Brasileiro de Geografia e Estatística (IBGE). Ele esclareceu que a ideia não foi concretizada e ainda deverá ser discutida dentro da agência.",
+    "Na avaliação de Damous, a existência de dados mais claros permitiria examinar com maior precisão os argumentos utilizados pelas operadoras para justificar os aumentos de mensalidades. Ele distinguiu os planos individuais e familiares dos coletivos.",
+    "Outro ponto de destaque foi a negativa de atendimento. O presidente afirmou que recusar um procedimento cuja cobertura é obrigatória constitui ilegalidade. A afirmação veio acompanhada da ressalva de que a cobertura depende das regras e das circunstâncias do caso.",
+    "Damous também explicou o papel da Notificação de Intermediação Preliminar (NIP), mecanismo utilizado pela agência para aproximar beneficiários e operadoras na solução de reclamações.",
+    "Sobre o atendimento às pessoas com transtorno do espectro autista, o entrevistado ressaltou a importância da continuidade terapêutica, dos vínculos com equipes multidisciplinares e do respeito às indicações dos profissionais responsáveis.",
+    "O descredenciamento de hospitais e clínicas também entrou na conversa. Damous chamou atenção para a necessidade de substituição adequada da rede e reconheceu os desafios enfrentados por famílias que dependem de tratamentos continuados.",
+    "Na discussão sobre o futuro da saúde suplementar, o dirigente defendeu que o cidadão esteja no centro da regulação. Falou ainda sobre o acompanhamento da trajetória dos pacientes, a qualidade do atendimento e o possível uso de inteligência artificial para apoiar a gestão do cuidado.",
+    "A entrevista está disponível integralmente no YouTube da TV Voz de Brasília. O público pode acompanhar os esclarecimentos do próprio presidente da agência e compartilhar o conteúdo com outras pessoas que tenham interesse nos direitos dos usuários de planos de saúde."
   ],
   "date": "2026-12-15T11:54:46-03:00"
 };
