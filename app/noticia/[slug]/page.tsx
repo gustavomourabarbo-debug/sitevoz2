@@ -18,7 +18,6 @@ import Link from 'next/link';
 import { Clock, Facebook, Twitter, Mail } from 'lucide-react';
 import { getPostBySlug, getPosts } from '@/lib/wordpress';
 import AdComponent from '@/components/common/AdComponent';
-import GdfCampaignBanner from '@/components/common/GdfCampaignBanner';
 
 function textField(value: unknown): string {
   if (typeof value === 'string') return value;
@@ -242,7 +241,6 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
       <Header />
 
       <main className="pt-0 pb-12">
-        <GdfCampaignBanner placement="sitewide" />
         <div className="max-w-[1400px] mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* CONTEÚDO PRINCIPAL */}
