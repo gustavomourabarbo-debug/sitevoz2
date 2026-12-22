@@ -161,6 +161,8 @@ export default function Header({ dataEdicao }: { dataEdicao?: string } = {}) {
           </div>
         )}
       </header>
+      <section aria-label="Anuário Brasileiro — edição histórica" id="anuario25-edicao-historica" className="mx-auto my-4 max-w-[1240px] rounded-xl border border-amber-400 bg-[#0a3425] text-white shadow-sm"><a href="https://anuario-brasileiro-25-anos-2027.bonny-orbit-3000.chatgpt.site" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-3 sm:gap-6 sm:p-4"><img src="https://anuario-brasileiro-25-anos-2027.bonny-orbit-3000.chatgpt.site/livro-25-anos.jpg" alt="Anuário Brasileiro 25 anos — edição histórica com fotografia de Lula" className="h-32 w-28 shrink-0 rounded-md object-contain sm:h-52 sm:w-44" /><div><p className="text-xs font-bold uppercase tracking-wide text-amber-300">Edição histórica • última edição impressa</p><h2 className="mt-2 text-xl font-black leading-tight sm:text-3xl">25 anos: um quarto de século contando a história do Brasil</h2><p className="mt-2 text-sm text-green-100">206 páginas para folhear: entrevistas, ministérios, diplomacia e o Brasil de amanhã.</p><span className="mt-3 inline-block rounded-lg bg-amber-300 px-4 py-2 text-sm font-bold text-green-950">Folhear o Anuário</span></div></a></section>
+
     </>
   );
 }
