@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import GdfCampaignBanner from '@/components/common/GdfCampaignBanner';
 import { Search, Menu, X, Play } from 'lucide-react';
 
 function VivaBrasilia() {
@@ -29,7 +30,7 @@ function VivaBrasilia() {
   );
 }
 
-export default function Header({ dataEdicao }: { dataEdicao?: string } = {}) {
+export default function Header({ dataEdicao, showHomeGdf = false }: { dataEdicao?: string; showHomeGdf?: boolean } = {}) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -161,9 +162,10 @@ export default function Header({ dataEdicao }: { dataEdicao?: string } = {}) {
           </div>
         )}
       </header>
+      {showHomeGdf && <GdfCampaignBanner placement="sitewide" />}
       <section aria-label="Matéria principal: Anuário Brasileiro — edição histórica" id="anuario25-edicao-historica" className="relative mx-3 my-4 max-w-[1240px] overflow-hidden rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-[#051d15] via-[#103b2c] to-[#071f17] text-white shadow-[0_0_22px_rgba(245,203,88,0.25)] md:mx-auto">
-        <Link href="/anuario-brasileiro" className="grid items-center gap-4 p-4 sm:grid-cols-[240px_1fr] sm:gap-8 sm:p-7">
-          <img src="https://anuario-brasileiro-25-anos-2027.bonny-orbit-3000.chatgpt.site/livro-25-anos.jpg" alt="Capa original do Anuário Brasileiro 25 anos, em livro com lombada dourada — fotografia de Lula por Ricardo Stuckert" className="mx-auto h-44 w-auto max-w-full rounded-lg object-contain sm:h-64 md:h-72" />
+        <Link href="/anuario-brasileiro" className="grid items-center gap-4 p-4 sm:grid-cols-[300px_1fr] sm:gap-8 sm:p-7">
+          <img src="/images/editorial/livro-25-anos-lombada-grande.webp" alt="Capa original do Anuário Brasileiro 25 anos, em livro com lombada dourada — fotografia de Lula por Ricardo Stuckert" className="mx-auto h-56 w-auto max-w-full rounded-lg object-contain sm:h-72 md:h-80" />
           <div className="text-center sm:text-left">
             <p className="text-sm font-extrabold tracking-[.17em] text-amber-200">ESPECIAL DE LANÇAMENTO</p>
             <p className="mt-3 text-4xl font-black tracking-wider text-amber-300 motion-safe:animate-pulse sm:text-5xl" style={{ textShadow: '0 0 7px #ffda66, 0 0 20px #ffa83f, 0 0 35px #a56e1a' }}>VEM AÍ!</p>

@@ -1,3 +1,4 @@
+import { edicao2312 } from '@/lib/edicao-2312-autoral';
 import { edicao2212 } from '@/lib/edicao-2212-autoral';
 import { edicao2112 } from '@/lib/edicao-2112-autoral';
 import { edicao2012 } from '@/lib/edicao-2012-autoral';
@@ -34,7 +35,7 @@ function textField(value: unknown): string {
   return '';
 }
 
-const materias1512 = [...edicao2212, ...edicao2112, ...edicao2012, ...edicao1912, ...edicao1812, ...edicao1712, ...edicao1612, ...edicaoAnterior];
+const materias1512 = [...edicao2312, ...edicao2212, ...edicao2112, ...edicao2012, ...edicao1912, ...edicao1812, ...edicao1712, ...edicao1612, ...edicaoAnterior];
 
 async function editorialPost(slug: string): Promise<any> {
   const story = materias1512.find(item => item.slug === slug);

@@ -1,3 +1,4 @@
+import { edicao2312 } from '@/lib/edicao-2312-autoral';
 import { edicao2212 } from '@/lib/edicao-2212-autoral';
 import { edicao2112 } from '@/lib/edicao-2112-autoral';
 import { edicao2012 } from '@/lib/edicao-2012-autoral';
@@ -20,7 +21,6 @@ import DetranCampaignBanner from '@/components/common/DetranCampaignBanner';
 import Header from '@/components/layout/Header';
 import Cop31Highlights from '@/components/home/Cop31Highlights';
 import Capa21Nov2026 from '@/components/home/Capa21Nov2026';
-import GdfCampaignBanner from '@/components/common/GdfCampaignBanner';
 import BrasiliaHighlights from '@/components/home/BrasiliaHighlights';
 import ClubePermutasConvite from '@/components/home/ClubePermutasConvite';
 import LatestNews from '@/components/home/LatestNews';
@@ -270,9 +270,36 @@ export default async function Home() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header  />
+      <Header dataEdicao="2026-12-23" showHomeGdf />
       <main className="pt-0">
-        <GdfCampaignBanner placement="sitewide" />
+        <section id="edicao-23122026" aria-label="Edição de 23 de dezembro de 2026" className="mx-auto max-w-[1400px] px-4 py-5">
+          <div className="mb-4 border-b-2 border-amber-400 pb-3">
+            <p className="text-sm font-bold text-amber-800">TV VOZ DE BRASÍLIA · QUARTA-FEIRA · 23/12/2026</p>
+            <h2 className="text-3xl font-black text-slate-900">Brasília hoje: educação, saúde, segurança, cidade e cultura</h2>
+          </div>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {edicao2312.map((story, index) => (
+              <article key={story.slug} className="overflow-hidden rounded-xl border border-amber-300 bg-white shadow-sm">
+                <Link
+                  href={'/noticia/' + story.slug}
+                  prefetch={false}
+                  aria-label={story.title}
+                  className="group block h-full hover:bg-amber-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-green-700"
+                >
+                  <figure className="relative bg-slate-100"><img src={story.image} alt={story.title} className="h-56 w-full object-contain" loading={index < 2 ? 'eager' : 'lazy'} /><figcaption className="voz-photo-credit">{story.credit}</figcaption></figure>
+                  <div className="p-4">
+                    
+                    <p className="font-bold text-amber-800">{story.category} · 23/12/2026</p>
+                    <h3 className="text-2xl font-black text-slate-900">{story.title}</h3>
+                    <p className="mt-2 text-justify">{story.lead}</p>
+                    <span className="mt-3 block font-bold text-blue-800 group-hover:underline">Leia a reportagem completa →</span>
+                    <p className="mt-3 text-xs text-slate-500">Apuração: {story.source}</p>
+                  </div>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </section>
         <section aria-label="Entrevista exclusiva com o presidente da ANS" className="mx-auto max-w-[1400px] px-4 py-5"><div className="grid overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm sm:grid-cols-[240px_1fr]"><img src="https://www.gov.br/ans/pt-br/arquivos/acesso-a-informacao/institucional/quem-somos/02092025-img_0497_diretor_wadih_3.jpg" alt="Wadih Damous, diretor-presidente da ANS" className="block h-auto max-h-[420px] w-full self-center bg-slate-50 object-contain object-top sm:max-h-[300px]" /><div className="p-5"><p className="text-sm font-bold text-red-700">ENTREVISTA EXCLUSIVA · TV VOZ DE BRASÍLIA</p><h2 className="mt-2 text-2xl font-black text-slate-900">Exclusivo: presidente da ANS defende medir inflação médica com IBGE e fala sobre negativas de cobertura</h2><p className="mt-2 text-slate-700">Wadih Damous afirmou a Paulo Fayad que a proposta de medir a inflação médica ainda será debatida na agência; também explicou os direitos dos beneficiários.</p><div className="mt-4 flex flex-wrap gap-3"><a href="https://www.youtube.com/watch?v=vMVMpBXqSe8" target="_blank" rel="noopener noreferrer" className="rounded-lg bg-red-700 px-4 py-3 font-bold text-white hover:bg-red-800">▶ Assista à entrevista completa no YouTube</a><Link href="/noticia/paulo-fayad-wadih-damous-ans-1512" className="rounded-lg border border-slate-300 px-4 py-3 font-semibold text-slate-900">Leia a reportagem</Link></div></div></div></section>
         <section id="nina-gotinha-magica" aria-labelledby="nina-ep2-titulo" className="mx-auto max-w-[1400px] px-4 py-4">
           <article className="grid items-center gap-4 overflow-hidden rounded-2xl border border-emerald-200 bg-emerald-50 p-4 shadow-sm sm:grid-cols-[180px_1fr] sm:p-5">
