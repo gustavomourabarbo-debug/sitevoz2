@@ -21,6 +21,7 @@ import Link from 'next/link';
 import { Clock, Facebook, Twitter, Mail } from 'lucide-react';
 import { getPostBySlug, getPosts } from '@/lib/wordpress';
 import AdComponent from '@/components/common/AdComponent';
+import GdfCampaignBanner from '@/components/common/GdfCampaignBanner';
 
 function textField(value: unknown): string {
   if (typeof value === 'string') return value;
@@ -251,6 +252,8 @@ const titulo = textField(post.title).replace(/<[^>]+>/g, '');
               <div className="bg-white rounded-xl shadow-md overflow-hidden mb-8">
                 {!story && fotoPrincipal}
                 <div className="p-5 md:p-12">
+                  {/* Publicidade complementar na página interna; não contabilizar como capa. */}
+                  <GdfCampaignBanner placement="middle" />
                   <div className="mb-4">
                     <Link
                       href={'/categoria/' + categoriaSlug}
