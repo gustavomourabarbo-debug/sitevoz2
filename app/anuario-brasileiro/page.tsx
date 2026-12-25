@@ -4,7 +4,7 @@ import Link from 'next/link';
 const reader = 'https://anuario-brasileiro-25-anos-2027.bonny-orbit-3000.chatgpt.site';
 export const metadata: Metadata = {
   title: 'Vem aí! Anuário Brasileiro 25 anos — edição histórica | TV Voz de Brasília',
-  description: 'Folheie gratuitamente as 372 páginas da última edição impressa do Anuário Brasileiro.',
+  description: 'Folheie gratuitamente as 385 páginas da última edição impressa do Anuário Brasileiro.',
   openGraph: { title: 'Anuário Brasileiro — 25ª edição histórica', description: 'Um quarto de século contando a história do Brasil. Folheie agora.', images: ['https://www.vozdebrasilia.com.br/images/editorial/livro-25-anos-lombada-grande.webp'] },
 };
 export default function AnuarioBrasileiro() {
@@ -19,16 +19,16 @@ export default function AnuarioBrasileiro() {
               <p className="mb-2 text-2xl font-black tracking-widest text-amber-300 motion-safe:animate-pulse" style={{ textShadow: '0 0 8px #ffd86a, 0 0 20px #ffba47' }}>VEM AÍ!</p>
               <h1 className="text-3xl md:text-5xl font-black leading-tight">25ª edição do Anuário Brasileiro</h1>
               <p className="mt-2 text-xl font-bold text-amber-200">Edição histórica • A última impressa</p>
-              <p className="mt-4 max-w-3xl text-base leading-relaxed text-green-50">Quarenta anos de jornalismo e um quarto de século de edições. Nas 372 páginas do Anuário, o leitor reencontra as vozes que fazem o Brasil: autoridades, empresários, pessoas da comunidade, diplomatas e protagonistas das nossas entrevistas, além dos cadernos de ministérios, turismo, negócios, meio ambiente e muito mais. A edição digital já pode ser folheada gratuitamente.</p>
+              <p className="mt-4 max-w-3xl text-base leading-relaxed text-green-50">Quarenta anos de jornalismo e um quarto de século de edições. Nas 385 páginas do Anuário, o leitor reencontra as vozes que fazem o Brasil: autoridades, empresários, pessoas da comunidade, diplomatas e protagonistas das nossas entrevistas, além dos cadernos de ministérios, turismo, negócios, meio ambiente e muito mais. A prévia digital revisada pode ser folheada gratuitamente, com novo projeto editorial em português e inglês. A edição continua em produção.</p>
               <a href="#folhear" className="mt-5 inline-flex rounded-lg bg-amber-300 px-5 py-3 font-bold text-green-950">Começar a folhear</a>
             </div>
           </div>
           <section id="folhear" className="scroll-mt-4 border-t border-amber-400/50 bg-[#071e17] px-1 py-3 md:px-3">
             <div className="flex flex-wrap items-center justify-between gap-2 px-3 pb-3">
-              <h2 className="text-xl font-bold text-amber-200">Leia a edição completa</h2>
+              <h2 className="text-xl font-bold text-amber-200">Folheie a prévia revisada</h2>
               <a href={reader + "/?fullscreen=1"} target="_blank" rel="noopener noreferrer" className="rounded-md border border-amber-300 px-3 py-2 text-sm font-semibold text-amber-200">Abrir em tela cheia</a>
             </div>
-            <iframe src={reader + '/?embed=1'} title="Anuário Brasileiro — leitor folheável de 372 páginas" className="block w-full border-0 rounded-xl bg-[#071e17]" style={{ height: 'min(1100px, max(880px, 95vh))' }} allowFullScreen />
+            <iframe src={reader + '/?embed=1&v=20261225'} title="Anuário Brasileiro — leitor folheável de 385 páginas" className="block w-full border-0 rounded-xl bg-[#071e17]" style={{ height: 'min(1100px, max(880px, 95vh))' }} allowFullScreen />
           </section>
         </article>
       </div>

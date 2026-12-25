@@ -171,8 +171,8 @@ export default function Header({ dataEdicao, showHomeGdf = false }: { dataEdicao
             <p className="mt-3 text-4xl font-black tracking-wider text-amber-300 motion-safe:animate-pulse sm:text-5xl" style={{ textShadow: '0 0 7px #ffda66, 0 0 20px #ffa83f, 0 0 35px #a56e1a' }}>VEM AÍ!</p>
             <h2 className="mt-3 text-2xl font-black leading-tight sm:text-4xl">Anuário Brasileiro: 25ª edição histórica</h2>
             <p className="mt-2 text-lg font-bold text-amber-100 sm:text-2xl">A última edição impressa. Um quarto de século de história.</p>
-            <p className="mt-3 text-sm leading-relaxed text-green-50 sm:text-base">372 de 1.000 páginas diagramadas • 40 anos de jornalismo • Entrevistas, ministérios, diplomacia, cultura e muito mais.</p>
-            <span className="mt-4 inline-flex rounded-lg bg-amber-300 px-5 py-3 text-base font-black text-green-950 shadow-md">FOLHEIE AGORA ›</span>
+            <p className="mt-3 text-sm leading-relaxed text-green-50 sm:text-base">385 de 1.000 páginas diagramadas • Novo projeto editorial bilíngue • 40 anos de jornalismo.</p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-4 sm:justify-start"><img src="https://anuario-brasileiro-25-anos-2027.bonny-orbit-3000.chatgpt.site/previa-layout.webp" alt="Prévia das páginas revisadas sobre diplomacia, cidades e turismo" className="w-full max-w-[260px] rounded-lg border border-amber-300/70 object-contain" /><div><p className="text-xs font-bold uppercase tracking-wider text-amber-200">Prévia da nova diagramação</p><span className="mt-2 inline-flex rounded-lg bg-amber-300 px-5 py-3 text-base font-black text-green-950 shadow-md">FOLHEIE AGORA ›</span></div></div>
           </div>
         </Link>
       </section>
