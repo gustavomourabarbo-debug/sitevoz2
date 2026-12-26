@@ -272,7 +272,7 @@ export default async function Home() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header dataEdicao="2026-12-25" showHomeGdf />
+      <Header dataEdicao="2026-12-26" showHomeGdf />
       <main className="pt-0">
         <section id="edicao-26122026" aria-label="Edição de 26 de dezembro de 2026" className="mx-auto max-w-[1400px] px-4 py-5">
           <div className="mb-4 border-b-2 border-amber-400 pb-3">
