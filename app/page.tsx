@@ -1,3 +1,4 @@
+import { edicao2612 } from '@/lib/edicao-2612-autoral';
 import { edicao2512 } from '@/lib/edicao-2512-autoral';
 import { edicao2312 } from '@/lib/edicao-2312-autoral';
 import { edicao2212 } from '@/lib/edicao-2212-autoral';
@@ -273,6 +274,34 @@ export default async function Home() {
     <div className="min-h-screen bg-gray-50">
       <Header dataEdicao="2026-12-25" showHomeGdf />
       <main className="pt-0">
+        <section id="edicao-26122026" aria-label="Edição de 26 de dezembro de 2026" className="mx-auto max-w-[1400px] px-4 py-5">
+          <div className="mb-4 border-b-2 border-amber-400 pb-3">
+            <p className="text-sm font-bold text-amber-800">TV VOZ DE BRASÍLIA · SÁBADO · 26/12/2026</p>
+            <h2 className="text-3xl font-black text-slate-900">Brasília neste sábado: assistência no Plano Piloto e saúde em Sobradinho</h2>
+          </div>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {edicao2612.map((story, index) => (
+              <article key={story.slug} className="overflow-hidden rounded-xl border border-amber-300 bg-white shadow-sm">
+                <Link
+                  href={'/noticia/' + story.slug}
+                  prefetch={false}
+                  aria-label={story.title}
+                  className="group block h-full hover:bg-amber-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-green-700"
+                >
+                  <figure className="relative bg-slate-100"><img src={story.image} alt={story.title} className="h-56 w-full object-contain" loading={index < 2 ? 'eager' : 'lazy'} /><figcaption className="voz-photo-credit">{story.credit}</figcaption></figure>
+                  <div className="p-4">
+                    
+                    <p className="font-bold text-amber-800">{story.category} · 26/12/2026</p>
+                    <h3 className="text-2xl font-black text-slate-900">{story.title}</h3>
+                    <p className="mt-2 text-justify">{story.lead}</p>
+                    <span className="mt-3 block font-bold text-blue-800 group-hover:underline">Leia a reportagem completa →</span>
+                    <p className="mt-3 text-xs text-slate-500">Apuração: {story.source}</p>
+                  </div>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </section>
         <section id="edicao-25122026" aria-label="Edição de 25 de dezembro de 2026" className="mx-auto max-w-[1400px] px-4 py-5">
           <div className="mb-4 border-b-2 border-amber-400 pb-3">
             <p className="text-sm font-bold text-amber-800">TV VOZ DE BRASÍLIA · SEXTA-FEIRA · 25/12/2026</p>
