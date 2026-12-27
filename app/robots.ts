@@ -13,7 +13,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: 'ClaudeBot', allow: '/' },
       { userAgent: 'Bingbot', allow: '/' },
     ],
-    sitemap: 'https://www.vozdebrasilia.com.br/sitemap.xml',
+    sitemap: ['https://www.vozdebrasilia.com.br/sitemap.xml', 'https://www.vozdebrasilia.com.br/video-sitemap.xml'],
     host: 'https://www.vozdebrasilia.com.br',
   };
 }
