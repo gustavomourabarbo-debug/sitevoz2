@@ -276,21 +276,23 @@ export default async function Home() {
     <div className="min-h-screen bg-gray-50">
       <Header dataEdicao="2026-12-28" showHomeGdf />
       <main className="pt-0">
+        <section id="destaques-comerciais-2812" aria-label="Divulgação comercial" className="mx-auto max-w-[1400px] px-4 pt-4"><p className="text-[11px] font-bold uppercase tracking-widest text-slate-500">Divulgação comercial</p><div className="mt-2 grid gap-3 md:grid-cols-2"><a href="https://www.bontempo.com.br/site/lojas/detalhes/13" target="_blank" rel="noopener noreferrer" className="flex min-h-36 items-center gap-4 overflow-hidden rounded-xl border border-stone-300 bg-stone-50 shadow-sm"><img src="https://www.bontempo.com.br/site/image/resize?h=700&amp;src=userfiles%2Flojas%2Fsem-titulo-1.jpg&amp;w=1700" alt="Showroom Bontempo Brasília – imagem do site oficial" className="h-36 w-2/5 object-cover" loading="eager"/><div className="p-4"><p className="font-serif text-3xl font-semibold tracking-wide text-stone-900">BONTEMPO</p><p className="mt-2 text-sm text-stone-700">Móveis e ambientes personalizados • Brasília</p><span className="mt-2 inline-block font-bold text-stone-900">Conheça a loja oficial →</span></div></a><a href="https://coreto.com.br/" target="_blank" rel="noopener noreferrer" className="flex min-h-36 items-center gap-4 overflow-hidden rounded-xl border border-slate-300 bg-slate-900 text-white shadow-sm"><img src="https://coreto.com.br/wp-content/uploads/2026/01/cadeira.png" alt="Mobiliário corporativo – imagem do site oficial Coreto" className="h-36 w-2/5 bg-white object-contain" loading="eager"/><div className="p-4"><p className="text-3xl font-black tracking-wide">CORETO</p><p className="mt-2 text-sm text-white">Móveis corporativos • Projetos personalizados</p><span className="mt-2 inline-block font-bold text-amber-300">Conheça o catálogo oficial →</span></div></a></div></section>
+        <section className="mx-auto max-w-[1400px] px-4 pt-4" aria-label="Agenda cultural"><Link href="/agenda-brasilia-entorno" className="block rounded-xl bg-gradient-to-r from-emerald-950 to-green-700 p-5 text-white shadow-lg hover:brightness-110"><span className="text-xs font-bold uppercase tracking-widest text-amber-300">NOVO • GUIA DE SERVIÇOS</span><h2 className="mt-1 text-2xl font-black sm:text-3xl">Agenda Brasília e Entorno →</h2><p className="mt-1">Réveillon, eventos, cultura, família e passeios • Confira a programação a partir de 28/12</p></Link></section>
         <section id="edicao-28122026" aria-label="Edição de 28 de dezembro de 2026" className="mx-auto max-w-[1400px] px-4 py-5">
           <div className="mb-4 border-b-2 border-amber-400 pb-3">
             <p className="text-sm font-bold text-amber-800">TV VOZ DE BRASÍLIA · SEGUNDA-FEIRA · 28/12/2026</p>
-            <h2 className="text-3xl font-black text-slate-900">Urgente: ataque dos EUA em Cuba</h2>
+            <h2 className="text-3xl font-black text-slate-900">Hoje em Brasília e no mundo: política, educação, economia, saúde e turismo</h2>
           </div>
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-1">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             {edicao2812.map((story, index) => (
-              <article key={story.slug} className="overflow-hidden rounded-xl border border-amber-300 bg-white shadow-sm">
+              <article key={story.slug} className={index === 0 ? "overflow-hidden rounded-xl border border-amber-300 bg-white shadow-sm lg:col-span-3" : "overflow-hidden rounded-xl border border-amber-300 bg-white shadow-sm"}>
                 <Link
                   href={'/noticia/' + story.slug}
                   prefetch={false}
                   aria-label={story.title}
                   className="group block h-full hover:bg-amber-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-green-700"
                 >
-                  <figure className="relative bg-slate-100"><img src={story.image} alt={story.title} className="h-[340px] w-full object-contain" loading={index < 2 ? 'eager' : 'lazy'} /><figcaption className="voz-photo-credit">{story.credit}</figcaption></figure>
+                  <figure className="relative bg-slate-100"><img src={story.image} alt={story.title} className={index === 0 ? "h-[340px] w-full object-contain" : "h-56 w-full object-contain"} loading={index < 2 ? 'eager' : 'lazy'} /><figcaption className="voz-photo-credit">{story.credit}</figcaption></figure>
                   <div className="p-4">
                     
                     <p className="font-bold text-amber-800">{story.category} · 28/12/2026</p>
@@ -307,7 +309,7 @@ export default async function Home() {
         <section id="edicao-27122026" aria-label="Edição de 27 de dezembro de 2026" className="mx-auto max-w-[1400px] px-4 py-5">
           <div className="mb-4 border-b-2 border-amber-400 pb-3">
             <p className="text-sm font-bold text-amber-800">TV VOZ DE BRASÍLIA · DOMINGO · 27/12/2026</p>
-            <h2 className="text-3xl font-black text-slate-900">Brasília neste domingo: investimentos na saúde e atrações do réveillon</h2>
+            <h2 className="text-3xl font-black text-slate-900">Arquivo da edição de domingo (27/12): saúde e atrações da virada</h2>
           </div>
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {edicao2712.map((story, index) => (
