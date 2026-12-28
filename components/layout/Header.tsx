@@ -45,6 +45,7 @@ export default function Header({ dataEdicao, showHomeGdf = false }: { dataEdicao
 
   const mainMenuItems = [
     { label: 'Início', href: '/' },
+    { label: 'Agenda Brasília e Entorno', href: '/agenda-brasilia-entorno' },
     { label: 'Eventos', href: '/eventos' },
     { label: 'Corridas', href: '/corridas' },
     { label: 'Entrevistas', href: '/entrevistas' },
