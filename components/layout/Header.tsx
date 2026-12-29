@@ -46,6 +46,8 @@ export default function Header({ dataEdicao, showHomeGdf = false }: { dataEdicao
   const mainMenuItems = [
     { label: 'Início', href: '/' },
     { label: 'Agenda Brasília e Entorno', href: '/agenda-brasilia-entorno' },
+    { label: 'Agendas Lula e Celina', href: '/agendas-oficiais' },
+    { label: '10 Verticais', href: '/verticais' },
     { label: 'Eventos', href: '/eventos' },
     { label: 'Corridas', href: '/corridas' },
     { label: 'Entrevistas', href: '/entrevistas' },
@@ -58,7 +60,7 @@ export default function Header({ dataEdicao, showHomeGdf = false }: { dataEdicao
     { label: 'Tecnologia', href: '/categoria/tecnologia' },
     { label: 'Esportes', href: '/categoria/esportes' },
     { label: 'Economia', href: '/categoria/economia' },
-    { label: 'Internacional', href: '/categoria/internacional' },
+    { label: 'Internacional', href: '/internacional' },
     { label: 'CLUBE DE PERMUTAS', href: '/clube-de-permutas' },
     { label: 'INSCRIÇÕES', href: '/clube-de-permutas#cadastro' },
   ];
@@ -147,6 +149,7 @@ export default function Header({ dataEdicao, showHomeGdf = false }: { dataEdicao
           </div>
         </nav>
 
+        <nav aria-label="Acesso rápido" className="lg:hidden flex justify-center gap-2 border-t border-gray-200 px-2 py-2 bg-white text-sm font-bold text-emerald-900"><Link className="px-2 py-1 rounded bg-emerald-50" href="/agendas-oficiais">Lula e Celina</Link><Link className="px-2 py-1 rounded bg-emerald-50" href="/verticais">10 Verticais</Link><Link className="px-2 py-1 rounded bg-indigo-50 text-indigo-900" href="/internacional">Internacional</Link></nav>
         {isMobileMenuOpen && (
           <div className="max-h-[65vh] overflow-y-auto border-t border-gray-200 bg-white">
             <div className="max-w-[1400px] mx-auto px-4 py-4">

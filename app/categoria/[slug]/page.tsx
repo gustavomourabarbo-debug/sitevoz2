@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { Clock } from 'lucide-react';
@@ -72,6 +73,7 @@ export async function generateStaticParams() {
 
 export default async function CategoriaPage({ params }: { params: { slug: string } }) {
   const { slug } = params;
+  if (slug === 'internacional') redirect('/internacional');
   const category = categoryData[slug] || { name: slug, description: '', color: 'from-green-600 to-green-700' };
   const posts = await getPostsByCategorySlug(slug, 100);
 
