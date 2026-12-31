@@ -1,3 +1,4 @@
+import { edicao3112 } from '@/lib/edicao-3112-autoral';
 import { edicao3012 } from '@/lib/edicao-3012-autoral';
 import { edicao2912 } from '@/lib/edicao-2912-autoral';
 import { edicao2812 } from '@/lib/edicao-2812-autoral';
@@ -97,5 +98,5 @@ export const verticais = [
     "icon": "◆"
   }
 ];
-const stories = [...edicao3012,...edicao2912,...edicao2812,...edicao2712,...edicao2612,...edicao2512];
+const stories = [...edicao3112,...edicao3012,...edicao2912,...edicao2812,...edicao2712,...edicao2612,...edicao2512];
 export function noticiasDeVertical(categories:string[]){return stories.filter(s=>categories.includes(s.categorySlug)).filter((s,i,a)=>a.findIndex(x=>x.slug===s.slug)===i).slice(0,4);}

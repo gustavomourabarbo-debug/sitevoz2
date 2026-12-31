@@ -1,3 +1,4 @@
+import { edicao3112 } from '@/lib/edicao-3112-autoral';
 import { edicao3012 } from '@/lib/edicao-3012-autoral';
 import { featuredVideos } from '@/lib/voz-videos';
 import { edicao2012 } from '@/lib/edicao-2012-autoral';
@@ -36,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   const estaticas: MetadataRoute.Sitemap = [
-    ...[...edicao3012,...edicao2012, ...edicao1912, ...edicao1812, ...edicao1712, ...edicao1612].map(story => ({ url: BASE + '/noticia/' + story.slug, lastModified: new Date(story.date) })),
+    ...[...edicao3112,...edicao3012,...edicao2012, ...edicao1912, ...edicao1812, ...edicao1712, ...edicao1612].map(story => ({ url: BASE + '/noticia/' + story.slug, lastModified: new Date(story.date) })),
     { url: BASE + '/noticia/natal-palacio-da-alvorada', lastModified: new Date('2026-12-01') },
     { url: BASE + '/noticia/velorio-eunicio-oliveira-congresso', lastModified: new Date('2026-12-01') },
     { url: `${BASE}/`, lastModified: now, changeFrequency: 'hourly', priority: 1 },
