@@ -1,5 +1,29 @@
 export const edicao3112 = [
   {
+  "category": "Poder, Justiça e Cidadania",
+  "categorySlug": "politica",
+  "slug": "murilo-galdino-pesca-entrevista-3112",
+  "title": "Murilo Galdino é anunciado para a Pesca; relembre entrevista à TV Voz de Brasília",
+  "lead": "Deputado paraibano entrevistado por Paulo Fayad em fevereiro integra a equipe anunciada por Lula; atualização das regras da pesca esportiva está entre as pautas em aberto.",
+  "source": "Agência Gov / Via Planalto, 31/12/2026; Ministério da Pesca e Aquicultura, 14/12/2026; Câmara dos Deputados; acervo TV Voz de Brasília, 25/02/2026.",
+  "fact": "Indicação publicada pelo Planalto em 31/12; posse anunciada para 05/01/2027.",
+  "image": "https://www.camara.leg.br/midias/image/2025/08/img20240814151643144-768x473.jpg",
+  "credit": "Mário Agra / Câmara dos Deputados — fotografia de arquivo publicada em 07/08/2025.",
+  "date": "2026-12-31T21:23:18.536Z",
+  "paragraphs": [
+    "O deputado federal Murilo Galdino, do Republicanos da Paraíba, foi anunciado para assumir o Ministério da Pesca e Aquicultura na equipe do próximo mandato presidencial.",
+    "A lista divulgada pelo Planalto em 31 de dezembro prevê a posse do novo ministério em 5 de janeiro. Até a formalização, Galdino é ministro anunciado.",
+    "O parlamentar foi entrevistado por Paulo Fayad na TV Voz de Brasília em 25 de fevereiro de 2026. A gravação integra o acervo da emissora e permite revisitar sua trajetória parlamentar.",
+    "Segundo a Câmara dos Deputados, Galdino atuou na política municipal de Campina Grande e na articulação política do governo paraibano antes de chegar ao Congresso.",
+    "Entre as agendas a acompanhar na nova gestão está a regulamentação da pesca recreativa e esportiva. O ministério divulgou, no dia 14 de dezembro, o balanço de uma consulta pública sobre o tema.",
+    "Ao todo, foram registradas 895 contribuições de interessados ao longo da consulta, que discutiu alterações nas regras de cadastro e monitoramento vigentes desde 2012.",
+    "A pasta informou que a proposta estava na fase final de redação, antes de seguir para os procedimentos administrativos e a apreciação jurídica.",
+    "A consulta não altera por si só as exigências atuais. Pescadores, guias e empresas de turismo devem acompanhar a publicação de eventual nova norma no Diário Oficial.",
+    "Outra questão a ser acompanhada é como a próxima administração organizará políticas de apoio às comunidades de pesca artesanal e à aquicultura.",
+    "A TV Voz de Brasília recupera a entrevista realizada em fevereiro como documento de arquivo. Ela não representa uma declaração sobre a indicação anunciada nesta quinta-feira; as prioridades da nova gestão ainda precisarão ser detalhadas."
+  ]
+},
+  {
     "category": "Poder, Justiça e Cidadania",
     "categorySlug": "politica",
     "slug": "feriados-df-2027-3112",
