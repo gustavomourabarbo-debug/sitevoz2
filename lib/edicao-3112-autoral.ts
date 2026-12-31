@@ -48,6 +48,54 @@ export const edicao3112 = [
     ]
   },
   {
+    "category": "Economia, Negócios e Consumo",
+    "categorySlug": "economia",
+    "slug": "reforma-tributaria-rtc-3112",
+    "title": "Receita e Conselho de Contabilidade ampliam consulta à reforma tributária",
+    "lead": "Plataforma Conexão RTC reúne dúvidas e respostas com apoio de IA e revisão técnica.",
+    "source": "Agência Gov / Receita Federal, 31/12/2026 às 8h10 — https://agenciagov.ebc.com.br/noticias/202612/receita-federal-e-cfc-disponibilizam-perguntas-e-respostas-sobre-a-reforma-tributaria-com-apoio-de-inteligencia-artificial",
+    "fact": "Informação original divulgada pela Receita em 30/12/2026 às 17h55; republicada pela Agência Gov em 31/12 às 8h10.",
+    "image": "https://agenciagov.ebc.com.br/noticias/202612/receita-federal-e-cfc-disponibilizam-perguntas-e-respostas-sobre-a-reforma-tributaria-com-apoio-de-inteligencia-artificial/@@download/image/reforma_faq.jpeg",
+    "credit": "Reprodução / Agência Gov — imagem publicada em 31/12/2026.",
+    "date": "2026-12-31T11:25:50.660Z",
+    "paragraphs": [
+      "A transição tributária ganhou um canal adicional de esclarecimento para profissionais que precisam orientar empresas e clientes sobre as novas regras de consumo.",
+      "Receita Federal e Conselho Federal de Contabilidade trabalham juntos na iniciativa, com participação da Fenacon e do Sebrae.",
+      "O recurso integra o Conexão RTC, portal mantido pelo conselho profissional.",
+      "A tecnologia de inteligência artificial auxilia a organização das perguntas e a elaboração das respostas.",
+      "Especialistas das duas instituições revisam o conteúdo técnico, segundo a Receita.",
+      "A versão mais recente da base de consulta mencionada no comunicado reúne 152 textos normativos e documentos.",
+      "Contadores também podem contribuir indicando questões não respondidas e avaliando o material já disponível.",
+      "Há uma consulta temática, material em PDF e uma linha do tempo que facilita acompanhar as mudanças documentais.",
+      "O serviço de orientação não tem o mesmo efeito de norma legal ou entendimento oficial da administração tributária.",
+      "O acompanhamento da legislação e a validação do enquadramento de cada operação continuam indispensáveis para a adaptação das empresas."
+    ]
+  },
+  {
+    "category": "Saúde e Bem-Estar",
+    "categorySlug": "saude",
+    "slug": "hemocentro-doacao-3112",
+    "title": "Hemocentro recebe doadores O negativo sem agendamento até 9 de janeiro",
+    "lead": "Registro de doadores nesta quinta-feira termina ao meio-dia; prioridade foi prorrogada para reforçar estoques.",
+    "source": "Agência Brasília / Hemocentro, 30/12/2026 às 16h49 — https://www.agenciabrasilia.df.gov.br/w/hemocentro-prorroga-at%C3%A9-9-de-janeiro-senha-preferencial-para-doadores-o-negativo",
+    "fact": "Prorrogação divulgada em 30/12/2026; serviço vigente em 31/12/2026.",
+    "image": "https://www.agenciabrasilia.df.gov.br/documents/d/guest/54585403013_12c22247fa_k-1-jpg",
+    "credit": "Paulo H. Carvalho / Agência Brasília — foto publicada em 30/12/2026.",
+    "date": "2026-12-31T11:25:50.660Z",
+    "paragraphs": [
+      "O Hemocentro de Brasília está reforçando a captação de sangue O negativo na passagem de ano.",
+      "A fundação prorrogou até 9 de janeiro o atendimento preferencial sem agendamento para quem possui esse tipo sanguíneo.",
+      "A coleta nesta quinta-feira recebe o registro de doadores até as 12h.",
+      "Segundo o órgão, dezembro registrou em média 166 doações diárias, abaixo da referência de 180.",
+      "O estoque de hemácias O negativo é especialmente importante no atendimento a emergências em que o grupo do paciente ainda não foi identificado.",
+      "Doadores cadastrados na fundação não precisam apresentar novo exame para comprovação do tipo sanguíneo; quem ainda não doou ali deve levar comprovante.",
+      "Pessoas de outros tipos sanguíneos também podem participar, mediante agendamento pelo portal do DF ou pelo telefone 160, opção 2.",
+      "Não haverá atendimento em 1º e 3 de janeiro; os dias 5 e 6 terão funcionamento especial.",
+      "A unidade fica na Asa Norte, no Setor Médico Hospitalar Norte, quadra 3, conjunto A, bloco 3.",
+      "Antes de sair de casa, consulte o calendário de funcionamento e os critérios de aptidão no site oficial do Hemocentro."
+    ]
+  },
+  {
     "category": "Energia",
     "categorySlug": "energia",
     "slug": "ar-condicionado-consumo-3112",

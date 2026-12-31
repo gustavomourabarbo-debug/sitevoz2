@@ -2,7 +2,7 @@ import Header from '@/components/layout/Header';
 import Link from 'next/link';
 export const metadata = {title:'Agenda Brasília e Entorno | Cultura, lazer e eventos',description:'Eventos confirmados, Réveillon, cultura e passeios em Brasília e Entorno.'};
 const eventos = [
-  ["30 DEZ–1 JAN","Cultura • Réveillon","Réveillon na Praça dos Orixás","Prainha, Lago Paranoá, Brasília","Gratuito • início em 30/12 às 16h","Samba, feira de artesanato, gastronomia e manifestações de tradição afro-brasileira. Confira programação e alterações junto à organização.","https://www.agenciabrasilia.df.gov.br/w/reveillon-na-praca-dos-orixas-tera-samba-e-rituais-as-margens-do-lago-paranoa"],
+  ["31 DEZ–1 JAN (MADRUGADA)","Cultura • Réveillon","Réveillon na Praça dos Orixás","Prainha, Lago Paranoá, Brasília","Gratuito • hoje, 14h até 5h de 1º/1","Samba, feira de artesanato, gastronomia e tradições afro-brasileiras. Cortejo e oferendas na virada; programação musical até as 5h de 1º/1. Confira alterações com a organização.","https://www.agenciabrasilia.df.gov.br/w/reveillon-na-praca-dos-orixas-tera-samba-e-rituais-as-margens-do-lago-paranoa"],
   [
     "29 DEZ–31 JAN",
     "Exposição",
