@@ -2,7 +2,7 @@ import Header from '@/components/layout/Header';
 import Link from 'next/link';
 export const metadata = {title:'Agenda Brasília e Entorno | Cultura, lazer e eventos',description:'Eventos confirmados, Réveillon, cultura e passeios em Brasília e Entorno.'};
 const eventos = [
-  ["31 DEZ–1 JAN (MADRUGADA)","Cultura • Réveillon","Réveillon na Praça dos Orixás","Prainha, Lago Paranoá, Brasília","Gratuito • hoje, 14h até 5h de 1º/1","Samba, feira de artesanato, gastronomia e tradições afro-brasileiras. Cortejo e oferendas na virada; programação musical até as 5h de 1º/1. Confira alterações com a organização.","https://www.agenciabrasilia.df.gov.br/w/reveillon-na-praca-dos-orixas-tera-samba-e-rituais-as-margens-do-lago-paranoa"],
+  ['2–3 JAN','Cinema • Família','Programação do Cine Brasília','Cine Brasília, 106/107 Sul','Sessões regulares R$20 / R$10 meia','Sessões a partir de sábado, 2/1; no domingo, animações Toy Story 5 às 11h e Papaya às 16h10. Confira os horários e disponibilidade na fonte.','https://www.agenciabrasilia.df.gov.br/w/r%C3%A9veillon-samba-e-cinema-est%C3%A3o-nas-op%C3%A7%C3%B5es-do-primeiro-fim-de-semana-de-2027'],
   [
     "29 DEZ–31 JAN",
     "Exposição",
@@ -31,22 +31,13 @@ const eventos = [
     "https://baladapp.com.br/pt-BR/evento/reveillon-andorinhas/9562"
   ],
   [
-    "31 DEZ–1 JAN",
+    "1 JAN",
     "Réveillon",
     "Réveillon Distrito Federal 2027",
     "Esplanada dos Ministérios, Brasília",
-    "Gratuito • shows a partir das 15h nos dois dias",
+    "Gratuito • 1º/1 a partir das 15h",
     "Programação anunciada pela Secec-DF e atualizada em 29/12 às 22h04: Léo Santana, Gabriela Rocha, Ju Marques e músicos locais. Confira horários e condições de acesso na fonte oficial.",
     "https://agenciabrasilia.df.gov.br/w/reveillon-2027-tera-programacao-na-esplanada-dos-ministerios-e-celebracao-tradicional-na-prainha"
-  ],
-  [
-    "31 DEZ–1 JAN",
-    "Entorno • Réveillon",
-    "Réveillon Complexo do Povo",
-    "Complexo do Povo, Águas Lindas de Goiás (GO)",
-    "22h de 31/12 às 4h de 1/1 • valores no organizador",
-    "Música e festa da virada; confira preços e disponibilidade na página de ingressos.",
-    "https://www.sympla.com.br/evento/reveillon-complexo-do-povo/3684590"
   ],
   [
     "1–31 JAN",
@@ -58,7 +49,7 @@ const eventos = [
     "https://agenciabrasilia.df.gov.br/w/zoologico-de-brasilia-abrira-todos-os-dias-durante-o-mes-de-janeiro"
   ],
   [
-    "A PARTIR DE 31 DEZ",
+    "A PARTIR DE 1 JAN",
     "Entorno • natureza",
     "Parque Estadual dos Pireneus",
     "Pirenópolis/Cocalzinho de Goiás",
@@ -76,4 +67,4 @@ const eventos = [
     "https://www.gov.br/icmbio/pt-br/assuntos/noticias/icmbio-inicia-obra-para-recuperacao-das-piscinas-do-parque-nacional-de-brasilia-df"
   ]
 ];
-export default function AgendaBrasilia(){return <div className="min-h-screen bg-slate-50"><Header dataEdicao="2026-12-31"/><main className="mx-auto max-w-[1400px] px-4 py-8"><section className="rounded-2xl bg-slate-950 p-8 text-white shadow-lg"><p className="text-xs font-bold uppercase tracking-wider text-amber-300">TV VOZ DE BRASÍLIA • SERVIÇO</p><h1 className="mt-2 text-4xl font-black md:text-6xl">Agenda Brasília e Entorno</h1><p className="mt-4 max-w-3xl text-lg">Cultura, família, música, lazer e passeios em Brasília e nas cidades vizinhas. Confira as informações dos organizadores antes de sair de casa.</p><p className="mt-4 text-sm text-slate-300">Última atualização: 31/12/2026 • Horários de Brasília</p></section><div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{eventos.map(([date,category,title,place,price,desc,source])=><article key={title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"><p className="font-extrabold text-emerald-800">{date}</p><p className="mt-1 text-xs font-bold uppercase tracking-wide text-slate-500">{category}</p><h2 className="mt-2 text-2xl font-black text-slate-950">{title}</h2><p className="mt-3 font-semibold">📍 {place}</p><p className="mt-2 font-semibold text-emerald-900">{price}</p><p className="mt-3 text-justify text-gray-700">{desc}</p><a href={source} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block rounded-lg bg-emerald-800 px-4 py-2 font-bold text-white hover:bg-emerald-900">Fonte / programação e ingresso ↗</a></article>)}</div><div className="mt-8 rounded-xl bg-amber-50 p-5"><h2 className="text-2xl font-bold">Mais opções de agenda</h2><p className="mt-2">Eventos encerrados não aparecem neste guia. Para novas atividades, consulte também a agenda cultural.</p><a href="https://agenda.bsb.br/events/lista/?tribe-bar-date=2026-12-31" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-blue-800 underline">Agenda BSB — programação completa</a></div><Link href="/" className="mt-6 inline-block font-bold text-blue-800">← Voltar à capa</Link></main></div>}
+export default function AgendaBrasilia(){return <div className="min-h-screen bg-slate-50"><Header dataEdicao="2027-01-01"/><main className="mx-auto max-w-[1400px] px-4 py-8"><section className="rounded-2xl bg-slate-950 p-8 text-white shadow-lg"><p className="text-xs font-bold uppercase tracking-wider text-amber-300">TV VOZ DE BRASÍLIA • SERVIÇO</p><h1 className="mt-2 text-4xl font-black md:text-6xl">Agenda Brasília e Entorno</h1><p className="mt-4 max-w-3xl text-lg">Cultura, família, música, lazer e passeios em Brasília e nas cidades vizinhas. Confira as informações dos organizadores antes de sair de casa.</p><p className="mt-4 text-sm text-slate-300">Última atualização: 01/01/2027 • Horários de Brasília</p></section><div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{eventos.map(([date,category,title,place,price,desc,source])=><article key={title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"><p className="font-extrabold text-emerald-800">{date}</p><p className="mt-1 text-xs font-bold uppercase tracking-wide text-slate-500">{category}</p><h2 className="mt-2 text-2xl font-black text-slate-950">{title}</h2><p className="mt-3 font-semibold">📍 {place}</p><p className="mt-2 font-semibold text-emerald-900">{price}</p><p className="mt-3 text-justify text-gray-700">{desc}</p><a href={source} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block rounded-lg bg-emerald-800 px-4 py-2 font-bold text-white hover:bg-emerald-900">Fonte / programação e ingresso ↗</a></article>)}</div><div className="mt-8 rounded-xl bg-amber-50 p-5"><h2 className="text-2xl font-bold">Mais opções de agenda</h2><p className="mt-2">Eventos encerrados não aparecem neste guia. Para novas atividades, consulte também a agenda cultural.</p><a href="https://agenda.bsb.br/events/lista/?tribe-bar-date=2026-12-31" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-blue-800 underline">Agenda BSB — programação completa</a></div><Link href="/" className="mt-6 inline-block font-bold text-blue-800">← Voltar à capa</Link></main></div>}
