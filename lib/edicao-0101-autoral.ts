@@ -148,5 +148,55 @@ export const edicao0101 = [
       "O atendimento durante o feriado deve ser consultado diretamente na unidade; a prorrogação não altera por si só os horários de funcionamento.",
       "Cumprir as condições do programa e conferir os registros é importante para a continuidade do benefício."
     ]
+  },
+  {
+    "category": "Poder, Justiça e Cidadania",
+    "categorySlug": "justica",
+    "slug": "salario-paternidade-inss-0101",
+    "title": "Salário-paternidade começa a valer nesta sexta-feira",
+    "lead": "Novo benefício previdenciário assegura afastamento remunerado para cuidar do filho; veja as condições.",
+    "source": "INSS, 23/12/2026, 17h16, atualizado às 20h58; Decreto 13.213/2026.",
+    "fact": "Vigência a partir de 01/01/2027.",
+    "sourceUrl": "https://www.gov.br/inss/pt-br/noticias/salario-paternidade-pode-ser-pedido-a-partir-de-1o-de-janeiro-de-2027",
+    "image": "https://www.gov.br/inss/pt-br/noticias/salario-paternidade-pode-ser-pedido-a-partir-de-1o-de-janeiro-de-2027/licenca-paternidade-jpg.jpeg/@@images/82000613-7ead-438f-8b35-2ba804a86167.jpeg",
+    "credit": "Divulgação INSS — imagem de arquivo publicada em 23/12/2026.",
+    "date": "2027-01-01T11:25:59.288Z",
+    "paragraphs": [
+      "O primeiro dia de 2027 marca a entrada em vigor do salário-paternidade, benefício que permite ao segurado dedicar tempo aos cuidados com a criança sem perder a renda correspondente ao afastamento.",
+      "A Lei 15.371/2026 criou o benefício, e o Decreto 13.213, de 23 de dezembro, regulamentou sua aplicação no sistema previdenciário.",
+      "Neste ano, o período regular é de dez dias. A previsão legal é ampliar o afastamento para 15 dias em 2028 e, sob as condições previstas na legislação, 20 dias em 2029.",
+      "Além do nascimento, a proteção alcança a adoção e a guarda judicial destinada à adoção, nos termos legais.",
+      "A elegibilidade depende de o trabalhador conservar a qualidade de segurado. Segundo o INSS, não há prazo mínimo de contribuições exigido para esse benefício.",
+      "A forma de pagamento varia conforme a relação de trabalho: em determinadas categorias a empresa realiza o pagamento; em outras, inclusive o empregado doméstico, o INSS paga diretamente.",
+      "O cálculo também depende da categoria e das remunerações ou contribuições previstas nas regras previdenciárias.",
+      "Durante o período de recebimento, o beneficiário deve efetivamente afastar-se da atividade remunerada para cuidar da criança.",
+      "Para os pedidos feitos diretamente à Previdência, o Meu INSS e a Central 135 são os canais indicados pelo instituto. A certidão de nascimento ou o documento judicial de adoção ou guarda será necessário.",
+      "Acompanhar o requerimento pelo Meu INSS permite verificar eventuais exigências. Quem possui vínculo empregatício deve confirmar com o empregador o procedimento correspondente."
+    ]
+  },
+  {
+    "category": "Economia, Negócios e Consumo",
+    "categorySlug": "economia",
+    "slug": "reforma-consumo-notas-fiscais-janeiro-0101",
+    "title": "Notas fiscais têm novas regras de teste da reforma tributária a partir de hoje",
+    "lead": "Receita e Comitê Gestor mantêm cronograma de documentos fiscais; cobrança dos novos tributos foi adiada para março.",
+    "source": "Receita Federal e CGIBS, comunicado de dezembro de 2026; Ato Conjunto 30, DOU de 30/12/2026.",
+    "fact": "Regras de documentos fiscais aplicáveis desde 01/01/2027; cobrança prevista para 01/03/2027.",
+    "sourceUrl": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs/",
+    "image": "https://imagens.ebc.com.br/bvpvK8qG5DzyVL7DyAExVjIKpo4=/1600x800/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/real_moeda_020120a84t47535212.jpg?itok=th9qNyMT",
+    "credit": "Marcello Casal Jr. / Agência Brasil — fotografia ilustrativa de arquivo publicada em reportagem de dezembro de 2026.",
+    "date": "2027-01-01T11:25:59.288Z",
+    "paragraphs": [
+      "Empresas brasileiras iniciam 2027 com um novo calendário de adaptação à reforma dos tributos sobre o consumo. A emissão de documentos fiscais exige atenção já neste primeiro dia do ano.",
+      "A Receita Federal e o Comitê Gestor do IBS esclareceram que a cobrança da CBS, do IBS e do Imposto Seletivo foi transferida para março, em razão de um acordo homologado no Supremo Tribunal Federal.",
+      "A prorrogação não suspende todas as obrigações de preparação. O cronograma de documentação fiscal permanece aplicável segundo os atos conjuntos dos órgãos responsáveis.",
+      "A partir desta sexta-feira, onde houver obrigatoriedade de destaque, os documentos devem indicar as alíquotas de referência de 10,4% para CBS e 0,1% para IBS, observadas as reduções previstas para cada operação.",
+      "O destaque durante janeiro e fevereiro tem caráter de teste, sem recolhimento desses novos tributos durante o período de adaptação.",
+      "O comunicado prevê exceção temporária para empresas do Simples Nacional que não optaram pelo regime regular dos dois novos tributos.",
+      "Até o fim de fevereiro, os tributos anteriores abrangidos pela transição continuam sujeitos ao regime vigente, conforme a Receita.",
+      "Os responsáveis pela emissão e pela contabilidade devem conferir se a modalidade de documento utilizada está sujeita ao cronograma e se o sistema fiscal suporta os campos exigidos.",
+      "A extensão do período de conformidade busca permitir que os contribuintes corrijam sistemas e procedimentos antes do início efetivo da nova cobrança.",
+      "O Ato Conjunto RFB/CGIBS 30, publicado em 30 de dezembro, formaliza ajustes de datas decorrentes da decisão judicial. Cada empresa deve consultar as regras oficiais específicas da sua atividade e o responsável contábil."
+    ]
   }
 ];
