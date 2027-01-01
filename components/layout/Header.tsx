@@ -48,6 +48,7 @@ export default function Header({ dataEdicao, showHomeGdf = false }: { dataEdicao
     { label: 'Agenda Brasília e Entorno', href: '/agenda-brasilia-entorno' },
     { label: 'Agendas Lula e Celina', href: '/agendas-oficiais' },
     { label: '10 Verticais', href: '/verticais' },
+    { label: 'Nina — Turma da Natureza', href: '/nina-turma-da-natureza' },
     { label: 'Eventos', href: '/eventos' },
     { label: 'Corridas', href: '/corridas' },
     { label: 'Entrevistas', href: '/entrevistas' },
