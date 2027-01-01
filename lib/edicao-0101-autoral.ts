@@ -1,5 +1,55 @@
 export const edicao0101 = [
   {
+    "category": "Poder, Justiça e Cidadania",
+    "categorySlug": "justica",
+    "slug": "lula-posse-2027-0101",
+    "title": "Lula inicia quarto mandato em 5 de janeiro; Brasília se prepara para a posse",
+    "lead": "O Congresso Nacional dará posse a Lula e Geraldo Alckmin na primeira semana de 2027; cerimônia oficial está marcada para terça-feira.",
+    "source": "Agência Senado, 30/12/2026; Emenda Constitucional 111/2021.",
+    "fact": "Agenda oficial de 05/01/2027; evento ainda não realizado.",
+    "sourceUrl": "https://www12.senado.leg.br/noticias/materias/2026/12/30/com-publico-mais-proximo-congresso-empossa-lula-na-terca-5-de-janeiro",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/40/Foto_oficial_de_Luiz_In%C3%A1cio_Lula_da_Silva_%28estreita%29.jpg",
+    "credit": "Ricardo Stuckert / Palácio do Planalto — retrato oficial de arquivo, 2023. CC BY 2.0 (creativecommons.org/licenses/by/2.0). Recorte de Wikimedia Commons.",
+    "date": "2027-01-01T14:55:00Z",
+    "paragraphs": [
+      "A abertura de 2027 marca uma nova etapa política no país, com o Congresso Nacional preparando a posse de Luiz Inácio Lula da Silva e Geraldo Alckmin.",
+      "A solenidade oficial, prevista para terça-feira, 5 de janeiro, às 9h30, inicia o quarto mandato presidencial de Lula, após os períodos de 2003 a 2010 e o ciclo iniciado em 2023.",
+      "Pela primeira vez, o calendário constitucional separa o início do mandato presidencial da posse dos governadores. A alteração foi aprovada em 2021.",
+      "O compromisso constitucional e a formalização da posse perante o Parlamento constituem o centro institucional da cerimônia.",
+      "O encontro de autoridades nacionais e representantes estrangeiros também coloca Brasília em destaque no calendário político e diplomático desta semana.",
+      "A posse inaugura outro ciclo de acompanhamento jornalístico das decisões do Poder Executivo e de sua relação com o Legislativo.",
+      "Entre os temas a observar nos próximos meses estão as prioridades econômicas, a execução das políticas públicas e a coordenação do governo com estados e municípios.",
+      "A dimensão internacional do novo mandato será acompanhada a partir dos compromissos oficiais e dos resultados das agendas diplomáticas.",
+      "A comunicação oficial do Senado prevê transmissão a partir das 8h por seus canais de televisão, rádio e internet. A programação poderá sofrer ajustes.",
+      "A redação acompanhará os atos públicos, os pronunciamentos e seus desdobramentos, com atualização das informações conforme sua confirmação pelas instituições competentes."
+    ]
+  },
+  {
+    "category": "Brasília",
+    "categorySlug": "distrito-federal",
+    "slug": "celina-leao-posse-2027-0101",
+    "title": "Celina Leão: Distrito Federal abre novo ciclo de governo em 6 de janeiro",
+    "lead": "A Câmara Legislativa confirmou a posse de Celina Leão e Gustavo Rocha para quarta-feira, após a instalação da nova legislatura distrital.",
+    "source": "Câmara Legislativa do DF — agenda oficial da posse; Agência CLDF, 18/12/2026.",
+    "fact": "Agenda oficial de 06/01/2027; evento ainda não realizado.",
+    "sourceUrl": "https://www.cl.df.gov.br/pt/sessao-de-posse-dos-deputados-distritais-2027",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Deputada_Celina_Le%C3%A3o_%282022%29.jpg",
+    "credit": "Edilson Rodrigues / Agência Senado — fotografia de arquivo, março de 2022. CC BY 2.0 (creativecommons.org/licenses/by/2.0).",
+    "date": "2027-01-01T14:55:00Z",
+    "paragraphs": [
+      "O Distrito Federal entra em 2027 com a expectativa de uma nova etapa administrativa. A posse da governadora Celina Leão e do vice-governador Gustavo Rocha foi confirmada pela Câmara Legislativa.",
+      "A cerimônia está prevista para quarta-feira, 6 de janeiro, às 10h30, na sede do Legislativo distrital.",
+      "Antes da solenidade do Executivo, os deputados distritais eleitos para a décima legislatura tomarão posse, em sessão já anunciada para as 9h.",
+      "Os eleitos foram diplomados pelo Tribunal Regional Eleitoral em dezembro, etapa que antecede o exercício dos mandatos.",
+      "Celina já ocupa o governo do DF desde março de 2026, quando assumiu a administração após a renúncia de Ibaneis Rocha.",
+      "A data inaugurará o período de governo de 2027 a 2030 e uma nova configuração da relação institucional entre o Buriti e a Câmara Legislativa.",
+      "A cobertura dos próximos meses deverá acompanhar as decisões de governo que afetam a rotina da população, da saúde à mobilidade urbana.",
+      "A execução de obras, a educação e a gestão dos recursos públicos serão temas relevantes para o acompanhamento das regiões administrativas.",
+      "O início do ano é também oportunidade para examinar as propostas anunciadas e confrontá-las, ao longo do mandato, com indicadores e entregas realizadas.",
+      "A programação oficial da CLDF permanece como referência para eventuais mudanças na cerimônia; os leitores serão informados conforme novos atos e comunicados forem divulgados."
+    ]
+  },
+  {
     "category": "Brasília",
     "categorySlug": "distrito-federal",
     "slug": "brasilia-reveillon-celina-0101",

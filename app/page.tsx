@@ -287,8 +287,30 @@ export default async function Home() {
             <p className="text-sm font-bold text-amber-800">TV VOZ DE BRASÍLIA · SEXTA-FEIRA · 01/01/2027</p>
             <h2 className="text-3xl font-black text-slate-900">2027 começou: o primeiro dia em Brasília e no Brasil</h2>
           </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 mb-5">
+            {edicao0101.slice(0, 2).map((story, index) => (
+              <article key={story.slug} className="overflow-hidden rounded-xl border border-amber-300 bg-white shadow-sm">
+                <Link
+                  href={'/noticia/' + story.slug}
+                  prefetch={false}
+                  aria-label={story.title}
+                  className="group block h-full hover:bg-amber-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-green-700"
+                >
+                  <figure className="relative bg-slate-100"><img src={story.image} alt={story.title} className="h-[300px] w-full object-contain" loading={index < 2 ? 'eager' : 'lazy'} /><figcaption className="voz-photo-credit">{story.credit}</figcaption></figure>
+                  <div className="p-4">
+                    
+                    <p className="font-bold text-amber-800">{story.category} · 01/01/2027</p>
+                    <h3 className="text-2xl font-black text-slate-900">{story.title}</h3>
+                    <p className="mt-2 text-justify">{story.lead}</p>
+                    <span className="mt-3 block font-bold text-blue-800 group-hover:underline">Leia a reportagem completa →</span>
+                    <p className="mt-3 text-xs text-slate-500">Apuração: {story.source}</p>
+                  </div>
+                </Link>
+              </article>
+            ))}
+          </div>
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            {edicao0101.map((story, index) => (
+            {edicao0101.slice(2).map((story, index) => (
               <article key={story.slug} className={index === 0 ? "overflow-hidden rounded-xl border border-amber-300 bg-white shadow-sm lg:col-span-3" : "overflow-hidden rounded-xl border border-amber-300 bg-white shadow-sm"}>
                 <Link
                   href={'/noticia/' + story.slug}
